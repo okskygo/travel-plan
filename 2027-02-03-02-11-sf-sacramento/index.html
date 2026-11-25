@@ -4,11 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>舊金山 ⇄ 沙加緬度｜2027.02.03–02.11</title>
-<meta name="description" content="2027/02/03–02/11 舊金山＋沙加緬度 九天：全程大眾運輸不自駕、國王主場兩連看、North Beach 特色晚餐，含 27 吋行李與第一次赴美的安全筆記。">
+<meta name="description" content="2027/02/03–02/11 舊金山＋沙加緬度 九天：全程大眾運輸不自駕、國王主場兩連看、纜車、紅杉林、走上金門大橋，含逐步路線與第一次赴美準備。">
 <meta name="theme-color" content="#C0362C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Martian+Mono:wght@300..700&family=Noto+Sans+TC:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
 <style>
 /* ============================================================
    BAY AREA LINE — 2027 SF <-> Sacramento
@@ -389,10 +391,213 @@ footer .fstrip{height:var(--linew);width:min(320px,70%);margin:0 auto 20px;borde
 footer p{margin:0;font-size:13.5px;color:var(--slate)}
 footer a{color:var(--ink)}
 
-/* scroll reveal: only when JS runs and motion is not reduced */
-.js .rail{opacity:.3;transition:opacity .7s ease}
-.js .day.lit .rail{opacity:1}
-@media (prefers-reduced-motion:reduce){.js .rail{opacity:1}}
+/* ---------------- tabs (JS only; without JS every section is shown) ---------------- */
+.tabs{display:none}
+.tabbed .tabs{
+  display:flex;position:sticky;top:0;z-index:30;background:var(--fog);
+  margin:30px -22px 0;padding:0 14px;border-bottom:1px solid var(--rule);
+}
+.tabs a{
+  flex:1 1 0;text-align:center;padding:11px 4px 9px;text-decoration:none;
+  color:var(--slate);font-weight:700;font-size:14.5px;line-height:1.3;
+  border-bottom:4px solid transparent;margin-bottom:-1px;
+}
+.tabs a small{display:block;font-family:'Martian Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.14em}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ggb)}
+.tabbed section{margin-top:26px}
+.tabbed section + section{margin-top:66px}
+@media (max-width:600px){.tabs a{font-size:13.5px}}
+
+/* ---------------- day picker: a mini transit line ---------------- */
+.daypick{display:flex;margin:26px 0 0;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px}
+.daypick::-webkit-scrollbar{display:none}
+.daypick button{
+  flex:1 1 0;min-width:34px;appearance:none;border:0;background:none;padding:0;margin:0;cursor:pointer;
+  font:inherit;color:var(--slate);position:relative;display:flex;flex-direction:column;align-items:center;
+  --l:var(--c);--r:var(--c);
+}
+.daypick button.sf{--c:var(--ggb)}
+.daypick button.sac{--c:var(--kings)}
+.daypick button.x-sac{--l:var(--ggb);--r:var(--kings)}
+.daypick button.x-sf{--l:var(--kings);--r:var(--ggb)}
+.daypick button::before{
+  content:'';position:absolute;top:14px;left:0;right:0;height:var(--linew);transform:translateY(-50%);
+  background:linear-gradient(90deg,var(--l) 0 50%,var(--r) 50% 100%);
+}
+.daypick button:first-child::before{left:50%}
+.daypick button:last-child::before{right:50%}
+.daypick .dot{
+  position:relative;width:20px;height:20px;margin-top:4px;border-radius:50%;
+  background:var(--fog);border:5px solid var(--c);transition:transform .15s ease,background .15s ease;
+}
+.daypick .x-sac .dot,.daypick .x-sf .dot{box-shadow:0 0 0 3px var(--fog),0 0 0 5px var(--c)}
+.daypick b{font-family:'Martian Mono',monospace;font-size:12px;font-weight:600;margin-top:8px;letter-spacing:-.03em;line-height:1.2}
+.daypick em{font-style:normal;font-size:11px;line-height:1.3}
+.daypick button[aria-current="true"] .dot{background:var(--c);transform:scale(1.3)}
+.daypick button[aria-current="true"] b{color:var(--ink);font-weight:700}
+.daypick button[aria-current="true"] em{color:var(--ink)}
+.tabbed .route{margin-top:18px}
+.tabbed .day{display:none;grid-template-columns:1fr;margin-bottom:0}
+.tabbed .day.on{display:grid}
+.tabbed .rail{display:none}
+
+/* ---------------- timeline inside a day ---------------- */
+.tl{margin:2px 0 0;border-top:1px solid var(--rule)}
+.tl ul{list-style:none;margin:0;padding:0}
+.tl li{
+  display:grid;grid-template-columns:128px 1fr;gap:14px;padding:9px 0;
+  border-bottom:1px solid var(--rule);font-size:15px;line-height:1.65;
+}
+.tl li b{
+  font-family:'Martian Mono',monospace;font-size:12px;font-weight:600;letter-spacing:-.03em;
+  color:var(--slate);padding-top:2px;line-height:1.55;
+}
+.tl li:first-child b,.tl li:last-child b{color:var(--ink)}
+/* step-by-step directions nested inside a timeline row */
+.tl .go{list-style:none;margin:6px 0 2px;padding:2px 0 2px 12px;border-left:3px solid var(--c,var(--rule))}
+.tl .go li{display:block;border:0;padding:2px 0;font-size:13.6px;line-height:1.6;color:var(--slate)}
+.tl .go li strong{color:var(--ink)}
+.tl .go li.alt{font-style:normal;color:var(--slate)}
+.tl .go li.alt::before{content:'↺ '}
+.tl .go a{color:inherit;text-underline-offset:3px}
+@media (max-width:600px){
+  .tl li{grid-template-columns:1fr;gap:1px;padding:8px 0}
+  .tl li b{padding-top:0}
+}
+
+/* ---------------- three meals at a glance ---------------- */
+.meals{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.meals li{background:#F6F7F8;border:1px solid var(--rule);border-radius:8px;padding:9px 12px;line-height:1.4;min-width:0}
+.meals li.cand{border-style:dashed;background:transparent}
+.meals i,.mealgrid i{
+  font-style:normal;font-family:'Martian Mono',monospace;font-size:10.5px;font-weight:600;
+  color:#fff;background:var(--c,var(--ink));border-radius:3px;padding:1px 6px;
+}
+.meals b{display:block;font-size:14.5px;margin-top:6px}
+.meals em,.mealgrid em{font-style:normal;font-family:'Martian Mono',monospace;font-size:11px;color:var(--slate)}
+.meals s,.mealgrid s{
+  text-decoration:none;font-size:10.5px;font-weight:700;color:var(--slate);
+  border:1px solid var(--rule);border-radius:3px;padding:0 4px;margin-left:6px;vertical-align:1px;white-space:nowrap;
+}
+@media (max-width:600px){
+  .meals{grid-template-columns:1fr;gap:6px}
+  .meals li{display:flex;align-items:baseline;gap:10px;padding:8px 12px}
+  .meals b{margin:0;flex:1 1 auto}
+  .meals em{white-space:nowrap}
+}
+
+/* ---------------- notes: folded, open on demand ---------------- */
+.folds{margin-top:20px;border-top:2px solid var(--ink)}
+.folds-head{display:flex;justify-content:space-between;align-items:center;padding:9px 0 3px}
+.folds-head h4{
+  margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;
+  font-size:12px;letter-spacing:.24em;color:var(--slate);
+}
+.folds-head h4::after{content:' NOTES';font-weight:600}
+.fold-all{
+  appearance:none;background:none;border:1px solid var(--rule);border-radius:99px;
+  font:inherit;font-size:12px;color:var(--slate);padding:3px 12px;cursor:pointer;
+}
+.fold-all:hover{color:var(--ink);border-color:var(--ink)}
+details.fold{border-bottom:1px solid var(--rule)}
+details.fold > summary{
+  list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;column-gap:14px;
+  padding:11px 2px;line-height:1.45;
+}
+details.fold > summary::-webkit-details-marker{display:none}
+.fold .ft{font-weight:700;font-size:14.8px}
+.fold .fs{grid-column:1;font-size:12.8px;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fold > summary::after{
+  content:'+';grid-row:1 / span 2;grid-column:2;align-self:center;
+  font-family:'Martian Mono',monospace;font-size:18px;font-weight:400;color:var(--slate);
+}
+.fold[open] > summary::after{content:'−'}
+.fold > summary:hover .ft{color:var(--ggb-deep)}
+.fold.f-warn .ft::before{
+  content:'!';display:inline-grid;place-items:center;width:17px;height:17px;margin-right:8px;
+  border-radius:50%;background:var(--ggb);color:#fff;font-size:11px;font-weight:800;vertical-align:1px;
+}
+.fold .fb{padding:2px 2px 16px;font-size:14.5px}
+.fold .fb > p{margin:0}
+.fold .fb h4{margin:14px 0 8px;font-size:14.5px}
+.fold .fb h4:first-child{margin-top:4px}
+.fold.f-how,.fold.card-fold{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:0 16px}
+.fold.card-fold{margin-top:16px}
+
+/* ---------------- prev / next day ---------------- */
+.pager{display:flex;gap:10px;margin-top:20px}
+.pager a{
+  flex:1 1 0;min-width:0;border:1px solid var(--rule);border-radius:8px;padding:10px 14px;
+  text-decoration:none;color:var(--ink);font-size:13.5px;line-height:1.45;
+}
+.pager a:hover{border-color:var(--ink)}
+.pager a.next{text-align:right}
+.pager a small{display:block;font-family:'Martian Mono',monospace;font-size:11px;color:var(--slate)}
+.pager a span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pager .gap{flex:1 1 0}
+
+/* ---------------- nine days of meals ---------------- */
+.mealgrid{margin-top:22px;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--panel)}
+.mg-row{
+  display:grid;grid-template-columns:84px repeat(3,1fr);gap:10px;align-items:baseline;
+  padding:11px 16px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);
+  border-left:5px solid var(--c);font-size:14px;line-height:1.45;
+}
+.mg-row:last-child{border-bottom:0}
+.mg-row:hover{background:#F6F7F8}
+.mg-row.sf{--c:var(--ggb)}
+.mg-row.sac{--c:var(--kings)}
+.mg-d{font-size:11.5px;color:var(--slate)}
+.mg-d b{display:block;font-family:'Martian Mono',monospace;font-size:13px;color:var(--ink)}
+.mg-m i{margin-right:6px}
+.mg-m em{display:block;margin-top:2px}
+.mg-m.none{color:var(--slate)}
+@media (max-width:600px){
+  .mg-row{grid-template-columns:1fr;gap:4px;padding:10px 14px}
+  .mg-d b{display:inline;margin-right:6px}
+  .mg-m em{display:inline;margin-left:8px}
+  .mg-m.none{display:none}
+}
+
+/* ---------------- photos per day (Wikimedia Commons, credited) ---------------- */
+.photos{display:flex;gap:10px;overflow-x:auto;margin:2px 0 16px;padding-bottom:6px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.photos figure{flex:0 0 auto;width:calc((100% - 20px) / 3);min-width:190px;margin:0;scroll-snap-align:start}
+.photos figure:only-child{width:100%}
+.photos img{display:block;width:100%;height:auto;aspect-ratio:3 / 2;object-fit:cover;border-radius:6px;background:var(--rule)}
+.photos figure:only-child img{aspect-ratio:21 / 8}
+.photos figcaption{font-size:13.5px;font-weight:700;line-height:1.4;margin-top:6px}
+.photos .credit{display:block;margin-top:1px;font-size:10.5px;font-weight:400;color:var(--slate);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.photos .credit:hover{text-decoration:underline}
+@media (max-width:600px){.photos figure{width:74%;min-width:0}}
+
+/* ---------------- route map per day ---------------- */
+.daymap{margin:16px 0 0}
+.daymap .map{display:none}
+.daymap.live .map{
+  display:block;position:relative;isolation:isolate;z-index:0;height:280px;
+  border:1px solid var(--rule);border-radius:8px;background:#EEF1F3;
+}
+@media (max-width:600px){.daymap.live .map{height:230px}}
+.mapstops{list-style:none;counter-reset:m;display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;padding:0;font-size:13.5px;line-height:1.4}
+.mapstops li{counter-increment:m;display:flex;align-items:center;gap:6px}
+.daymap.live .mapstops li{cursor:pointer}
+.daymap.live .mapstops li:hover{color:var(--ggb-deep)}
+.mapstops li::before{
+  content:counter(m);flex:0 0 auto;display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;
+  background:var(--c);color:#fff;font-family:'Martian Mono',monospace;font-size:10px;font-weight:600;
+}
+.mapstops li.opt{color:var(--slate)}
+.mapstops li.opt::before{background:var(--panel);color:var(--c);border:1.5px dashed var(--c);width:17px;height:17px}
+.mapnote{margin:6px 0 0;font-size:11.5px;color:var(--slate)}
+.leaflet-div-icon.pin{background:none;border:0}
+.pin span{
+  position:absolute;left:0;top:0;transform:translate(-50%,-50%);min-width:22px;height:22px;padding:0 6px;
+  border-radius:99px;background:var(--pc);color:#fff;font:600 11px/22px 'Martian Mono',monospace;text-align:center;
+  white-space:nowrap;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.35);
+}
+.pin.opt span{background:#fff;color:var(--pc);line-height:19px;border:1.5px dashed var(--pc)}
+.leaflet-container{font-family:'Noto Sans TC',system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -434,8 +639,294 @@ footer a{color:var(--ink)}
   </div>
 </header>
 
+<nav class="tabs" aria-label="頁面分頁">
+  <a href="#plan" data-tab-link="plan"><small>PLAN</small>每日行程</a>
+  <a href="#food" data-tab-link="food"><small>FOOD</small>吃什麼</a>
+  <a href="#stay" data-tab-link="stay"><small>STAY</small>航班住宿</a>
+  <a href="#prep" data-tab-link="prep"><small>PREP</small>出發前</a>
+</nav>
+
+<!-- ============ daily route ============ -->
+<section id="route" data-tab="plan">
+  <div class="sign sf">
+    <span class="rule" aria-hidden="true"></span>
+    <h2><span class="en">Route</span><span class="zh">每日路線</span></h2>
+    <p class="sub">九個車站，兩個轉乘點；線的顏色是當晚住哪裡。每天先看時間線與三餐，點餐方式、導航範圍、景點介紹與提醒收在「附註」，需要時再展開。</p>
+  </div>
+
+  <div class="sug note" style="margin-top:20px">
+    <span class="tag">提醒</span>二月是舊金山的雨季，白天大約 <span class="mono">9–15°C</span>，日落約 <span class="mono">17:40</span>。帶防水外套與折傘；天氣不好時，2/9 金門大橋區可以和 2/10 室內 Great Mall 購物日互換。
+  </div>
+  <details class="fold f-how" style="margin-top:10px"><summary><span class="ft">怎麼看這份行程</span><span class="fs">時間都是當地時間、可前後浮動 30–60 分鐘</span></summary><div class="fb"><p>各日「這天逛哪一段」是本次建議找店／散步範圍，不是行政邊界或安全保證；地圖連結定位到入口或代表路口，實際步行依導航與現場動線。以下皆為美國當地時間，供安排節奏，並非已預訂的交通班次。用餐安排見每天「今天吃什麼」，部分簡餐店家待選；跨城列車、球賽、商店與館舍時間須另核對。一般行程可前後浮動 30–60 分鐘，延誤時先減少加選景點，保留休息與進場／機場緩衝。</p></div></details>
+  <nav class="daypick" aria-label="選擇日期" hidden></nav>
+  <ol class="route">
+
+    <li class="day sf">
+      <div class="rail" aria-hidden="true"><span class="node term"></span></div>
+      <div class="daycard">
+        <div class="dayhead"><span class="date mono">02/03</span><span class="dow">週三</span><span class="chip">住 舊金山</span></div>
+        <h3>抵達舊金山</h3>
+        <div class="photos"><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/San_Francisco_International_Airport_aerial_view%2C_Sept._2026_-_03.jpg/500px-San_Francisco_International_Airport_aerial_view%2C_Sept._2026_-_03.jpg" alt="SFO 國際機場" loading="lazy" decoding="async" width="500" height="333"><figcaption>SFO 國際機場<a class="credit" href="https://commons.wikimedia.org/wiki/File:San_Francisco_International_Airport_aerial_view%2C_Sept._2026_-_03.jpg" target="_blank" rel="noopener">© SounderBruce · CC BY-SA 4.0</a></figcaption></figure></div>
+        <div class="tl" data-timeline="02/03"><ul><li><b>19:10</b><span>航班預定抵達 SFO</span></li><li><b>19:10–21:10</b><span>入境、領行李與交通準備；預留約 1–2 小時，排隊久則順延</span></li><li><b>21:10–22:30</b><span>在航廈 rideshare 上車區叫 Uber 到 HI Downtown（約 25–30 分鐘）、辦入住；依實際出關時間調整</span></li><li><b>入住後</b><span>簡單吃點東西、休息；可先在機場買食物，避免依賴深夜店家</span></li></ul></div>
+        <div class="daymap" data-map="02/03"><div class="map" role="img" aria-label="02/03 路線地圖"></div><ol class="mapstops"><li>SFO 抵達</li><li>HI 旅館</li></ol><p class="mapnote">點站名可放大到該點。直線只表示順序，不是實際步行或搭車路線；虛線圈為加選。</p></div>
+        <ul class="meals" aria-label="今天三餐"><li><i>晚</i><b>SFO 機場簡餐（餓了才買）</b><em>US$25–45</em></li></ul>
+        <div class="folds" data-day-notes="02/03"><div class="folds-head"><h4>附註</h4><button type="button" class="fold-all" hidden>全部展開</button></div>
+          <details class="fold f-eat"><summary><span class="ft">吃什麼｜點法與備案</span><span class="fs">份量怎麼點、預算、排隊太久改去哪</span></summary><div class="fb"><ul class="plain">
+            <li><strong>早餐／午餐</strong>：依出發地與機上供餐；這天不另排舊金山市區餐廳。</li>
+            <li><strong>晚餐／抵達後</strong>：機上先吃一餐；落地後若餓，在 SFO 找仍營業的三明治、熱食或湯品。晚到旅館以休息為主，不專程找名店。兩人另備 US$25–45，未吃則不需花這筆。</li>
+          </ul></div></details>
+          <details class="fold f-area"><summary><span class="ft">逛哪一段｜導航範圍</span><span class="fs">找店範圍與地圖定位</span></summary><div class="fb"><ul class="plain"><li><strong>住宿定位</strong>：HI Downtown，312 Mason St；今晚直接到住宿。隔天找早餐用 O’Farrell St（Mason → Powell）及 Powell St（O’Farrell → Geary），不是整個 Union Square。 <a href="https://www.google.com/maps/search/?api=1&amp;query=HI%20San%20Francisco%20Downtown%20Hostel%20312%20Mason%20St" target="_blank" rel="noopener">定位地圖</a></li></ul></div></details>
+          <details class="fold f-stops"><summary><span class="ft">景點介紹與加選</span><span class="fs">每個景點是什麼、哪些可跳過</span></summary><div class="fb"><ul class="stops">
+          <li><span class="when">19:10</span>抵達 SFO</li>
+          <li>入境、領行李後依航廈「Rideshare」指標到上車區叫 Uber，直接到已訂的 HI San Francisco Downtown Hostel（312 Mason St）門口</li>
+          <li>晚上不排景點：辦理入住、吃簡單晚餐、休息</li>
+        </ul>
+        <p class="tip">抵達當晚決定叫 Uber：兩人帶著 27 吋行李、長途飛行後又是第一次到美國，以門口下車、不轉乘為優先。UberX 約 US$40–50，加 15–20% 小費（App 內付）約 US$50–60；尖峰、下雨會加價。行李加手提塞不下一般轎車就改叫 UberXL（約多 US$15–25）。出發前在台灣先裝好 Uber App、綁好信用卡，落地開 eSIM 即可叫車。Waymo 無人車在 SFO 只能到租車中心上車且尚未全面開放，這晚不考慮；BART 到 Powell St 每人約 US$9.65，留作備案。</p></div></details>
+        </div>
+      </div>
+    </li>
+
+    <li class="day sf">
+      <div class="rail" aria-hidden="true"><span class="node"></span></div>
+      <div class="daycard">
+        <div class="dayhead"><span class="date mono">02/04</span><span class="dow">週四</span><span class="chip">住 舊金山</span></div>
+        <h3>調時差的輕鬆日｜Ferry Building ＋ 勇士商店 ＋ Union Square</h3>
+        <div class="photos"><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/San_Francisco_Ferry_Building_%28cropped%29.jpg/500px-San_Francisco_Ferry_Building_%28cropped%29.jpg" alt="Ferry Building 鐘樓" loading="lazy" decoding="async" width="500" height="333"><figcaption>Ferry Building 鐘樓<a class="credit" href="https://commons.wikimedia.org/wiki/File:San_Francisco_Ferry_Building_%28cropped%29.jpg" target="_blank" rel="noopener">© JaGa · CC BY-SA 4.0</a></figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Bagel_with_sesame_3.jpg/500px-Bagel_with_sesame_3.jpg" alt="紐約風格貝果（示意）" loading="lazy" decoding="async" width="500" height="333"><figcaption>紐約風格貝果（示意）<a class="credit" href="https://commons.wikimedia.org/wiki/File:Bagel_with_sesame_3.jpg" target="_blank" rel="noopener">© Shisma · CC BY 4.0</a></figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Chase_Center.jpg/500px-Chase_Center.jpg" alt="Chase Center 勇士主場" loading="lazy" decoding="async" width="500" height="333"><figcaption>Chase Center 勇士主場<a class="credit" href="https://commons.wikimedia.org/wiki/File:Chase_Center.jpg" target="_blank" rel="noopener">© dtstuff9 · CC BY 2.0</a></figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Oracle_Park_2021.jpg/500px-Oracle_Park_2021.jpg" alt="Oracle Park（加選）" loading="lazy" decoding="async" width="500" height="333"><figcaption>Oracle Park（加選）<a class="credit" href="https://commons.wikimedia.org/wiki/File:Oracle_Park_2021.jpg" target="_blank" rel="noopener">© Chris6d · CC BY-SA 4.0</a></figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Union_Square%2C_San_Francisco_2023-07-14.jpg/500px-Union_Square%2C_San_Francisco_2023-07-14.jpg" alt="Union Square" loading="lazy" decoding="async" width="500" height="375"><figcaption>Union Square<a class="credit" href="https://commons.wikimedia.org/wiki/File:Union_Square,_San_Francisco_2023-07-14.jpg" target="_blank" rel="noopener">© The wub · CC BY-SA 4.0</a></figcaption></figure></div>
+        <div class="tl" data-timeline="02/04"><ul><li><b>08:30–09:10</b><span>睡到自然醒，走路去 Boichik Bagels 吃早餐（約 18 分）<ul class="go"><li>🚶 出門沿 <strong>Mason St 往南</strong>走到 O’Farrell St → <strong>左轉</strong>走到 Powell St → <strong>右轉</strong>往下坡走到 Market St 路口（約 5 分）</li><li>🚶 在 Powell &amp; Market <strong>左轉</strong>，沿 Market St 往東（往海邊方向，看得到盡頭的 Ferry Building 鐘樓）直走約 12 分</li><li>🚶 到 <strong>Battery St</strong> 路口左轉，店在 22 Battery St <a href="https://www.google.com/maps/search/?api=1&amp;query=Boichik+Bagels+22+Battery+St+San+Francisco" target="_blank" rel="noopener">📍Boichik Bagels</a></li><li class="alt">太累不想走：在 Powell 站下樓搭 Muni Metro 往 Embarcadero 方向 1 站到 Montgomery 站，出站走 3 分。💳 付款：Clipper 卡（手機錢包）或信用卡上車時感應一次，成人單程約 US$2.85–3.00</li></ul></span></li><li><b>09:10–09:50</b><span>Boichik Bagels 早餐：兩人先共點一個貝果＋cream cheese，請店員切半</span></li><li><b>09:50–11:45</b><span>逛 Ferry Building、在市集買小份午餐<ul class="go"><li>🚶 出店回到 Market St 右轉，往鐘樓直走到底（約 8 分） <a href="https://www.google.com/maps/search/?api=1&amp;query=Ferry+Building+San+Francisco" target="_blank" rel="noopener">📍Ferry Building</a></li><li>👀 看什麼：正面的<strong>鐘樓</strong>（從 Market St 方向拍）→ 室內長廊的食品小店 → 穿過建築到<strong>背面碼頭</strong>，左手邊就是海灣大橋</li><li>🍞 午餐：市集裡買麵包、熟食或湯，在背面碼頭的座位吃；兩人 US$30–50</li></ul></span></li><li><b>11:45–12:30</b><span>沿海邊 Embarcadero 散步到 Oracle Park（約 25 分）<ul class="go"><li>🚶 背對 Ferry Building 正門<strong>右轉</strong>（往南），沿海邊步道一直走；右邊是城市、左邊是海灣大橋</li><li>👀 Oracle Park 正門在 King St &amp; 3rd St 的 Willie Mays Plaza，門口有 <strong>Willie Mays 雕像</strong>，在這裡拍球場外觀就好 <a href="https://www.google.com/maps/search/?api=1&amp;query=Oracle+Park+24+Willie+Mays+Plaza" target="_blank" rel="noopener">📍Oracle Park</a></li><li class="alt">累了就跳過 Oracle Park，從 Ferry Building 叫 Uber 直接去 Chase Center（約 10 分、US$12–18）</li></ul></span></li><li><b>12:30–13:00</b><span>走到 Chase Center（約 20 分）<ul class="go"><li>🚶 從 Willie Mays 雕像沿 King St 往東走到 3rd St → <strong>右轉</strong>過 3rd St 的開合橋（Lefty O’Doul Bridge）→ 沿 3rd St 一直往南走到 16th St</li><li>🏀 看到右手邊白色圓弧外牆的大館就是 Chase Center，入口廣場叫 Thrive City <a href="https://www.google.com/maps/search/?api=1&amp;query=Chase+Center+1+Warriors+Way+San+Francisco" target="_blank" rel="noopener">📍Chase Center</a></li><li class="alt">走不動：叫 Uber 約 5 分（US$8–12）</li></ul></span></li><li><b>13:00–15:30</b><span><strong>Chase Center／Warriors Shop 勇士商店（2.5 小時）</strong><ul class="go"><li>📸 拍照點：Thrive City 廣場正對球館的 <strong>CHASE CENTER 字樣</strong>，以及館外的勇士隊大型看板</li><li>🛍 Warriors Shop 在 Thrive City 廣場上，每天 10:00–17:00；球衣、帽子、紀念品都在這裡</li><li>☕ 累了就在 Thrive City 的戶外座位休息；非比賽日不能進觀眾席</li></ul></span></li><li><b>15:30–16:00</b><span>搭 Muni Metro T 線回 Union Square（約 15 分）<ul class="go"><li>🚋 走到 Chase Center 旁 3rd St 上的 <strong>UCSF / Chase Center (16th St)</strong> 月台，搭 <strong>T 線往 Chinatown 方向（北行）</strong></li><li>💳 付款：Clipper 卡（手機錢包）或信用卡上車時感應一次，成人單程約 US$2.85–3.00</li><li>🚋 坐到 <strong>Union Square / Market Street</strong> 站下車（地下站），跟著 Union Square 指標出站</li></ul></span></li><li><b>16:00–17:30</b><span>回 HI 休息（從 Union Square 走 3 分）</span></li><li><b>17:30–19:00</b><span>晚餐 <strong>Cheesecake Factory</strong>（Macy’s 百貨 8 樓）<ul class="go"><li>🚶 從 HI 沿 Mason St 往北走到 Geary St → 右轉走 2 個路口到 Stockton St 路口，Macy’s 正門在 Geary &amp; Stockton 角 <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Cheesecake+Factory+251+Geary+St+San+Francisco" target="_blank" rel="noopener">📍Cheesecake Factory</a></li><li>🛗 進 Macy’s 搭電梯到 <strong>8 樓</strong>；靠窗座位可以俯瞰 Union Square</li><li class="alt">若 Macy’s 這棟已關閉或太累：在 HI 東側 O’Farrell St（Mason → Powell）吃簡餐</li></ul></span></li><li><b>19:00後</b><span>Union Square 晚上短逛，然後回 HI 早點睡<ul class="go"><li>👀 廣場中間的<strong>高柱是 Dewey Monument</strong>；四周是 Macy’s、Apple Store 等大店；Powell &amp; Market 路口可以看<strong>纜車人工轉盤</strong>（明天要搭的地方）</li><li>🚶 回 HI：從 Powell &amp; Market 沿 <strong>Powell St 往北（上坡）</strong>→ O’Farrell St <strong>左轉</strong>→ Mason St <strong>右轉</strong>到 HI（約 6 分）。晚上走這條熱鬧的路，不要沿 Mason St 從 Market 直接往北走（經過 Eddy／Turk 一帶）</li></ul></span></li></ul></div>
+        <div class="daymap" data-map="02/04"><div class="map" role="img" aria-label="02/04 路線地圖"></div><ol class="mapstops"><li>HI 旅館</li><li>Boichik Bagels</li><li>Ferry Building</li><li class="opt">Oracle Park</li><li>Chase Center</li><li>Union Square／Cheesecake Factory</li></ol><p class="mapnote">點站名可放大到該點。直線只表示順序，不是實際步行或搭車路線；虛線圈為加選。</p></div>
+        <ul class="meals" aria-label="今天三餐"><li><i>早</i><b>Boichik Bagels</b><em>US$15–25</em></li><li><i>午</i><b>Ferry Building 市集</b><em>US$30–50</em></li><li class="cand"><i>晚</i><b>Cheesecake Factory<s>候選</s></b><em>US$60–90</em></li></ul>
+        <div class="folds" data-day-notes="02/04"><div class="folds-head"><h4>附註</h4><button type="button" class="fold-all" hidden>全部展開</button></div>
+          <details class="fold f-eat"><summary><span class="ft">吃什麼｜點法與備案</span><span class="fs">份量怎麼點、預算、排隊太久改去哪</span></summary><div class="fb"><ul class="plain"><li><strong>早餐｜Boichik Bagels</strong>（22 Battery St）：加州很紅的紐約風格貝果。兩人先共點一個貝果＋cream cheese 請店員切半，吃完仍餓再加一個不同口味。兩人含咖啡 US$15–25。排隊太久就外帶，到 Ferry Building 背面碼頭吃。<a href="https://boichikbagels.com/pages/locations" target="_blank" rel="noopener">店家資訊</a></li><li><strong>午餐｜Ferry Building 市集</strong>：逛食品小店，買麵包（Acme Bread）、熟食或湯，份量小一點，晚上要吃大餐。兩人 US$30–50。</li><li><strong>晚餐｜The Cheesecake Factory</strong>（251 Geary St，Macy’s 8 樓）：台灣人很熟、但台灣沒有分店的美式連鎖，份量非常大，兩人<strong>共點一份主餐＋一片起司蛋糕</strong>就夠。兩人含稅與小費約 US$60–90。熱門時段要候位，可先用店家網站或 Yelp 排候位。Macy’s 這棟正在評估改建，出發前確認仍營業。<a href="https://locations.thecheesecakefactory.com/ca/san-francisco-34" target="_blank" rel="noopener">店家資訊</a></li><li><strong>備案</strong>：太累就在 Chase Center 旁 Thrive City 的 Gott’s Roadside 吃漢堡（兩人 US$40–60），吃完再搭 T 線回去。</li></ul></div></details>
+          <details class="fold f-stops"><summary><span class="ft">景點介紹與加選</span><span class="fs">每個景點在哪、看什麼、哪些可跳過</span></summary><div class="fb"><ul class="stops"><li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Ferry+Building+San+Francisco" target="_blank" rel="noopener">Ferry Building</a>：45–90 分鐘<small class="place-description">1898 年的渡輪大樓改成的美食市場，鐘樓是舊金山地標。正面從 Market St 拍鐘樓；室內是食品小店長廊；背面碼頭可以看海灣大橋（通往東灣的銀色吊橋，和紅色的金門大橋不同）。</small></li><li class="opt"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Oracle+Park+24+Willie+Mays+Plaza" target="_blank" rel="noopener">Oracle Park</a> 外觀：15–20 分鐘，累了就跳過<small class="place-description">MLB 舊金山巨人隊的海邊紅磚球場。正門 Willie Mays Plaza 有傳奇球星 Willie Mays 的雕像；二月沒有比賽，只看外觀。</small></li><li class="hi"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Chase+Center+1+Warriors+Way+San+Francisco" target="_blank" rel="noopener">Chase Center／Thrive City</a>：2.5 小時，這天的主角<small class="place-description">NBA 勇士隊主場。勇士這趟剛好在客場，所以重點是館外合照和 Warriors Shop（約 10,000 平方英尺、每天 10:00–17:00）；觀眾席非比賽日不開放。</small></li><li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Union+Square+San+Francisco" target="_blank" rel="noopener">Union Square</a>：晚上 30–60 分鐘<small class="place-description">就在 HI 旁邊一個街區，是舊金山的購物中心區。中間高柱是紀念美西戰爭的 Dewey Monument，四周有 Macy’s、Apple Store 與精品店；Powell &amp; Market 路口是纜車起點，司機會用手推車廂在轉盤上轉向。</small></li></ul></div></details>
+          <details class="fold f-warn"><summary><span class="ft">提醒</span><span class="fs">這天是調時差日，每個點都可以縮短或跳過</span></summary><div class="fb"><p><strong>這天是調時差日，每個點都可以縮短或跳過。</strong>舊金山上午 10 點到下午 2 點是台灣的凌晨 2–6 點，最想睡；累了就坐下休息或提早回 HI。勇士商店營業時間以 <a href="https://www.chasecenter.com/vendor/warriors-shop" target="_blank" rel="noopener">官方頁面</a> 為準，出發前再查一次；Thrive City 有活動時可能管制。</p></div></details>
+        </div>
+      </div>
+    </li>
+
+    <li class="day sf">
+      <div class="rail" aria-hidden="true"><span class="node"></span></div>
+      <div class="daycard">
+        <div class="dayhead"><span class="date mono">02/05</span><span class="dow">週五</span><span class="chip">住 舊金山</span></div>
+        <h3>纜車日｜Powell–Hyde 纜車 ＋ 九曲花街 ＋ 海獅 ＋ 海灣大橋夜景</h3>
+        <div class="photos"><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Cable_car_19_on_Hyde_Street%2C_July_2023.JPG/500px-Cable_car_19_on_Hyde_Street%2C_July_2023.JPG" alt="Powell–Hyde 線纜車" loading="lazy" decoding="async" width="500" height="333"><figcaption>Powell–Hyde 線纜車<a class="credit" href="https://commons.wikimedia.org/wiki/File:Cable_car_19_on_Hyde_Street%2C_July_2023.JPG" target="_blank" rel="noopener">© Pi.1415926535 · CC BY-SA 4.0</a></figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/San_Francisco_%28CA%2C_USA%29%2C_Lombard_Street_--_2022_--_3079.jpg/500px-San_Francisco_%28CA%2C_USA%29%2C_Lombard_Street_--_2022_--_3079.jpg" alt="九曲花街 Lombard Street" loading="lazy" decoding="async" width="500" height="750"><figcaption>九曲花街 Lombard Street<a class="credit" href="https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Lombard_Street_--_2022_--_3079.jpg" target="_blank" rel="noopener">© Dietmar Rabich · CC BY-SA 4.0</a></figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Alcatraz_2021.jpg/500px-Alcatraz_2021.jpg" alt="岸邊遠望惡魔島" loading="lazy" decoding="async" width="500" height="333"><figcaption>岸邊遠望惡魔島<a class="credit" href="https://commons.wikimedia.org/wiki/File:Alcatraz_2021.jpg" target="_blank" rel="noopener">© Chris6d · CC BY-SA 4.0</a></figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Pier_39_190424_Sea_Lions_02.jpg/500px-Pier_39_190424_Sea_Lions_02.jpg" alt="Pier 39 海獅" loading="lazy" decoding="async" width="500" height="333"><figcaption>Pier 39 海獅<a class="credit" href="https://commons.wikimedia.org/wiki/File:Pier_39_190424_Sea_Lions_02.jpg" target="_blank" rel="noopener">© Oren Rozen · CC BY-SA 4.0</a></figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/In-N-Out_Burger_Double_Double_in_Fresno%2C_California.jpg/500px-In-N-Out_Burger_Double_Double_in_Fresno%2C_California.jpg" alt="In-N-Out 漢堡（示意）" loading="lazy" decoding="async" width="500" height="333"><figcaption>In-N-Out 漢堡（示意）<a class="credit" href="https://commons.wikimedia.org/wiki/File:In-N-Out_Burger_Double_Double_in_Fresno%2C_California.jpg" target="_blank" rel="noopener">© Thank You (21 Millions+) views · CC BY 2.0</a></figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Bay_Bridge_at_night.jpg/500px-Bay_Bridge_at_night.jpg" alt="海灣大橋夜景" loading="lazy" decoding="async" width="500" height="689"><figcaption>海灣大橋夜景<a class="credit" href="https://commons.wikimedia.org/wiki/File:Bay_Bridge_at_night.jpg" target="_blank" rel="noopener">© Brocken Inaglory · CC BY-SA 3.0</a></figcaption></figure></div>
+        <div class="tl" data-timeline="02/05"><ul><li><b>07:45–08:15</b><span>早餐外帶，買今天的一日券<ul class="go"><li>🎫 今天搭纜車＋電車＋地鐵，<strong>買含纜車的 1 日券最划算</strong>（2027/1/4 後的票種與價格見「出發前準備」），在 MuniMobile app 或 Clipper 卡上買；當天 23:59 到期</li><li>☕ 早餐在 HI 東側 O’Farrell St（Mason → Powell）買咖啡和麵包，邊排隊邊吃</li></ul></span></li><li><b>08:15–09:00</b><span>Powell &amp; Market 排隊搭 <strong>Powell–Hyde 線纜車</strong><ul class="go"><li>🚶 出門沿 <strong>Mason St 往南</strong>走到 O’Farrell St → <strong>左轉</strong>走到 Powell St → <strong>右轉</strong>往下坡走到 Market St 路口（約 5 分） <a href="https://www.google.com/maps/search/?api=1&amp;query=Powell+and+Market+cable+car+turnaround+San+Francisco" target="_blank" rel="noopener">📍纜車起點</a></li><li>🚋 <strong>認車</strong>：這裡有兩條線共用起點，要上車頭牌子寫 <strong>Powell &amp; Hyde</strong> 的（另一條寫 Powell &amp; Mason，不是這條）</li><li>🎫 上車給車掌看 1 日券（或感應 Clipper）；排隊 30–60 分鐘很正常，越早越短</li><li>🧍 <strong>坐法</strong>：能站外側踏板就站，雙手抓好扶桿；往海邊方向時<strong>右手邊（東側）</strong>看得到海灣</li></ul></span></li><li><b>09:00–09:30</b><span>在 <strong>Hyde &amp; Lombard</strong> 下車：坡頂看惡魔島＋九曲花街<ul class="go"><li>🔔 車子一路爬過 Nob Hill、Russian Hill，聽到車掌喊 “Lombard” 就下車（終點前 3 站左右）</li><li>👀 站在 Hyde St 坡頂往北看，<strong>正前方海上的小島就是惡魔島</strong></li><li>📸 九曲花街：從坡頂往東看就是 8 個彎道的紅磚路；沿兩旁的<strong>人行階梯往下走</strong>到底部的 Leavenworth St，回頭往上拍是最經典的角度（約 15 分） <a href="https://www.google.com/maps/search/?api=1&amp;query=Lombard+Street+crooked+street+San+Francisco" target="_blank" rel="noopener">📍九曲花街</a></li><li class="alt">下雨或階梯太濕：不下車，直接坐到終點 Hyde &amp; Beach</li></ul></span></li><li><b>09:30–10:45</b><span>走到海邊：Aquatic Park ＋ Ghirardelli Square<ul class="go"><li>🚶 從九曲花街底部（Leavenworth St）往北下坡走 5 個路口到 Beach St → 左轉走 2 個路口，看到海就到了（約 12 分）</li><li>👀 <a href="https://www.google.com/maps/search/?api=1&amp;query=Aquatic+Park+San+Francisco" target="_blank" rel="noopener">📍Aquatic Park</a>：小海灣＋沙灘，往右前方看得到惡魔島和停泊的老船</li><li>🍫 <a href="https://www.google.com/maps/search/?api=1&amp;query=Ghirardelli+Square+900+North+Point+St+San+Francisco" target="_blank" rel="noopener">📍Ghirardelli Square</a>：海灘正對面、屋頂上有大大的 GHIRARDELLI 字樣；巧克力店可以買伴手禮，想吃聖代兩人分一份</li></ul></span></li><li><b>10:45–11:45</b><span>In-N-Out 午餐<ul class="go"><li>🚶 沿海邊的 Jefferson St 往東走約 8 分，店在 333 Jefferson St <a href="https://www.google.com/maps/search/?api=1&amp;query=In-N-Out+Burger+333+Jefferson+St+San+Francisco" target="_blank" rel="noopener">📍In-N-Out</a></li><li>🍔 兩人先各一個單層 Cheeseburger；想試 Double-Double 就共點一個切半</li></ul></span></li><li><b>11:45–12:45</b><span>漁人碼頭往東逛：Boudin ＋ Pier 39 海獅<ul class="go"><li>🚶 繼續沿 Jefferson St 往東，過 Taylor St 就是 <a href="https://www.google.com/maps/search/?api=1&amp;query=Boudin+Bakery+160+Jefferson+St+San+Francisco" target="_blank" rel="noopener">📍Boudin Bakery</a>：看櫥窗裡師傅做酸麵包（做成螃蟹、烏龜的造型）；酸麵包碗裝蛤蜊濃湯兩人分一碗，太飽就買小麵包當下午點心</li><li>🦭 再往東走約 10 分到 <a href="https://www.google.com/maps/search/?api=1&amp;query=Pier+39+sea+lions+K-Dock+San+Francisco" target="_blank" rel="noopener">📍Pier 39</a>：沿著碼頭左側（西側）一直走到底，<strong>K-Dock 的浮台上就是一整群野生海獅</strong>；數量每年不同</li><li class="alt">想多看一個復古景點：Pier 45 的 Musée Mécanique 老式投幣遊戲機館，免費入場（在 In-N-Out 和 Boudin 之間）</li></ul></span></li><li><b>12:45–13:30</b><span>搭 F 線老電車回市區（約 30 分）<ul class="go"><li>🚋 Pier 39 入口前的 The Embarcadero 路中央有電車月台，搭 <strong>F 線往 Castro 方向</strong>（往市區、南行）；不確定月台就在 Google Maps 搜尋「F Market Pier 39」</li><li>🎫 1 日券有含，上車給司機看或感應 Clipper</li><li>🚋 電車沿海邊開到 Ferry Building 再轉進 Market St；坐到 <strong>Market St &amp; Stockton St</strong> 下車</li><li>🚶 沿 Market St 往西走 1 個路口到 Powell St，再沿 <strong>Powell St 往北（上坡）</strong>→ O’Farrell St <strong>左轉</strong>→ Mason St <strong>右轉</strong>到 HI（約 8 分）</li></ul></span></li><li><b>13:30–16:45</b><span>回 HI 休息、調時差</span></li><li><b>16:45–17:15</b><span>搭地鐵去 Ferry Building 看夕陽和海灣大橋燈光<ul class="go"><li>🚋 走到 Powell &amp; Market，下樓進 <strong>Powell 站</strong>，在 Muni 月台（不是 BART）搭<strong>往 Embarcadero 方向（Inbound）</strong>的任一班車，坐 2 站到 <strong>Embarcadero</strong> 站</li><li>🎫 1 日券有含；出站往 Ferry Building 指標走</li></ul></span></li><li><b>17:15–18:30</b><span><strong>Ferry Building 一帶看海灣大橋夜景</strong><ul class="go"><li>🌇 日落約 17:40；天黑後海灣大橋上的 LED 燈光秀（The Bay Lights）會亮，每晚黃昏到天亮</li><li>📸 最佳位置：從 Ferry Building 往南（右手邊）沿海邊走約 5 分，到伸進海裡的 <strong>Pier 14 步道</strong>，橋就在正前方 <a href="https://www.google.com/maps/search/?api=1&amp;query=Pier+14+Embarcadero+San+Francisco" target="_blank" rel="noopener">📍Pier 14</a></li></ul></span></li><li><b>18:30–19:30</b><span>晚餐：Ferry Building 一帶（候選）<ul class="go"><li>🍽 Ferry Building 裡的 Gott’s Roadside 美式漢堡／熟食（中午已吃 In-N-Out，就點沙拉、熱狗或炸魚）；店家營業時間出發前確認</li><li class="alt">不餓或太累：直接回 HI，在 O’Farrell St 吃簡餐</li></ul></span></li><li><b>19:30後</b><span>搭地鐵回 Powell 站，整理明天 Sacramento 兩晚的小包<ul class="go"><li>🚋 Embarcadero 站搭 <strong>Outbound</strong> 方向任一班車坐 2 站到 Powell 站，從 Powell &amp; Market 出口出站</li><li>🚶 回 HI：從 Powell &amp; Market 沿 <strong>Powell St 往北（上坡）</strong>→ O’Farrell St <strong>左轉</strong>→ Mason St <strong>右轉</strong>到 HI（約 6 分）。晚上走這條熱鬧的路，不要沿 Mason St 從 Market 直接往北走（經過 Eddy／Turk 一帶）</li></ul></span></li></ul></div>
+        <div class="daymap" data-map="02/05"><div class="map" role="img" aria-label="02/05 路線地圖"></div><ol class="mapstops"><li>HI 旅館</li><li>Powell 纜車站</li><li>Hyde &amp; Lombard／九曲花街</li><li>Aquatic Park／Ghirardelli</li><li>In-N-Out</li><li>Pier 39 海獅</li><li>回 HI 休息</li><li>Ferry Building／Pier 14</li></ol><p class="mapnote">點站名可放大到該點。直線只表示順序，不是實際步行或搭車路線；虛線圈為加選。</p></div>
+        <ul class="meals" aria-label="今天三餐"><li><i>早</i><b>HI 附近咖啡＋麵包</b><em>US$15–25</em></li><li><i>午</i><b>In-N-Out（＋Boudin 分食）</b><em>US$35–50</em></li><li class="cand"><i>晚</i><b>Ferry Building 一帶<s>候選</s></b><em>US$30–50</em></li></ul>
+        <div class="folds" data-day-notes="02/05"><div class="folds-head"><h4>附註</h4><button type="button" class="fold-all" hidden>全部展開</button></div>
+          <details class="fold f-eat"><summary><span class="ft">吃什麼｜點法與備案</span><span class="fs">份量怎麼點、預算、排隊太久改去哪</span></summary><div class="fb"><ul class="plain"><li><strong>午餐｜In-N-Out</strong>（333 Jefferson St）：加州代表漢堡，台灣只有快閃。兩人先各一個單層 Cheeseburger，不先加薯條或奶昔；想試 Double-Double 共點一個切半。兩人 US$25–35。<a href="https://locations.in-n-out.com/154" target="_blank" rel="noopener">店家資訊</a></li><li><strong>點心｜Boudin 酸麵包碗＋蛤蜊濃湯</strong>（160 Jefferson St）：舊金山名物，兩人分一碗就好（約 US$12–18）。</li><li><strong>點心｜Ghirardelli</strong>：舊金山起家的巧克力品牌，聖代很大，兩人分一份；或只買巧克力方塊當伴手禮。</li><li><strong>晚餐｜Ferry Building 一帶（候選）</strong>：看完夜景就近吃，Gott’s Roadside 或市集還開著的熟食店；兩人 US$30–50。很多市集小店傍晚就關，出發前查營業時間。</li></ul></div></details>
+          <details class="fold f-stops"><summary><span class="ft">景點介紹與加選</span><span class="fs">每個景點在哪、看什麼、哪些可跳過</span></summary><div class="fb"><ul class="stops"><li class="hi">Powell–Hyde 線纜車<small class="place-description">1873 年開始營運、世界上僅存仍靠地下鋼纜拉動的手動纜車系統；Powell–Hyde 線是爬坡最陡、看海景最好的一條。營運 7:00–23:00。</small></li><li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Lombard+Street+crooked+street+San+Francisco" target="_blank" rel="noopener">九曲花街 Lombard Street</a>：15–20 分鐘，下雨就跳過<small class="place-description">Hyde St 到 Leavenworth St 之間一段 8 個急彎的紅磚陡坡路，兩旁種滿花。從坡頂往下看彎道、或走到底部往上拍；車子只能慢慢往下開。</small></li><li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Aquatic+Park+San+Francisco" target="_blank" rel="noopener">Aquatic Park</a>／<a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Ghirardelli+Square+San+Francisco" target="_blank" rel="noopener">Ghirardelli Square</a>：45–60 分鐘<small class="place-description">Aquatic Park 是漁人碼頭西邊的小海灣，可以看惡魔島（曾是聯邦監獄的小島，這次不登島）。對面的 Ghirardelli Square 是舊巧克力工廠改建的廣場，屋頂大字招牌是經典拍照點。</small></li><li class="hi"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Pier+39+sea+lions+San+Francisco" target="_blank" rel="noopener">Pier 39 海獅</a>：20–30 分鐘<small class="place-description">1989 年地震後開始有野生加州海獅占據 Pier 39 西側的 K-Dock 浮台，從此成為觀光名物；免費觀看，叫聲很大。數量依季節變化，出發前可查 Pier 39 官網。</small></li><li class="opt"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Musee+Mecanique+Pier+45+San+Francisco" target="_blank" rel="noopener">Musée Mécanique</a>：加選 20–30 分鐘<small class="place-description">收藏上百台老式投幣遊戲機與機械玩具，免費入場、每台投 25 分或 1 美元就能玩。</small></li><li class="hi"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Pier+14+Embarcadero+San+Francisco" target="_blank" rel="noopener">Ferry Building／Pier 14 夜景</a>：天黑後 30–60 分鐘<small class="place-description">海灣大橋上的 The Bay Lights 燈光藝術在 2026 年 3 月重新點亮（約 5 萬顆 LED），每晚黃昏到天亮、免費。Pier 14 是伸進海裡的步道，正對大橋。</small></li><li class="opt"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Coit+Tower+San+Francisco" target="_blank" rel="noopener">Coit Tower</a>：體力很好才去<small class="place-description">Telegraph Hill 山頂的白色紀念塔，可以俯瞰城市；要爬坡，這天不強排。</small></li></ul></div></details>
+          <details class="fold f-warn"><summary><span class="ft">提醒</span><span class="fs">纜車早點排；下午一定回 HI 休息，明天要搭車去 Sacramento</span></summary><div class="fb"><p><strong>纜車早點排；下午一定回 HI 休息，明天要搭車去 Sacramento。</strong>纜車外側踏板很刺激，但轉彎時要抓緊、包包背在前面。漁人碼頭人多，手機和錢包注意扒手。若起霧看不到惡魔島或大橋，照片會差很多，但纜車和海獅不受影響。</p></div></details>
+        </div>
+      </div>
+    </li>
+
+    <li class="day sac x-sac">
+      <div class="rail" aria-hidden="true"><span class="node xf"></span></div>
+      <div class="daycard">
+        <div class="dayhead"><span class="date mono">02/06</span><span class="dow">週六</span><span class="chip">住 Sacramento</span></div>
+        <h3>移動日：前往 Sacramento ＋ 國王 vs 太陽</h3>
+        <div class="photos"><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Capitol_Corridor_train_crossing_Alameda_Creek%2C_April_2024.JPG/500px-Capitol_Corridor_train_crossing_Alameda_Creek%2C_April_2024.JPG" alt="Capitol Corridor 列車" loading="lazy" decoding="async" width="500" height="333"><figcaption>Capitol Corridor 列車<a class="credit" href="https://commons.wikimedia.org/wiki/File:Capitol_Corridor_train_crossing_Alameda_Creek%2C_April_2024.JPG" target="_blank" rel="noopener">© Pi.1415926535 · CC BY-SA 4.0</a></figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Old_Sacramento.jpg/500px-Old_Sacramento.jpg" alt="Old Sacramento 老街" loading="lazy" decoding="async" width="500" height="333"><figcaption>Old Sacramento 老街<a class="credit" href="https://commons.wikimedia.org/wiki/File:Old_Sacramento.jpg" target="_blank" rel="noopener">© Morn · CC BY-SA 3.0</a></figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Delta_King%2C_Old_Sacramento-4028.jpg/500px-Delta_King%2C_Old_Sacramento-4028.jpg" alt="Delta King 明輪船" loading="lazy" decoding="async" width="500" height="333"><figcaption>Delta King 明輪船<a class="credit" href="https://commons.wikimedia.org/wiki/File:Delta_King,_Old_Sacramento-4028.jpg" target="_blank" rel="noopener">© Frank Schulenburg · CC BY-SA 4.0</a></figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Golden_1_Center_aerial_view.jpg/500px-Golden_1_Center_aerial_view.jpg" alt="Golden 1 Center 國王主場" loading="lazy" decoding="async" width="500" height="333"><figcaption>Golden 1 Center 國王主場<a class="credit" href="https://commons.wikimedia.org/wiki/File:Golden_1_Center_aerial_view.jpg" target="_blank" rel="noopener">© Quintin Soloviev · CC BY 4.0</a></figcaption></figure></div>
+        <div class="tl" data-timeline="02/06"><ul><li><b>07:30–08:30</b><span>早餐、整理兩晚小包、退房／寄放大箱</span></li><li><b>08:30起</b><span>前往 SFC 接駁站；實際出門時間按訂妥班次倒推，提早 20–30 分鐘到站</span></li><li><b>上午出發</b><span>目標選約 09:00–10:00 出發的聯程；此為選班目標，不是已確認班表</span></li><li><b>約12:00–13:30</b><span>目標抵達 Sacramento、走到 Holiday Inn 寄放行李；依列車實際抵達時間順延<ul class="go"><li>🚶 出站後沿 3rd St 往南走過 I St、J St，飯店在 300 J St（約 10 分） <a href="https://www.google.com/maps/search/?api=1&amp;query=Holiday+Inn+Sacramento+Downtown+Arena+300+J+St" target="_blank" rel="noopener">📍Holiday Inn</a></li><li class="alt">天黑或下雨就叫 Uber（約 3 分）</li></ul></span></li><li><b>13:00–15:00</b><span><strong>Old Sacramento 淘金小鎮</strong>：午餐＋散步<ul class="go"><li>🚶 從飯店沿 J St 往西走，穿過 I-5 高速公路下方的行人通道，就進入 Old Sacramento（約 5 分） <a href="https://www.google.com/maps/search/?api=1&amp;query=Old+Sacramento+Waterfront+2nd+St+K+St" target="_blank" rel="noopener">📍Old Sacramento</a></li><li>👀 看什麼：沿 <strong>2nd St 和 Front St 的木頭走廊</strong>逛 1850 年代淘金潮留下的老店面 → 河邊停著的<strong>Delta King 明輪船</strong> → 往南看得到金色的 <strong>Tower Bridge</strong> 升降橋</li><li>🥪 午餐在 Steamers Bakery（老街上）</li></ul></span></li><li><b>15:00–16:30</b><span>入住與休息；可入住時間以飯店規定為準</span></li><li><b>16:30–17:30</b><span>Yard House（DOCO）提早吃晚餐，候位久就改 Chipotle DOCO，進場前吃完</span></li><li><b>約17:45–18:15</b><span>前往球場；若 19:00 開球，目標提早 45–60 分鐘入場，開門時間待查</span></li><li><b>19:00（待核對）</b><span>國王 vs 太陽；以官方賽程與門票為準</span></li><li><b>散場後</b><span>直接回飯店；不預設比賽結束時間</span></li></ul></div>
+        <div class="daymap" data-map="02/06"><div class="map" role="img" aria-label="02/06 路線地圖"></div><ol class="mapstops"><li>HI 退房</li><li>SFC 接駁站</li><li>Emeryville 轉火車</li><li>Sacramento 站</li><li>Holiday Inn</li><li>Steamers／Old Sac</li><li>Yard House</li><li>Golden 1 Center</li></ol><p class="mapnote">點站名可放大到該點。直線只表示順序，不是實際步行或搭車路線；虛線圈為加選。</p></div>
+        <ul class="meals" aria-label="今天三餐"><li><i>早</i><b>外帶咖啡＋貝果</b><em>US$15–25</em></li><li><i>午</i><b>Steamers Bakery</b><em>US$35–50</em></li><li><i>晚</i><b>Yard House／Chipotle</b><em>US$60–90</em></li></ul>
+        <div class="folds" data-day-notes="02/06"><div class="folds-head"><h4>附註</h4><button type="button" class="fold-all" hidden>全部展開</button></div>
+          <details class="fold f-eat"><summary><span class="ft">吃什麼｜點法與備案</span><span class="fs">份量怎麼點、預算、排隊太久改去哪</span></summary><div class="fb"><ul class="plain">
+            <li><strong>07:30 早餐</strong>：咖啡、貝果或蛋三明治外帶，搭車前吃；可前晚準備麵包，避免為早餐錯過接駁。兩人 US$15–25。</li>
+            <li><strong>抵達後午餐</strong>：<a href="https://www.steamersoldsac.com/store" target="_blank" rel="noopener">Steamers Bakery & Café｜Old Sacramento</a>：美式咖啡館，選湯、沙拉或三明治，配合抵達時間確認仍供餐；若列車晚到，改DOCO 的 K St 步行廣場（4th → 5th St）找簡餐，以 Yard House 為定位點。兩人 US$35–50。</li>
+            <li><strong>16:30–17:30 晚餐</strong>：先以 <a href="https://www.google.com/maps/search/?api=1&amp;query=Yard+House+405+K+Street+Sacramento" target="_blank" rel="noopener">Yard House｜405 K St，#100</a> 作為候選。這是美式休閒餐廳，可看當天菜單選雞翅、三明治或主餐；餐點未預訂。兩人預留 US$60–90（含稅與小費的估算，不含酒）。<small>DOCO 是 Downtown Commons，指 Golden 1 Center 周圍的商店、餐廳與廣場，不是另一座車站。從 Holiday Inn（300 J St）往 4th St／K St 路口走到餐廳，估約 5–10 分鐘，依飯店出口與現場動線調整；餐後沿 DOCO 廣場走向票券指定球場入口，另留步行與安檢時間。<a href="https://www.google.com/maps/dir/?api=1&amp;origin=Holiday+Inn+Sacramento+Downtown+Arena+300+J+St&amp;destination=Yard+House+405+K+St+Sacramento&amp;travelmode=walking" target="_blank" rel="noopener">飯店到餐廳步行導航</a>。它的優點是看球前方便與美式餐酒館氣氛，並非這趟必吃名店；出發前查營業與候位。若 16:30 到店後被告知要等超過 20–30 分鐘，改到 Chipotle DOCO（615 David J Stern Walk，K／7th St 方向）買餐並在店內或回飯店吃完，不為排隊犧牲入場緩衝。</small></li>
+          </ul></div></details>
+          <details class="fold f-area"><summary><span class="ft">逛哪一段｜導航範圍</span><span class="fs">找店範圍與地圖定位</span></summary><div class="fb"><ul class="plain"><li><strong>Old Sacramento</strong>：2nd St（I St → L St）及 K St（Front → 2nd St）；以 2nd／K 路口定位，河岸 Front St 為短程加選。 <a href="https://www.google.com/maps/search/?api=1&amp;query=2nd%20Street%20K%20Street%20Sacramento" target="_blank" rel="noopener">定位地圖</a></li><li><strong>DOCO 晚餐</strong>：K St 步行廣場（4th → 5th St），定位 Yard House（405 K St）；飯後走向 Golden 1 Center 票券指定入口。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Yard%20House%20405%20K%20Street%20Sacramento" target="_blank" rel="noopener">定位地圖</a></li></ul></div></details>
+          <details class="fold f-stops"><summary><span class="ft">景點介紹與加選</span><span class="fs">每個景點是什麼、哪些可跳過</span></summary><div class="fb"><ul class="stops">
+          <li>上午從 HI Downtown 退房；跨夜寄放確認後，大箱留旅館，只帶兩晚小包</li>
+          <li class="hi">前往 SFC 接駁站（目前為 401 Mission St，Mission／Fremont 路口）→ 接駁巴士到 Emeryville（EMY）→ Capitol Corridor 到 Sacramento（SAC）</li>
+          <li>抵達後先到 Holiday Inn Downtown–Arena 寄放或入住，不帶行李進球場</li>
+          <li class="hi"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Old%20Sacramento%20Waterfront" target="_blank" rel="noopener">Old Sacramento</a>：西部淘金小鎮，60–90 分鐘<small class="place-description">1849 年淘金潮時興起的河港老城，保留木造騎樓走廊、石板路和老店面，很像西部片的場景，台灣看不到。重點：2nd St／Front St 木頭走廊（I St → L St）、河邊的 Delta King 明輪船（1927 年的蒸汽明輪客船，現在是旅館兼餐廳）、南端金色的 Tower Bridge 升降橋（Capitol Mall 跨河處）。鐵道博物館也在這區，主安排在 2/7。</small></li>
+          <li class="opt">若很早抵達且有精神，可提前逛 California State Railroad Museum；主安排在 2/7，不趕閉館</li>
+          <li class="hi">晚上：Sacramento Kings vs Phoenix Suns，原規劃 19:00；購票時再次核對官方賽程<small class="place-description">比賽地點 Golden 1 Center 是國王隊主場；除了看球，也可以提早逛球隊商店、看暖身與場內娛樂，感受 NBA 現場氣氛，實際可入場時間以公告為準。</small></li>
+          <li>散場後依事先確認的路線回 Holiday Inn（300 J St）</li>
+        </ul></div></details>
+          <details class="fold f-warn"><summary><span class="ft">提醒</span><span class="fs">優先訂上午出發、SFC → SAC 同一行程列出的巴士＋火車班次；銜接與延誤處理以票券條款為準</span></summary><div class="fb"><p>優先訂上午出發、SFC → SAC 同一行程列出的巴士＋火車班次；銜接與延誤處理以票券條款為準。市區到 SFC 可叫車省搬行李；到站預留約 20－30 分鐘。接駁站是街邊站點，不要直接前往 Salesforce 樓上巴士月台。舊金山 Lunar New Year Concert 保留在備選池，但與這晚 Sacramento 看球無法並存。</p></div></details>
+        </div>
+      </div>
+    </li>
+
+    <li class="day sac">
+      <div class="rail" aria-hidden="true"><span class="node"></span></div>
+      <div class="daycard">
+        <div class="dayhead"><span class="date mono">02/07</span><span class="dow">週日</span><span class="chip">住 Sacramento</span></div>
+        <h3>鐵道博物館 ＋ 河邊午餐 ＋ 州議會 ＋ 國王 vs 火箭</h3>
+        <div class="photos"><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/California_State_Railroad_Museum_in_Sacramento.jpg/500px-California_State_Railroad_Museum_in_Sacramento.jpg" alt="加州鐵道博物館" loading="lazy" decoding="async" width="500" height="333"><figcaption>加州鐵道博物館<a class="credit" href="https://commons.wikimedia.org/wiki/File:California_State_Railroad_Museum_in_Sacramento.jpg" target="_blank" rel="noopener">© Swampyank · CC BY-SA 3.0</a></figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Sacramento%2C-California---State-Capitol.jpg/500px-Sacramento%2C-California---State-Capitol.jpg" alt="州議會大廈（加選）" loading="lazy" decoding="async" width="500" height="333"><figcaption>州議會大廈（加選）<a class="credit" href="https://commons.wikimedia.org/wiki/File:Sacramento%2C-California---State-Capitol.jpg" target="_blank" rel="noopener">© Andre m · CC BY-SA 3.0</a></figcaption></figure></div>
+        <div class="tl" data-timeline="02/07"><ul><li><b>08:30–09:30</b><span>外出早餐／咖啡</span></li><li><b>09:30–10:00</b><span>走到鐵道博物館（約 8 分）<ul class="go"><li>🚶 從飯店沿 J St 往西穿過 I-5 下方通道進 Old Sacramento → 右轉沿 2nd St 往北走到 I St，博物館在 125 I St <a href="https://www.google.com/maps/search/?api=1&amp;query=California+State+Railroad+Museum+125+I+St+Sacramento" target="_blank" rel="noopener">📍鐵道博物館</a></li></ul></span></li><li><b>10:00–12:00</b><span>鐵道博物館；須配合確認後的開館時間</span></li><li><b>12:00–13:00</b><span>河邊午餐 <strong>Railroad Fish &amp; Chips</strong>（候選）<ul class="go"><li>🚶 出博物館沿 Front St（河邊那條）往南走約 4 分，店在 1100 Front St <a href="https://www.google.com/maps/search/?api=1&amp;query=Railroad+Fish+%26+Chips+1100+Front+St+Sacramento" target="_blank" rel="noopener">📍Railroad Fish & Chips</a></li><li>🐟 點一份炸魚薯條兩人分，坐面向河的野餐桌吃</li><li class="alt">想坐下來吃：河邊 Delta King 明輪船上的 The Pilothouse 餐廳（船上用餐，價位較高，出發前查週日午餐營業）</li></ul></span></li><li><b>13:00–14:30</b><span>沿河散步看 Tower Bridge → 州議會大廈外觀 → 回飯店（約 30 分步行）<ul class="go"><li>🚶 沿 Front St 往南走到金色的 <strong>Tower Bridge</strong> 橋頭拍照 <a href="https://www.google.com/maps/search/?api=1&amp;query=Tower+Bridge+Sacramento" target="_blank" rel="noopener">📍Tower Bridge</a></li><li>🚶 從橋頭沿寬大的 <strong>Capitol Mall</strong> 往東直走約 15 分，盡頭的白色圓頂就是州議會大廈；在 10th St 路口正面拍圓頂 <a href="https://www.google.com/maps/search/?api=1&amp;query=California+State+Capitol+1315+10th+St+Sacramento" target="_blank" rel="noopener">📍州議會大廈</a></li><li>🚶 回程沿 10th St 往北到 J St → 左轉沿 J St 往西走回 Holiday Inn（約 12 分）</li><li class="alt">累了就從 Tower Bridge 直接走回飯店（約 8 分），州議會跳過</li></ul></span></li><li><b>14:30後</b><span>回飯店休息；若是下午或傍晚開球，縮短白天行程</span></li><li><b>開球前2–3小時</b><span>Chipotle DOCO 場外晚餐，吃完再入場</span></li><li><b>開球前45–60分鐘</b><span>目標進場，仍須核對球場開門時間</span></li><li><b>開球時間待確認</b><span>國王 vs 火箭；散場後回飯店</span></li></ul></div>
+        <div class="daymap" data-map="02/07"><div class="map" role="img" aria-label="02/07 路線地圖"></div><ol class="mapstops"><li>Holiday Inn</li><li>鐵道博物館</li><li>Railroad Fish &amp; Chips</li><li>Tower Bridge</li><li class="opt">州議會大廈</li><li>Chipotle DOCO</li><li>Golden 1 Center</li></ol><p class="mapnote">點站名可放大到該點。直線只表示順序，不是實際步行或搭車路線；虛線圈為加選。</p></div>
+        <ul class="meals" aria-label="今天三餐"><li><i>早</i><b>Steamers／J St 咖啡</b><em>US$20–40</em></li><li class="cand"><i>午</i><b>Railroad Fish &amp; Chips<s>候選</s></b><em>US$25–40</em></li><li><i>晚</i><b>Chipotle DOCO</b><em>US$30–45</em></li></ul>
+        <div class="folds" data-day-notes="02/07"><div class="folds-head"><h4>附註</h4><button type="button" class="fold-all" hidden>全部展開</button></div>
+          <details class="fold f-eat"><summary><span class="ft">吃什麼｜點法與備案</span><span class="fs">份量怎麼點、預算、排隊太久改去哪</span></summary><div class="fb"><ul class="plain">
+            <li><strong>08:30 早餐</strong>：<a href="https://www.steamersoldsac.com/store" target="_blank" rel="noopener">Steamers Bakery & Café</a> 或在 J St（3rd → 5th St）找營業中的咖啡店外帶：想體驗美式早餐可選蛋料理／鬆餅，午餐要吃 BBQ 就選小份。兩人 US$20–40。</li>
+            <li><strong>12:00–13:00 午餐｜順路候選</strong>：<a href="https://www.oldsacramento.com/shop/railroad-fish-chips" target="_blank" rel="noopener">Railroad Fish &amp; Chips｜1100 Front St</a>：鐵道博物館往南走 4 分的河邊小店，炸魚薯條兩人分一份，可坐面向 Sacramento River 的野餐桌。週日列 10:00–20:00 營業（出發前再確認）。兩人 US$25–40。<small>想坐下來吃就改 Delta King 船上的 The Pilothouse（價位較高）。Tank House BBQ 已移除：要走 30 分到 Midtown，而且午餐不想吃 BBQ。</small></li>
+            <li><strong>開球前 2–3 小時 晚餐</strong>：<a href="https://locations.chipotle.com/ca/sacramento/615-david-j-stern-walk" target="_blank" rel="noopener">Chipotle DOCO｜615 David J Stern Walk</a>，位於 K St／7th St 方向；可選雞肉飯碗 bowl，飯、豆類與配料依胃口選，與 Mission 的 Taco 體驗做區別。兩人預留 US$30–45（估算，含稅，依加料與飲料調整）。在店內或回飯店吃完再進場，不帶剩食入場。<small>從 Holiday Inn 出發往 DOCO 的 K St 步行商店街，再往 7th St 方向；先抓步行 10–15 分鐘，依現場動線調整。<a href="https://www.google.com/maps/dir/?api=1&amp;origin=Holiday+Inn+Sacramento+Downtown+Arena&amp;destination=Chipotle+615+David+J+Stern+Walk+Sacramento&amp;travelmode=walking" target="_blank" rel="noopener">步行導航</a>。球賽日也可能排隊，提前查當天營業與取餐方式；若已知無法供餐，出門前先在 J St（3rd → 5th St）買簡餐回飯店吃，不等到安檢前才找食物。</small></li>
+          </ul></div></details>
+          <details class="fold f-area"><summary><span class="ft">逛哪一段｜導航範圍</span><span class="fs">找店範圍與地圖定位</span></summary><div class="fb"><ul class="plain"><li><strong>午餐與散步</strong>：Old Sacramento 的 Front St（I St → Tower Bridge）河岸，接 Capitol Mall 往東到州議會大廈（10th St）。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Capitol+Mall+Sacramento" target="_blank" rel="noopener">定位地圖</a></li><li><strong>早餐找店</strong>：優先 Steamers；替代搜尋範圍是 J St（3rd → 5th St），確認營業後再走，不為早餐繞到 Midtown。 <a href="https://www.google.com/maps/search/?api=1&amp;query=3rd%20Street%20J%20Street%20Sacramento" target="_blank" rel="noopener">定位地圖</a></li></ul></div></details>
+          <details class="fold f-stops"><summary><span class="ft">景點介紹與加選</span><span class="fs">每個景點是什麼、哪些可跳過</span></summary><div class="fb"><ul class="stops">
+          <li>自行外出買咖啡或早餐（飯店未含早餐）</li>
+          <li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=California%20State%20Railroad%20Museum%20Sacramento" target="_blank" rel="noopener">California State Railroad Museum Sacramento</a>：主安排今天，入館前查營業時間與票券<small class="place-description">加州州立鐵道博物館展出大型火車頭與修復車廂，介紹鐵路如何連接美國、帶動西部發展；可以近距離看火車與展覽，不需要先懂鐵道知識。</small></li>
+          <li>博物館後就在 Old Sacramento 河邊吃午餐，再沿河走到 Tower Bridge、經 Capitol Mall 走到州議會大廈，一路走回飯店</li>
+          <li class="opt"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=California%20State%20Capitol%201315%2010th%20St%20Sacramento" target="_blank" rel="noopener">California State Capitol 州議會大廈</a>（外觀）：下午加選 30–45 分鐘<small class="place-description">加州的州政府所在地，白色圓頂建築仿美國國會大廈。<strong>週末大樓內部不開放</strong>（官網：平日 9:00–17:00），這天只在 Capitol Park 看外觀：從 10th St 與 Capitol Mall 路口正面拍圓頂最經典。從飯店沿 Capitol Mall 往東走約 15 分；第三方資訊說週日 11:00 有 Capitol Park 戶外導覽，出發前打 916-324-0333 確認。</small></li>
+          <li>下午回飯店休息</li>
+          <li class="hi">晚上：Sacramento Kings vs Houston Rockets；開球時間與門票待核對<small class="place-description">比賽地點 Golden 1 Center 是國王隊主場；除了看球，也可以提早逛球隊商店、看暖身與場內娛樂，感受 NBA 現場氣氛，實際可入場時間以公告為準。</small></li>
+          <li>賽後返回 Holiday Inn Downtown–Arena，再住一晚</li>
+        </ul></div></details>
+          <details class="fold f-warn"><summary><span class="ft">提醒</span><span class="fs">兩晚看球是主軸</span></summary><div class="fb"><p>兩晚看球是主軸。若 2/6 已逛鐵道博物館，今天可改州議會公園／Crocker／Midtown，不重複入館。</p></div></details>
+        </div>
+      </div>
+    </li>
+
+    <li class="day sf x-sf">
+      <div class="rail" aria-hidden="true"><span class="node xf"></span></div>
+      <div class="daycard">
+        <div class="dayhead"><span class="date mono">02/08</span><span class="dow">週一</span><span class="chip">住 舊金山</span></div>
+        <h3>回舊金山＋休息日</h3>
+        <div class="photos"><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Capitol_Corridor_train_crossing_Alameda_Creek%2C_April_2024.JPG/500px-Capitol_Corridor_train_crossing_Alameda_Creek%2C_April_2024.JPG" alt="Capitol Corridor 列車" loading="lazy" decoding="async" width="500" height="333"><figcaption>Capitol Corridor 列車<a class="credit" href="https://commons.wikimedia.org/wiki/File:Capitol_Corridor_train_crossing_Alameda_Creek%2C_April_2024.JPG" target="_blank" rel="noopener">© Pi.1415926535 · CC BY-SA 4.0</a></figcaption></figure></div>
+        <div class="tl" data-timeline="02/08"><ul><li><b>08:00–09:00</b><span>早餐、整理行李<ul class="go"><li>☕ 從 Holiday Inn 出門往東沿 J St（3rd → 5th St）找咖啡與麵包</li></ul></span></li><li><b>09:00–10:00</b><span>退房、走到 Sacramento Valley Station（約 10–15 分）<ul class="go"><li>🚶 從飯店沿 3rd St 往北走過 I St，車站是對面的紅磚大樓 <a href="https://www.google.com/maps/search/?api=1&amp;query=Sacramento+Valley+Station+401+I+St" target="_blank" rel="noopener">📍Sacramento Valley Station</a></li><li>🎫 按訂好的班次提早 20–30 分鐘到站；Capitol Corridor 往 Emeryville，再轉 Amtrak 巴士到舊金山 SFC（班表 2027 年開放後再訂）</li></ul></span></li><li><b>約13:00–14:30</b><span>回到舊金山 SFC 接駁站（401 Mission St 附近），走回 HI<ul class="go"><li>🚶 沿 Mission St 往西走到 3rd St → 右轉到 Market St → 左轉沿 Market St 走到 Powell St，再沿 <strong>Powell St 往北（上坡）</strong>→ O’Farrell St <strong>左轉</strong>→ Mason St <strong>右轉</strong>到 HI（全程約 20 分）</li><li class="alt">行李重或下雨：叫 Uber 約 8 分（US$10–15）</li><li>🥪 午餐：在 HI 東側 O’Farrell St 或 Union Square 一帶吃簡餐</li></ul></span></li><li><b>15:00–</b><span>入住 HI 第二段、拿回寄放的大箱，休息</span></li><li><b>18:00–19:30</b><span>晚餐：HI 附近輕鬆吃（候選），早點睡；明天 07:40 要集合</span></li></ul></div>
+        <div class="daymap" data-map="02/08"><div class="map" role="img" aria-label="02/08 路線地圖"></div><ol class="mapstops"><li>Holiday Inn 退房</li><li>Sacramento 站</li><li>Emeryville 轉巴士</li><li>SFC 下車</li><li>HI 入住</li></ol><p class="mapnote">點站名可放大到該點。直線只表示順序，不是實際步行或搭車路線；虛線圈為加選。</p></div>
+        <ul class="meals" aria-label="今天三餐"><li><i>早</i><b>J St 咖啡＋麵包</b><em>US$20–30</em></li><li><i>午</i><b>HI 附近簡餐</b><em>US$30–45</em></li><li class="cand"><i>晚</i><b>HI 附近（O’Farrell／Union Square）<s>候選</s></b><em>US$30–50</em></li></ul>
+        <div class="folds" data-day-notes="02/08"><div class="folds-head"><h4>附註</h4><button type="button" class="fold-all" hidden>全部展開</button></div>
+          <details class="fold f-eat"><summary><span class="ft">吃什麼｜點法與備案</span><span class="fs">移動日以方便為主</span></summary><div class="fb"><ul class="plain"><li><strong>早餐</strong>：Sacramento J St（3rd → 5th St）咖啡＋麵包或蛋三明治，配合列車時間。兩人 US$20–30。</li><li><strong>午餐</strong>：回到舊金山後在 HI 東側 O’Farrell St（Mason → Powell）或 Union Square 一帶吃；若回程跨過午餐時段，就在 Sacramento 買外帶車上吃。兩人 US$30–45。</li><li><strong>晚餐</strong>：HI 附近輕鬆吃。若 2/4 沒吃到 Cheesecake Factory，可以補在這晚（Macy’s 8 樓，走路 3 分）。</li></ul></div></details>
+          <details class="fold f-warn"><summary><span class="ft">提醒</span><span class="fs">這天是休息日；明天 07:25 要到 Gray Line 集合點</span></summary><div class="fb"><p><strong>這天是休息日；明天 07:25 要到 Gray Line 集合點（478 Post St）。</strong>晚上準備好明天的外套、雨具、水和充飽電的手機。原本的 Japantown／Fillmore 已移除（對台灣人不新鮮）。</p></div></details>
+        </div>
+      </div>
+    </li>
+
+    <li class="day sf">
+      <div class="rail" aria-hidden="true"><span class="node"></span></div>
+      <div class="daycard">
+        <div class="dayhead"><span class="date mono">02/09</span><span class="dow">週二</span><span class="chip">住 舊金山</span></div>
+        <h3>紅杉林 ＋ 走上金門大橋</h3>
+        <div class="photos"><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Muir_Woods_National_Monument_%2846966706055%29.jpg/500px-Muir_Woods_National_Monument_%2846966706055%29.jpg" alt="Muir Woods 紅杉林" loading="lazy" decoding="async" width="500" height="375"><figcaption>Muir Woods 紅杉林<a class="credit" href="https://commons.wikimedia.org/wiki/File:Muir_Woods_National_Monument_(46966706055).jpg" target="_blank" rel="noopener">© Matthew Dillon · CC BY 2.0</a></figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Golden_Gate_Bridge_as_seen_from_Battery_East.jpg/500px-Golden_Gate_Bridge_as_seen_from_Battery_East.jpg" alt="金門大橋" loading="lazy" decoding="async" width="500" height="333"><figcaption>金門大橋<a class="credit" href="https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg" target="_blank" rel="noopener">© Frank Schulenburg · CC BY-SA 4.0</a></figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Pedestrian_walkway_on_Golden_Gate_Bridge%2C_San_Francisco_USA_-_panoramio.jpg/500px-Pedestrian_walkway_on_Golden_Gate_Bridge%2C_San_Francisco_USA_-_panoramio.jpg" alt="金門大橋人行道" loading="lazy" decoding="async" width="500" height="750"><figcaption>金門大橋人行道<a class="credit" href="https://commons.wikimedia.org/wiki/File:Pedestrian_walkway_on_Golden_Gate_Bridge,_San_Francisco_USA_-_panoramio.jpg" target="_blank" rel="noopener">© The Erica Chang · CC BY 3.0</a></figcaption></figure></div>
+        <div class="tl" data-timeline="02/09"><ul><li><b>07:00–07:25</b><span>早餐外帶，走到 Gray Line 集合點<ul class="go"><li>🚶 從 HI 沿 <strong>Mason St 往北</strong>走 2 個路口到 Post St → <strong>右轉</strong>，478 Post St 就在 Mason 和 Powell 之間（約 4 分） <a href="https://www.google.com/maps/search/?api=1&amp;query=478+Post+St+San+Francisco" target="_blank" rel="noopener">📍Gray Line 集合點</a></li><li>⏰ 官方要求<strong>提早 15 分鐘</strong>報到（07:25 前）；帶手機電子票券</li></ul></span></li><li><b>07:40–約12:40</b><span><strong>Gray Line 紅杉林＋Sausalito 半日團</strong>（約 5 小時）<ul class="go"><li>🚌 車子開過金門大橋，在<strong>北端 Vista Point</strong> 停車拍照（從北邊回看大橋和舊金山市區）</li><li>🌲 <a href="https://www.google.com/maps/search/?api=1&amp;query=Muir+Woods+National+Monument" target="_blank" rel="noopener">📍Muir Woods</a>：園內自由活動約 90 分鐘；沿主步道（木棧道、平緩）走到 <strong>Cathedral Grove</strong> 再折返</li><li>⛵ <a href="https://www.google.com/maps/search/?api=1&amp;query=Sausalito+Bridgeway" target="_blank" rel="noopener">📍Sausalito</a>：自由活動約 60 分鐘，沿海邊的 Bridgeway 散步，回看對岸舊金山天際線</li><li>🚌 回到 Union Square 一帶下車（以導遊說明的下車點為準）</li></ul></span></li><li><b>12:40–13:30</b><span>Union Square 一帶午餐（簡餐）</span></li><li><b>13:30–14:00</b><span>去金門大橋南端 Welcome Center<ul class="go"><li>🚗 <strong>推薦叫 Uber／Lyft</strong>：目的地輸入「Golden Gate Bridge Welcome Center」，約 20–25 分、US$20–30</li><li class="alt">搭公車：走到 Salesforce Transit Center（約 15 分），在 Bus Plaza 的 <strong>Bay A</strong> 搭 Golden Gate Transit <strong>101、130 或 150</strong> 任一班，在 <strong>Golden Gate Bridge Toll Plaza</strong> 下車；Clipper／信用卡感應 US$4.80</li></ul></span></li><li><b>14:00–16:00</b><span><strong>走上金門大橋</strong><ul class="go"><li>🏛 <a href="https://www.google.com/maps/search/?api=1&amp;query=Golden+Gate+Bridge+Welcome+Center" target="_blank" rel="noopener">📍Welcome Center</a>（9:00–18:00）：紀念品、廁所、大橋歷史展示</li><li>🚶 從 Welcome Center 旁走上<strong>東側人行道</strong>（面向舊金山市區那側），走到第一座橘紅色橋塔（South Tower）約 20–25 分，再折返；想走全程單程約 2.7 km</li><li>📸 經典照：Welcome Center 東側往下走一小段到 <strong>Battery East</strong> 觀景點，可以拍到整座橋的側面</li><li class="alt">起大霧或風太大：只在 Welcome Center 觀景台拍照，不上橋</li></ul></span></li><li><b>16:00–16:45</b><span>回市區<ul class="go"><li>🚗 叫 Uber 回 HI（約 25 分）</li><li class="alt">搭公車：在大橋南端 <strong>Administration Building 旁的南行 Toll Plaza 站</strong>搭 GGT 101／130／150 回市區，在 Mission St 下車後走回 HI</li></ul></span></li><li><b>17:30–</b><span>HI 附近晚餐，休息</span></li></ul></div>
+        <div class="daymap" data-map="02/09"><div class="map" role="img" aria-label="02/09 路線地圖"></div><ol class="mapstops"><li>HI 旅館</li><li>Gray Line 集合點</li><li>金門大橋 Vista Point</li><li>Muir Woods</li><li>Sausalito</li><li>Union Square</li><li>金門大橋 Welcome Center</li></ol><p class="mapnote">點站名可放大到該點。直線只表示順序，不是實際步行或搭車路線；虛線圈為加選。</p></div>
+        <ul class="meals" aria-label="今天三餐"><li><i>早</i><b>HI 附近咖啡（外帶）</b><em>US$15–25</em></li><li><i>午</i><b>Union Square 一帶簡餐</b><em>US$30–45</em></li><li class="cand"><i>晚</i><b>HI 附近<s>候選</s></b><em>US$30–50</em></li></ul>
+        <div class="folds" data-day-notes="02/09"><div class="folds-head"><h4>附註</h4><button type="button" class="fold-all" hidden>全部展開</button></div>
+          <details class="fold f-eat"><summary><span class="ft">吃什麼｜點法與備案</span><span class="fs">團上不含餐，帶點心和水</span></summary><div class="fb"><ul class="plain"><li><strong>早餐</strong>：07:00 在 HI 附近買咖啡和麵包帶上車；Muir Woods 園內只有小咖啡店。</li><li><strong>午餐</strong>：團回到 Union Square 後就近吃簡餐，吃完再去大橋。兩人 US$30–45。</li><li><strong>晚餐</strong>：回 HI 附近吃，走了一整天不再跨區。</li></ul></div></details>
+          <details class="fold f-stops"><summary><span class="ft">景點介紹與加選</span><span class="fs">每個景點在哪、看什麼、哪些可跳過</span></summary><div class="fb"><ul class="stops"><li class="hi"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Muir+Woods+National+Monument" target="_blank" rel="noopener">Muir Woods 紅杉林</a><small class="place-description">海岸紅杉是世界上最高的樹，園內不少樹高 60–80 公尺、樹齡 500–800 年。Cathedral Grove 是最安靜、最高大的一區，請降低音量。冬天潮濕翠綠，小雨也能走（樹冠會擋一些雨）。</small></li><li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Sausalito+Bridgeway" target="_blank" rel="noopener">Sausalito</a><small class="place-description">金門大橋北邊的海邊小鎮，船屋和彩色房子沿著海灣；在 Bridgeway 海邊步道可以回看舊金山。</small></li><li class="hi"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Golden+Gate+Bridge+Welcome+Center" target="_blank" rel="noopener">金門大橋 Golden Gate Bridge</a><small class="place-description">1937 年完工的橘紅色吊橋，全長約 2.7 公里，是舊金山第一地標。走在橋上可以近看巨大的鋼纜與橋塔；風很大、比市區冷，帽子要壓好。</small></li><li class="opt"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Palace+of+Fine+Arts+San+Francisco" target="_blank" rel="noopener">Palace of Fine Arts 藝術宮</a>：加選，從大橋叫車約 5 分<small class="place-description">1915 年博覽會留下的古典圓頂與柱廊，湖面倒影很好拍；這天時間有限，有體力才去。</small></li></ul></div></details>
+          <details class="fold f-warn"><summary><span class="ft">提醒</span><span class="fs">天氣決定這天要不要和 2/10 對調</span></summary><div class="fb"><p><strong>天氣決定這天要不要和 2/10 對調。</strong>Gray Line 團小雨照走（紅杉林雨天也好看）；但金門大橋遇到濃霧或強風就看不到，可以把「走上大橋」移到 2/10 下午、outlet 提早結束。人行道開放時間依季節不同，出發前查 <a href="https://www.goldengate.org/bridge/visiting-the-bridge/public-transit" target="_blank" rel="noopener">金門大橋官網</a>。團費約 US$80／人，24 小時前可免費取消。<a href="https://graylineofsanfrancisco.com/tours/muir-woods-sausalito-tour/" target="_blank" rel="noopener">Gray Line 行程頁</a></p></div></details>
+        </div>
+      </div>
+    </li>
+
+    <li class="day sf">
+      <div class="rail" aria-hidden="true"><span class="node"></span></div>
+      <div class="daycard">
+        <div class="dayhead"><span class="date mono">02/10</span><span class="dow">週三</span><span class="chip">住 舊金山</span></div>
+        <h3>Great Mall Outlet 購物日 ＋ Painted Ladies 夕陽</h3>
+        <div class="photos"><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Great_Mall_of_the_Bay_Area_1_2016-09-12.jpg/500px-Great_Mall_of_the_Bay_Area_1_2016-09-12.jpg" alt="Great Mall" loading="lazy" decoding="async" width="500" height="333"><figcaption>Great Mall<a class="credit" href="https://commons.wikimedia.org/wiki/File:Great_Mall_of_the_Bay_Area_1_2016-09-12.jpg" target="_blank" rel="noopener">© FASTILY · CC BY-SA 4.0</a></figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Painted_Ladies_San_Francisco_January_2013_panorama_2.jpg/500px-Painted_Ladies_San_Francisco_January_2013_panorama_2.jpg" alt="Painted Ladies" loading="lazy" decoding="async" width="500" height="200"><figcaption>Painted Ladies<a class="credit" href="https://commons.wikimedia.org/wiki/File:Painted_Ladies_San_Francisco_January_2013_panorama_2.jpg" target="_blank" rel="noopener">© King of Hearts · CC BY-SA 3.0</a></figcaption></figure></div>
+        <div class="tl" data-timeline="02/10"><ul><li><b>08:00–08:30</b><span>早餐／咖啡，外帶也可以</span></li><li><b>08:30–10:00</b><span>Powell St 搭 BART 往 Berryessa 方向至 Milpitas，再步行到 Great Mall；單程含步行約 1.5 小時，是否直達或需轉乘依 2027 年班表</span></li><li><b>10:00–15:00</b><span>Great Mall 購物：The North Face → Columbia → Coach → Polo Ralph Lauren；12:00–13:00 前後在商場內吃午餐</span></li><li><b>15:00–16:30</b><span>步行回 Milpitas 站，搭 BART 回 Powell St，戰利品先放回 HI</span></li><li><b>16:45–17:10</b><span>搭 Muni 7 號公車去 Alamo Square（約 25 分）<ul class="go"><li>🚌 走到 Market St 上的 <strong>Market St &amp; 5th St</strong> 站（Powell 站旁），搭 <strong>7 Haight-Noriega 往西（Outbound）</strong></li><li>💳 Clipper 或信用卡感應，約 US$2.85–3.00</li><li>🚌 坐到 <strong>Haight St &amp; Pierce St</strong> 下車 → 沿 Pierce St 往北（上坡）走 4 個路口到 Hayes St，就是 Alamo Square 公園（約 8 分） <a href="https://www.google.com/maps/search/?api=1&amp;query=Alamo+Square+Painted+Ladies+San+Francisco" target="_blank" rel="noopener">📍Alamo Square</a></li></ul></span></li><li><b>17:10–17:45</b><span><strong>Painted Ladies 看夕陽</strong>（日落約 17:40）<ul class="go"><li>📸 走到公園<strong>東側斜坡</strong>（Steiner St 那邊），面向一排 7 棟彩色維多利亞式房子，背景是市中心高樓；這是《歡樂滿屋》片頭的角度</li></ul></span></li><li><b>17:45–18:15</b><span>叫 Uber 回 HI（約 12 分、US$12–18）<ul class="go"><li class="alt">搭公車：走回 Haight &amp; Pierce，搭 7 號往市區（Inbound）回 Market St；天黑後建議叫車</li></ul></span></li><li><b>18:15–19:30</b><span>HI 附近晚餐（O’Farrell St／Union Square 一帶）</span></li><li><b>19:30後</b><span>回 HI 整理行李，確認大箱重量，為隔天退房與機場做準備</span></li></ul></div>
+        <div class="daymap" data-map="02/10"><div class="map" role="img" aria-label="02/10 路線地圖"></div><ol class="mapstops"><li>Powell St BART</li><li>Milpitas 站</li><li>Great Mall</li><li>回 Powell／HI</li><li>Painted Ladies</li></ol><p class="mapnote">點站名可放大到該點。直線只表示順序，不是實際步行或搭車路線；虛線圈為加選。</p></div>
+        <ul class="meals" aria-label="今天三餐"><li><i>早</i><b>HI 附近咖啡＋貝果</b><em>US$15–25</em></li><li><i>午</i><b>Great Mall 商場內</b><em>US$25–40</em></li><li class="cand"><i>晚</i><b>HI 附近<s>候選</s></b><em>US$30–50</em></li></ul>
+        <div class="folds" data-day-notes="02/10"><div class="folds-head"><h4>附註</h4><button type="button" class="fold-all" hidden>全部展開</button></div>
+          <details class="fold f-eat"><summary><span class="ft">吃什麼｜點法與備案</span><span class="fs">份量怎麼點、預算、排隊太久改去哪</span></summary><div class="fb"><ul class="plain">
+            <li><strong>08:00 早餐</strong>：咖啡（HI 東側找店範圍：O’Farrell St（Mason St → Powell St），以及 Powell St（O’Farrell St → Geary St））＋貝果／早餐三明治，08:30 搭 BART 前吃完或外帶上車前吃。兩人 US$15–25。</li>
+            <li><strong>12:00–13:00 午餐</strong>：Great Mall 商場內美食區或餐廳，不為午餐離開商場；選熱食、飯碗或三明治，兩人 US$25–40。店家當天看商場指示選。</li>
+            <li><strong>18:15 晚餐</strong>：回 HI 附近吃（O’Farrell St（Mason → Powell）或 Union Square 一帶），不為吃飯另外跨區。兩人 US$30–50。</li>
+          </ul></div></details>
+          <details class="fold f-area"><summary><span class="ft">逛哪一段｜導航範圍</span><span class="fs">找店範圍與地圖定位</span></summary><div class="fb"><ul class="plain"><li><strong>Great Mall</strong>：447 Great Mall Dr, Milpitas；從 Milpitas BART 站／Transit Center 步行約 10–15 分鐘；從 Powell St 出發單程含步行約 1.5 小時。室內購物中心，下雨也能逛。The North Face 在 458 Great Mall Dr（近 Entrance 4），Columbia Factory Store 在 #256A，Coach Outlet 在 234 Great Mall Dr（與 Polo Ralph Lauren Factory Store 相鄰）。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Great%20Mall%20447%20Great%20Mall%20Dr%20Milpitas" target="_blank" rel="noopener">定位地圖</a>｜<a href="https://www.simon.com/mall/great-mall/stores/print" target="_blank" rel="noopener">商場店家列表</a></li><li><strong>Alamo Square</strong>：Hayes／Fulton／Steiner／Scott St 圍起來的公園；Painted Ladies 在東側 Steiner St 700 號一帶。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Alamo%20Square%20Painted%20Ladies%20San%20Francisco" target="_blank" rel="noopener">定位地圖</a></li></ul></div></details>
+          <details class="fold f-stops"><summary><span class="ft">景點介紹與加選</span><span class="fs">每個景點是什麼、哪些可跳過</span></summary><div class="fb"><ul class="stops">
+          <li class="hi"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Great%20Mall%20Milpitas" target="_blank" rel="noopener">Great Mall Milpitas</a>：Outlet 購物，主要買 The North Face、Columbia、Coach、Polo Ralph Lauren<small class="place-description">Great Mall 是灣區南邊的大型室內 outlet 購物中心，品牌 outlet 與折扣店混合，鄰近 Milpitas BART 站。四家都已在官方門市頁或商場目錄確認；各店庫存、尺寸與折扣不同，想買特定款式可事先打電話問。Nike Factory Store、Levi's 也在同一商場，有時間再順逛。</small></li>
+          <li class="hi"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Alamo%20Square%20Painted%20Ladies%20San%20Francisco" target="_blank" rel="noopener">Painted Ladies（Alamo Square）</a>：20–30 分鐘<small class="place-description">一排 1890 年代的彩色維多利亞式木造房子，背後是市中心天際線，是美劇《歡樂滿屋》（Full House）片頭的場景。從公園東側斜坡拍最經典；房子是私人住宅，只在公園這邊拍。</small></li>
+          <li class="opt">Chase Center 補訪：本日以購物為主，不安排；若 2/4 未完成，改到 2/11</li>
+        </ul></div></details>
+          <details class="fold f-warn"><summary><span class="ft">提醒</span><span class="fs">稅金、免稅額與行李空間見下方「Outlet 購物筆記」</span></summary><div class="fb"><p>稅金、免稅額與行李空間見下方「Outlet 購物筆記」。Great Mall 是室內商場，可與 2/9 對調：2/9 若下雨，就把金門大橋移到這天、購物移到 2/9。原本這天的 Golden Gate Park、Tartine 早餐、西岸海景與 Haight-Ashbury 切片 Pizza 移到「其他想去的地方」。</p></div></details>
+          <details class="fold f-shop"><summary><span class="ft">Outlet 購物筆記</span><span class="fs">四家店位置、稅金、免稅額、行李空間</span></summary><div class="fb">
+          <h4>Outlet 購物筆記｜四家店資訊</h4>
+          <ul class="plain">
+            <li><strong>The North Face</strong>：458 Great Mall Dr（Space 458），最近入口 Entrance 4。 <a href="https://locations.thenorthface.com/en-us/ca/milipitas/usa335" target="_blank" rel="noopener">官方門市頁</a></li>
+            <li><strong>Columbia Factory Store</strong>：447 Great Mall Dr #256A，電話 (408) 273-7000。 <a href="https://stores.columbia.com/milpitas-factory-store" target="_blank" rel="noopener">官方門市頁</a></li>
+            <li><strong>Coach Outlet</strong>：234 Great Mall Dr，位於 Saks OFF 5TH 與 Polo Ralph Lauren 之間。</li>
+            <li><strong>Polo Ralph Lauren Factory Store</strong>：與 Coach Outlet 相鄰。</li>
+            <li><strong>有空再逛</strong>：Nike Factory Store、Puma、Converse、Levi's 也在 Great Mall。</li>
+            <li><strong>店面大小與庫存查不到</strong>：官網與商場目錄只列地址，各店庫存、尺寸與折扣不同；想買特定款式或尺寸，出發前一兩週打電話問。</li>
+            <li><strong>購物順序</strong>：先買 The North Face、Columbia 的外套（最佔空間），再逛 Coach、Polo，邊買邊估行李空間。</li>
+          </ul>
+          <h4>買之前要知道</h4>
+          <ul class="plain">
+            <li><strong>銷售稅不能退</strong>：美國標價不含稅，結帳另加約 9–10%，沒有退稅制度。</li>
+            <li><strong>台灣入境免稅額</strong>：自用物品每人約 NT$20,000，超過要申報；兩人買多時留意，出發前查關務署最新規定。</li>
+            <li><strong>行李空間</strong>：回程 27 吋箱可能裝不下，可在 outlet 買折扣行李箱（如 Samsonite）；確認星宇回程每人托運件數與重量。</li>
+            <li><strong>交通</strong>：兩人各準備 Clipper 卡（實體或手機錢包）；BART 單程含步行約 1.5 小時，回程避開傍晚尖峰會比較好坐。</li>
+          </ul>
+        </div></details>
+        </div>
+      </div>
+    </li>
+
+    <li class="day sf">
+      <div class="rail" aria-hidden="true"><span class="node term"></span></div>
+      <div class="daycard">
+        <div class="dayhead"><span class="date mono">02/11</span><span class="dow">週四</span><span class="chip ghost">SFO 23:10 起飛</span></div>
+        <h3>Mission 文化與捲餅 ＋ 回程</h3>
+        <div class="photos"><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Center_bikeway_on_Valencia_Street%2C_August_2024.jpg/500px-Center_bikeway_on_Valencia_Street%2C_August_2024.jpg" alt="Valencia Street" loading="lazy" decoding="async" width="500" height="333"><figcaption>Valencia Street<a class="credit" href="https://commons.wikimedia.org/wiki/File:Center_bikeway_on_Valencia_Street%2C_August_2024.jpg" target="_blank" rel="noopener">© Pi.1415926535 · CC BY-SA 4.0</a></figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Shredded_pork_burrito.jpg/500px-Shredded_pork_burrito.jpg" alt="Mission-style burrito（示意）" loading="lazy" decoding="async" width="500" height="333"><figcaption>Mission-style burrito（示意）<a class="credit" href="https://commons.wikimedia.org/wiki/File:Shredded_pork_burrito.jpg" target="_blank" rel="noopener">© Swift Benjamin · CC BY 2.0</a></figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Dolores_Park_May_2025.jpg/500px-Dolores_Park_May_2025.jpg" alt="Dolores Park" loading="lazy" decoding="async" width="500" height="333"><figcaption>Dolores Park<a class="credit" href="https://commons.wikimedia.org/wiki/File:Dolores_Park_May_2025.jpg" target="_blank" rel="noopener">© Alexwennerberg · CC0</a></figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Entering_the_Castro_district%2C_San_Francisco_%2831984322697%29.jpg/500px-Entering_the_Castro_district%2C_San_Francisco_%2831984322697%29.jpg" alt="Castro" loading="lazy" decoding="async" width="500" height="333"><figcaption>Castro<a class="credit" href="https://commons.wikimedia.org/wiki/File:Entering_the_Castro_district%2C_San_Francisco_%2831984322697%29.jpg" target="_blank" rel="noopener">© Mike McBey · CC BY 2.0</a></figcaption></figure></div>
+        <div class="tl" data-timeline="02/11"><ul><li><b>08:30–10:00</b><span>早餐、整理行李，提早退房寄放</span></li><li><b>10:00–10:45</b><span>前往 Mission</span></li><li><b>10:45–12:00</b><span>壁畫、街區散步</span></li><li><b>12:00–13:00</b><span>午餐：Mission-style burrito</span></li><li><b>13:00–15:00</b><span>Dolores Park／Castro 擇一，有餘裕再兩者串聯</span></li><li><b>15:00–16:30</b><span>咖啡、最後採買或返回旅館；球場補訪需替換下午行程</span></li><li><b>16:30–17:30</b><span>提早吃晚餐、回 HI 取行李、確認交通</span></li><li><b>18:00–18:30</b><span>建議從 HI 出發往 SFO，保留步行、候車與延誤緩衝</span></li><li><b>19:30–20:00前</b><span>目標已到 SFO 國際航廈，辦理報到、托運與安檢</span></li><li><b>23:10</b><span>預定航班起飛</span></li></ul></div>
+        <div class="daymap" data-map="02/11"><div class="map" role="img" aria-label="02/11 路線地圖"></div><ol class="mapstops"><li>HI 退房寄放</li><li>Clarion Alley</li><li>El Farolito</li><li>Dolores Park</li><li class="opt">Castro</li><li>HI 取行李</li><li>SFO 23:10</li></ol><p class="mapnote">點站名可放大到該點。直線只表示順序，不是實際步行或搭車路線；虛線圈為加選。</p></div>
+        <ul class="meals" aria-label="今天三餐"><li><i>早</i><b>HI 附近咖啡＋麵包</b><em>US$15–25</em></li><li><i>午</i><b>El Farolito</b><em>US$25–40</em></li><li><i>晚</i><b>O’Farrell St 簡餐</b><em>US$30–45</em></li></ul>
+        <div class="folds" data-day-notes="02/11"><div class="folds-head"><h4>附註</h4><button type="button" class="fold-all" hidden>全部展開</button></div>
+          <details class="fold f-eat"><summary><span class="ft">吃什麼｜點法與備案</span><span class="fs">份量怎麼點、預算、排隊太久改去哪</span></summary><div class="fb"><ul class="plain">
+            <li><strong>08:30 早餐</strong>：咖啡（HI 東側找店範圍：O’Farrell St（Mason St → Powell St），以及 Powell St（O’Farrell St → Geary St））＋小份麵包，兩人 US$15–25，保留午餐胃口。</li>
+            <li><strong>12:00–13:00 午餐｜已選定</strong>：<a href="https://elfarolitosf.com/menu/" target="_blank" rel="noopener">El Farolito｜Mission 區分店</a>：兩人先共點一個 burrito 切半；若想同餐比較 taco，可改先點兩個 taco，再決定是否加一個 burrito 分享，不一次全點。Taco 是小餅皮包餡，burrito 是大份捲餅；可比較牛肉與豬肉等不同口味。兩人 US$25–40；分店位置與壁畫路線出發前一起確認。</li>
+            <li><strong>16:30–17:30 晚餐</strong>：回 HI 取行李前吃熱湯、熟食飯碗或三明治，固定回到 HI 東側 O’Farrell St（Mason → Powell）找店，避免取行李前再跨區；以好消化、快速吃完為主。兩人 US$30–45；若午餐太飽可延至機場吃，但仍先準時出發。</li>
+          </ul></div></details>
+          <details class="fold f-area"><summary><span class="ft">逛哪一段｜導航範圍</span><span class="fs">找店範圍與地圖定位</span></summary><div class="fb"><ul class="plain"><li><strong>Mission 壁畫與街區</strong>：Clarion Alley（Mission → Valencia）看壁畫，Valencia St（17th → 20th）逛店。若午餐選 24th St 的分店，需另移動，不視為同一小段。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Clarion%20Alley%20Valencia%20Street%20San%20Francisco" target="_blank" rel="noopener">定位地圖</a></li><li><strong>公園或 Castro</strong>：Dolores Park 限公園本體（18th／20th、Dolores／Church 圍成區域）；Castro 限 Castro St（Market → 19th），以 Castro／18th 路口定位。兩者間需另外移動。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Castro%20Street%2018th%20Street%20San%20Francisco" target="_blank" rel="noopener">定位地圖</a></li><li><strong>取行李前晚餐</strong>：回 HI 東側 O’Farrell St（Mason → Powell）找店，再回 312 Mason St 拿行李；不在機場出發前追加其他街區。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Powell%20Street%20OFarrell%20Street%20San%20Francisco" target="_blank" rel="noopener">定位地圖</a></li></ul></div></details>
+          <details class="fold f-stops"><summary><span class="ft">景點介紹與加選</span><span class="fs">每個景點是什麼、哪些可跳過</span></summary><div class="fb"><ul class="stops">
+          <li>11:00 前退房，向 HI 寄放行李（另付費）</li>
+          <li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Mission%20District%20San%20Francisco" target="_blank" rel="noopener">Mission District San Francisco</a>：白天看壁畫、吃 Mission-style burrito<small class="place-description">Mission 是拉丁裔文化鮮明的街區，可以透過巷弄壁畫看社區故事，再吃當地代表性的 Mission-style burrito：份量較大的美式墨西哥捲餅；本次先以 Clarion Alley（Mission → Valencia）看壁畫，再沿 Valencia St（17th → 20th）逛店；午餐另移動至所選分店，不預設整區都在同一條街。</small></li>
+          <li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Mission%20Dolores%20Park%20San%20Francisco" target="_blank" rel="noopener">Mission Dolores Park San Francisco</a> 或 <a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Castro%20District%20San%20Francisco" target="_blank" rel="noopener">Castro District San Francisco</a> 擇一；有餘裕可兩者都逛<small class="place-description">Dolores Park：坡地草坪公園，適合坐著休息、野餐與看市區景色。Castro：與 LGBTQ+ 社群及平權歷史密切相關的街區，可看彩虹旗、歷史街景與店家，感受舊金山的多元文化。</small></li>
+          <li class="opt">Oracle Park 外觀：若 2/4 未完成且時間充裕，可替換下午街區行程</li>
+          <li class="opt">Chase Center／Thrive City：只作最後補訪；不影響取行李與機場時間</li>
+          <li>傍晚回 HI 取行李，出發前確認 BART 營運與機場路線</li>
+          <li class="hi">目標 19:30－20:00 抵達 SFO 國際航廈，搭 23:10 班機；依當日交通倒推離開旅館時間</li>
+        </ul></div></details>
+          <details class="fold f-warn"><summary><span class="ft">提醒</span><span class="fs">最後一天留在市區，不安排 Oakland、Sausalito 或其他跨城行程</span></summary><div class="fb"><p>最後一天留在市區，不安排 Oakland、Sausalito 或其他跨城行程。保留取行李與機場報到緩衝，未完成的加選點可以跳過。</p></div></details>
+        </div>
+      </div>
+    </li>
+
+  </ol>
+  <details class="fold f-more card-fold"><summary><span class="ft">其他想去的地方</span><span class="fs">備選池：SFMOMA、Oakland、金門公園、Haight…依興趣替換</span></summary><div class="fb"><ul class="plain">
+      <li>Exploratorium／SFMOMA：室內文化備選，挑有興趣的一館；先查營業日與展覽。<small class="place-description">Exploratorium 是強調動手操作的科學探索館，可玩光影、感官等互動展品；SFMOMA 是現代與當代藝術館，適合看繪畫、攝影與裝置作品。前者偏動手體驗，後者偏藝術欣賞。</small></li>
+      <li>Oakland Museum of California ＋ Lake Merritt：對加州歷史、藝術與移民文化有興趣時，可替換一個完整市區日。<small class="place-description">Oakland 是海灣對岸的另一座城市。OMCA 從藝術、歷史與自然等角度介紹加州；Lake Merritt 是市區的湖泊與環湖休憩空間，可以搭配散步、看水鳥，體驗東灣城市生活。</small></li>
+      <li>Haight-Ashbury ＋ Slice House 切片 Pizza：原 2/10 晚上，因不順路移出。<small class="place-description">1960 年代嬉皮文化的發源街區，有彩色街景、復古服飾與唱片店；Slice House（1535 Haight St）是 Tony Gemignani 的切片 Pizza 店。從 Painted Ladies 搭 7 號公車往西約 10 分。</small></li><li>不排的點：冰球（沒興趣）、登惡魔島（二月太冷）、Cable Car Museum、Japantown／Fillmore（對台灣人不新鮮）、Twin Peaks（要晴天又要叫車）。Sausalito 已含在 2/9 紅杉林團裡。</li>
+      <li>舊金山交響樂團 Lunar New Year Concert：保留參考，但原先 2/6 檔期與 Sacramento 看球衝突，除非更改跨城安排，否則不加入。<small class="place-description">這是以農曆新年為主題的交響音樂會，可在音樂廳聽管弦樂演出；本次只保留為參考，不安排購票。</small></li>
+      <li>Golden Gate Park ＋ Tartine Inner Sunset（原 2/10 行程）：改為 outlet 日後暫不排，有空檔時再替換。<small class="place-description">Tartine Inner Sunset（1226 9th Ave）吃咖啡與 Morning Bun，再到金門公園選 California Academy of Sciences（水族館、雨林、天文館）或 de Young 美術館二選一；晴天可改 Ocean Beach、Lands End＋Sutro Baths 或 Twin Peaks 看海景與市景。</small></li>
+      <li>Google／矽谷此次不安排（2/10 去 Milpitas 只為 outlet 購物）；惡魔島保留岸邊觀景體驗。</li>
+    </ul></div></details>
+</section>
+
+<!-- ============ food ============ -->
+<section id="food-sec" data-tab="food">
+  <div class="sign sf">
+    <span class="rule" aria-hidden="true"></span>
+    <h2><span class="en">Food</span><span class="zh">九天吃什麼</span></h2>
+    <p class="sub">金額都是兩人合計的規劃估算（含稅與小費、不含酒）。虛線框是還沒訂位的候選；點日期可跳到當天行程。</p>
+  </div>
+  <div class="mealgrid"><a class="mg-row sf" href="#day-0203"><span class="mg-d"><b>02/03</b>週三</span><span class="mg-m none"><i>早</i>—</span><span class="mg-m none"><i>午</i>—</span><span class="mg-m"><i>晚</i>SFO 機場簡餐（餓了才買）<em>US$25–45</em></span></a><a class="mg-row sf" href="#day-0204"><span class="mg-d"><b>02/04</b>週四</span><span class="mg-m"><i>早</i>Boichik Bagels<em>US$15–25</em></span><span class="mg-m"><i>午</i>Ferry Building 市集<em>US$30–50</em></span><span class="mg-m cand"><i>晚</i>Cheesecake Factory<s>候選</s><em>US$60–90</em></span></a><a class="mg-row sf" href="#day-0205"><span class="mg-d"><b>02/05</b>週五</span><span class="mg-m"><i>早</i>HI 附近咖啡＋麵包<em>US$15–25</em></span><span class="mg-m"><i>午</i>In-N-Out（＋Boudin 分食）<em>US$35–50</em></span><span class="mg-m cand"><i>晚</i>Ferry Building 一帶<s>候選</s><em>US$30–50</em></span></a><a class="mg-row sac" href="#day-0206"><span class="mg-d"><b>02/06</b>週六</span><span class="mg-m"><i>早</i>外帶咖啡＋貝果<em>US$15–25</em></span><span class="mg-m"><i>午</i>Steamers Bakery<em>US$35–50</em></span><span class="mg-m"><i>晚</i>Yard House／Chipotle<em>US$60–90</em></span></a><a class="mg-row sac" href="#day-0207"><span class="mg-d"><b>02/07</b>週日</span><span class="mg-m"><i>早</i>Steamers／J St 咖啡<em>US$20–40</em></span><span class="mg-m cand"><i>午</i>Railroad Fish &amp; Chips<s>候選</s><em>US$25–40</em></span><span class="mg-m"><i>晚</i>Chipotle DOCO<em>US$30–45</em></span></a><a class="mg-row sf" href="#day-0208"><span class="mg-d"><b>02/08</b>週一</span><span class="mg-m"><i>早</i>J St 咖啡＋麵包<em>US$20–30</em></span><span class="mg-m"><i>午</i>HI 附近簡餐<em>US$30–45</em></span><span class="mg-m cand"><i>晚</i>HI 附近<s>候選</s><em>US$30–50</em></span></a><a class="mg-row sf" href="#day-0209"><span class="mg-d"><b>02/09</b>週二</span><span class="mg-m"><i>早</i>HI 附近咖啡（外帶）<em>US$15–25</em></span><span class="mg-m"><i>午</i>Union Square 一帶簡餐<em>US$30–45</em></span><span class="mg-m cand"><i>晚</i>HI 附近<s>候選</s><em>US$30–50</em></span></a><a class="mg-row sf" href="#day-0210"><span class="mg-d"><b>02/10</b>週三</span><span class="mg-m"><i>早</i>HI 附近咖啡＋貝果<em>US$15–25</em></span><span class="mg-m"><i>午</i>Great Mall 商場內<em>US$25–40</em></span><span class="mg-m cand"><i>晚</i>HI 附近<s>候選</s><em>US$30–50</em></span></a><a class="mg-row sf" href="#day-0211"><span class="mg-d"><b>02/11</b>週四</span><span class="mg-m"><i>早</i>HI 附近咖啡＋麵包<em>US$15–25</em></span><span class="mg-m"><i>午</i>El Farolito<em>US$25–40</em></span><span class="mg-m"><i>晚</i>O’Farrell St 簡餐<em>US$30–45</em></span></a></div>
+  <div class="sug note" data-food-plan="overview"><strong>選餐原則｜台灣人聽過、只有在美國吃得到，而且要順路</strong><br>專程去吃的只留「非吃不可」的；其他餐都在當天路線上就近吃。已排入：2/4 Boichik Bagels 與 Cheesecake Factory、2/5 In-N-Out＋Boudin 酸麵包濃湯＋Ghirardelli、2/6–2/7 Old Sacramento 與 Chipotle、2/11 Mission burrito。每人每餐上限約 NT$3,000（約 US$93，含稅與小費）。State Bird、A16、Sotto Mare、Slice House 已移出（價格高、不順路，或台灣人沒聽過）。所有金額為<strong>兩人合計的規劃估算（美元）</strong>，含稅與小費、不含酒；2027 年出發前重查營業日與價格。</div>
+  <div class="sug note" data-portions="small-appetite"><strong>兩人小食量｜先少量，吃完再加</strong><br>美國餐點大小依店家與品項差很多，不預設兩人一定要各點一份主餐。切片 Pizza 先共 2 片、Bagel 先 1 個切半、Burrito 先 1 個分食；炸魚薯條先點一份分食。桌邊服務餐廳先詢問能否共享、是否有分食費或最低消費；Cioppino 等較大份餐點先確認份量再決定，無須勉強點。可以說「We have small appetites. Can we share this?」請店員建議。原列餐費保留作寬鬆預算，不是建議一定點滿；不靠剩食外帶來合理化點太多。</div>
+  <div class="card" style="margin-top:16px">
+    <h3>還能體驗的美式餐點｜選擇加入，不必吃齊</h3>
+    <ul class="plain">
+      <li><strong>最值得補一餐：美式早餐／Diner</strong>。蛋、培根、Hash Browns 薯絲餅與 Pancakes 美式鬆餅；或 Biscuits and Gravy（美式鬆軟鹹司康淋肉汁，不是餅乾）。Sacramento 可參考 <a href="https://www.themorningfork.com/new-menu/" target="_blank" rel="noopener">The Morning Fork｜1111 21st St</a>，需要另到 Midtown，列替換候選；不為早餐壓縮 2/8 列車時間。</li>
+      <li><strong>球場小吃</strong>：Hot Dog 熱狗或 Nachos 玉米片搭起司醬可在一般餐廳遇到時試；本次兩場球賽都在場外吃完，不安排場內餐。</li>
+      <li><strong>熟食三明治</strong>：Pastrami 香料煙燻牛肉或 Reuben（通常為鹽醃牛肉、酸菜、起司與醬汁）的美式熟食店體驗；Deli Board 是下方備選，實際組合看菜單。</li>
+      <li><strong>甜點可兩人分一份</strong>：Apple Pie 蘋果派、Pecan Pie 胡桃派或 Cheesecake 起司蛋糕；路過烘焙店或餐廳有供應再吃，不為湊種類增加交通。</li>
+    </ul>
+    <h3>美食取捨｜我會優先推薦的體驗</h3>
+    <ul class="plain">
+      <li><strong>優先：Tartine 烘焙＋Acme 麵包</strong>。Acme 配合 2/4 Ferry Building 午餐；Tartine 原排 2/10 早餐，因改為 outlet 日暫不排，若 2/9 或 2/11 早上有空可補（Inner Sunset 或 Mission 店）；體驗舊金山的烘焙與麵包文化，不需要每餐都進餐廳。</li>
+      <li><strong>有興趣再替換：Deli Board 美式熟食三明治</strong>。東岸熟食店風格搭配西岸變化，厚肉餡、起司與醬料是重點；位於 1058 Folsom St，並非每日景點旁。適合若另排 SoMa／SFMOMA 時取代午餐，不額外吃第二餐。官方目前僅週二至週日午間外帶，不能排在 2/8 週一或晚餐；兩人預留 US$50–70，2027 年再核對。<a href="https://www.deliboardsf.com/" target="_blank" rel="noopener">店家資訊</a></li>
+      </ul>
+  </div>
+</section>
+
 <!-- ============ air segments ============ -->
-<section id="flights">
+<section id="flights" data-tab="stay">
   <div class="sign">
     <span class="rule" aria-hidden="true"></span>
     <h2><span class="en">Air</span><span class="zh">航段</span></h2>
@@ -482,7 +973,7 @@ footer a{color:var(--ink)}
 </section>
 
 <!-- ============ lodging ============ -->
-<section id="stay">
+<section id="lodging" data-tab="stay">
   <div class="sign sac">
     <span class="rule" aria-hidden="true"></span>
     <h2><span class="en">Stay</span><span class="zh">住宿分配</span></h2>
@@ -519,7 +1010,7 @@ footer a{color:var(--ink)}
   <div class="card" style="margin-top:16px">
     <h3>舊金山已訂房｜HI San Francisco Downtown Hostel</h3>
     <p><strong>Agoda 訂房完成，尚待自動扣款。</strong>兩段各 1 間房、3 晚；本次為 2 位成人同行。</p>
-    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=HI+San+Francisco+Downtown+Hostel+312+Mason+Street" target="_blank" rel="noopener">312 Mason Street, San Francisco, CA 94102</a>。機場可搭 BART 至 Powell St，再步行到旅館。</p>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=HI+San+Francisco+Downtown+Hostel+312+Mason+Street" target="_blank" rel="noopener">312 Mason Street, San Francisco, CA 94102</a>。2/3 抵達當晚叫 Uber（UberX 約 US$40–50，含小費約 US$50–60）直接到門口；平日往返機場也可搭 BART 至 Powell St（每人約 US$9.65），再步行約 6–8 分鐘到旅館。</p>
     <div class="stay">
       <div class="alt">
         <h3>第一段｜2027/02/03 → 02/06｜3 晚</h3>
@@ -550,438 +1041,8 @@ footer a{color:var(--ink)}
   </div>
 </section>
 
-<!-- ============ daily route ============ -->
-<section id="route">
-  <div class="sign sf">
-    <span class="rule" aria-hidden="true"></span>
-    <h2><span class="en">Route</span><span class="zh">每日路線</span></h2>
-    <p class="sub">九個車站，兩個轉乘點。線的顏色是當晚住哪裡；雙圈站是移動日。行程項目前的虛線小圈是還沒決定去不去的備選項目。</p>
-  </div>
-
-  <div class="sug note" style="margin-top:20px">
-    <span class="tag">提醒</span>二月是舊金山的雨季，白天大約 <span class="mono">9–15°C</span>，日落約 <span class="mono">17:40</span>。帶防水外套與折傘；天氣不好時，2/9 金門大橋區可以和 2/10 室內 Great Mall 購物日互換。
-  </div>
-
-  <div class="sug"><span class="tag">時間說明</span>各日「這天逛哪一段」是本次建議找店／散步範圍，不是行政邊界或安全保證；地圖連結定位到入口或代表路口，實際步行依導航與現場動線。以下皆為美國當地時間，供安排節奏，並非已預訂的交通班次。用餐安排見每天「今天吃什麼」，部分簡餐店家待選；跨城列車、球賽、商店與館舍時間須另核對。一般行程可前後浮動 30–60 分鐘，延誤時先減少加選景點，保留休息與進場／機場緩衝。</div>
-
-  <div class="sug note" data-food-plan="overview"><strong>用餐安排｜特色餐與彈性簡餐穿插</strong><br>已選方向：2/4 Boichik Bagels 早餐、2/5 In-N-Out、2/7 美式 BBQ、2/10 切片 Pizza、2/11 Taco＋Burrito。每天都有早餐、午餐與晚餐安排；未定店名的餐次先列食物與區域，避免為吃飯繞路。生蠔不安排，Tony’s 整張披薩餐廳先不排，改以切片披薩為主，不為它移除 Japantown。<br>State Bird 與 A16 是新增候選，尚未訂位，可選一餐或兩餐皆不選；需配合預算與體力。所有金額為<strong>兩人合計的規劃估算（美元）</strong>，含預留稅費與桌邊服務小費、不含酒；不是店家報價，特殊附加費另核對。2027 年出發前重查營業日、菜單、訂位及價格；球賽與交通時間優先，不為排隊壓縮入場緩衝。</div>
-  <div class="sug note" data-portions="small-appetite"><strong>兩人小食量｜先少量，吃完再加</strong><br>美國餐點大小依店家與品項差很多，不預設兩人一定要各點一份主餐。切片 Pizza 先共 2 片、Bagel 先 1 個切半、Burrito 先 1 個分食；BBQ 先問最小拼盤與肉量，配菜只點一樣。桌邊服務餐廳先詢問能否共享、是否有分食費或最低消費；Cioppino 等較大份餐點先確認份量再決定，無須勉強點。可以說「We have small appetites. Can we share this?」請店員建議。原列餐費保留作寬鬆預算，不是建議一定點滿；不靠剩食外帶來合理化點太多。</div>
-  <ol class="route">
-
-    <li class="day sf">
-      <div class="rail" aria-hidden="true"><span class="node term"></span></div>
-      <div class="daycard">
-        <div class="dayhead"><span class="date mono">02/03</span><span class="dow">週三</span><span class="chip">住 舊金山</span></div>
-        <h3>抵達舊金山</h3>
-        <div class="sug note" data-timeline="02/03">
-          <h4 style="margin:0 0 10px">大致時間線｜當地時間</h4>
-          <ul class="plain">
-            <li><strong>19:10</strong>　航班預定抵達 SFO</li>
-            <li><strong>19:10–21:10</strong>　入境、領行李與交通準備；預留約 1–2 小時，排隊久則順延</li>
-            <li><strong>21:10–22:30</strong>　前往 HI Downtown、辦入住；依實際出關時間調整</li>
-            <li><strong>入住後</strong>　簡單吃點東西、休息；可先在機場買食物，避免依賴深夜店家</li>
-          </ul>
-        </div>
-        <div class="sug note" data-meals="02/03">
-          <h4>今天吃什麼｜兩人份規劃</h4>
-          <ul class="plain">
-            <li><strong>早餐／午餐</strong>：依出發地與機上供餐；這天不另排舊金山市區餐廳。</li>
-            <li><strong>晚餐／抵達後</strong>：機上先吃一餐；落地後若餓，在 SFO 找仍營業的三明治、熱食或湯品。晚到旅館以休息為主，不專程找名店。兩人另備 US$25–45，未吃則不需花這筆。</li>
-          </ul>
-        </div>
-        <div class="sug note" data-area="02/03"><h4>這天逛哪一段｜找店與導航範圍</h4><ul class="plain"><li><strong>住宿定位</strong>：HI Downtown，312 Mason St；今晚直接到住宿。隔天找早餐用 O’Farrell St（Mason → Powell）及 Powell St（O’Farrell → Geary），不是整個 Union Square。 <a href="https://www.google.com/maps/search/?api=1&amp;query=HI%20San%20Francisco%20Downtown%20Hostel%20312%20Mason%20St" target="_blank" rel="noopener">定位地圖</a></li></ul></div>
-        <h4>景點細節與加選</h4>
-        <ul class="stops">
-          <li><span class="when">19:10</span>抵達 SFO</li>
-          <li>入境、領行李後前往已訂的 HI San Francisco Downtown Hostel（312 Mason St）</li>
-          <li>晚上不排景點：辦理入住、吃簡單晚餐、休息</li>
-        </ul>
-        <p class="tip">兩人帶著 27 吋行李、又是第一次到美國，抵達當晚可直接搭機場官方排班計程車或叫車服務。BART 也可行，但此時以減少轉乘、不要拖著行李找路為優先。</p>
-      </div>
-    </li>
-
-    <li class="day sf">
-      <div class="rail" aria-hidden="true"><span class="node"></span></div>
-      <div class="daycard">
-        <div class="dayhead"><span class="date mono">02/04</span><span class="dow">週四</span><span class="chip">住 舊金山</span></div>
-        <h3>勇士主場日｜Ferry Building ＋ Chase Center</h3>
-        <div class="sug note" data-timeline="02/04">
-          <h4 style="margin:0 0 10px">大致時間線｜當地時間</h4>
-          <ul class="plain">
-            <li><strong>09:00–09:30</strong>　從 HI 出發前往 Boichik Bagels（22 Battery St），依時差彈性順延</li>
-            <li><strong>09:30–10:45</strong>　Bagel 早餐；吃完步行前往 Ferry Building，預留約 10–15 分鐘步行</li>
-            <li><strong>10:45–12:15</strong>　市集、午餐與咖啡</li>
-            <li><strong>12:15–13:45</strong>　海濱散步＋移動；Oracle Park 外觀為加選，時間不足就省略</li>
-            <li><strong>14:00–16:30</strong>　Chase Center／Thrive City 拍照、勇士商店購物；須配合確認後的營業時間</li>
-            <li><strong>16:30–18:00</strong>　Thrive City 的 Gott’s 晚餐，或改 The Bird SoMa（115 New Montgomery St）</li>
-            <li><strong>18:00後</strong>　休息；有精神再短逛 Powell St（O’Farrell → Geary），疲累就回房</li>
-          </ul>
-        </div>
-        <div class="sug note" data-meals="02/04">
-          <h4>今天吃什麼｜兩人份規劃</h4>
-          <ul class="plain">
-            <li><strong>09:30–10:15 早餐｜Bagel 已排入</strong>：<a href="https://boichikbagels.com/pages/locations" target="_blank" rel="noopener">Boichik Bagels｜22 Battery St，Financial District</a>。安排在前往 Ferry Building 之前，這家是紐約風格貝果專門店。兩人可先共點一個貝果加 cream cheese（奶油乳酪），請店員切半；吃完仍餓再加一個不同口味。不必一開始各點一份厚餡貝果三明治。兩人含咖啡先預留 US$15–25，為估算、依實際點法調整。<small>導航 22 Battery St，位於 Battery St 的 Market／Bush 街口區域；吃完往 Market St 海邊方向到 Ferry Building，步行約 10–15 分鐘、依導航調整。店家目前列每日早上營業，2027 年出發前重查；若排隊久可外帶，當日市集午餐改成少量分食。</small></li>
-            <li><strong>10:45–12:15 午餐</strong>：<a href="https://www.ferrybuildingmarketplace.com/shops/acme-bread-company/" target="_blank" rel="noopener">Ferry Building／Acme Bread</a>：逛食品市場，選麵包搭配現場熟食或三明治；Acme 以麵包為主，不把它當成完整熟食餐廳。兩人 US$30–50。生蠔不列入。</li>
-            <li><strong>16:30–18:00 晚餐</strong>：<a href="https://www.gotts.com/location/sfmissionbay/" target="_blank" rel="noopener">Gott’s Roadside｜Thrive City</a>：勇士商店逛完就近吃；優先選當天菜單的非牛肉堡主餐、沙拉或其他熟食，與隔天 In-N-Out 做變化。這餐是順路簡餐，不必另排長時間候位。兩人 US$40–60。若更想吃炸雞，可改回程繞到 <a href="https://www.thebirdsf.com/" target="_blank" rel="noopener">The Bird SoMa｜115 New Montgomery St</a> 吃炸雞三明治（兩人約 US$30–45）；需另安排交通，與 Gott’s 二選一。</li>
-          </ul>
-        </div>
-        <div class="sug note" data-area="02/04"><h4>這天逛哪一段｜找店與導航範圍</h4><ul class="plain"><li><strong>市場與海濱</strong>：Ferry Building（1 Ferry Building）室內市場及外側廣場；海濱先走 Embarcadero 的 Market St → Howard St 段。Oracle Park（24 Willie Mays Plaza）與 Chase Center（1 Warriors Way）另作後續停靠，不必一路走到底。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Ferry%20Building%20San%20Francisco" target="_blank" rel="noopener">定位地圖</a></li><li><strong>球場餐飲</strong>：Thrive City 限 Chase Center 外的 Warriors Way／Terry A Francois Blvd 廣場店面；以 Gott’s（151 Warriors Way）為找店定位點。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Gotts%20Roadside%20151%20Warriors%20Way%20San%20Francisco" target="_blank" rel="noopener">定位地圖</a></li><li><strong>早餐定位</strong>：Boichik Bagels，22 Battery St；由 Battery／Market 街口區域接 Market St 往 Ferry Building。<a href="https://www.google.com/maps/search/?api=1&amp;query=Boichik+Bagels+22+Battery+St+San+Francisco" target="_blank" rel="noopener">貝果店地圖</a></li></ul></div>
-        <h4>景點細節與加選</h4>
-        <ul class="stops">
-          <li>上午慢慢出門，依時差與精神調整起床時間</li>
-          <li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Ferry%20Building%20San%20Francisco" target="_blank" rel="noopener">Ferry Building San Francisco</a>：逛市場、買午餐與咖啡；目前週四農夫市集為 10:00－14:00，2027 年日期與攤商待確認<small class="place-description">Ferry Building 是舊渡輪碼頭改成的美食商場，地標是鐘樓；可以逛食品小店、買外帶，再到海邊吃。室內商店與戶外農夫市集是兩種不同體驗。</small></li>
-          <li>Embarcadero 海濱散步，欣賞海灣大橋；這段不是本行程看惡魔島的主要位置<small class="place-description">Embarcadero 是沿著舊金山東岸的海濱大道，適合看碼頭、海灣與 Bay Bridge。海灣大橋是通往東灣的橋，與紅色的金門大橋不同。</small></li>
-          <li class="hi">下午必排：<a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Chase%20Center%20San%20Francisco" target="_blank" rel="noopener">Chase Center San Francisco</a>／Thrive City，保留約 2－3 小時拍照、逛勇士商店、購買周邊<small class="place-description">Chase Center 是 NBA 勇士隊主場；Thrive City 是球場外的廣場與商店餐飲區。重點是球場外觀合照、逛 Warriors Shop 挑球衣與紀念品；進入球場內部需另有開放活動或導覽，不能當作一般商場自由進入。</small></li>
-          <li class="opt">順路加選：<a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Oracle%20Park%20San%20Francisco" target="_blank" rel="noopener">Oracle Park San Francisco</a> 外觀；可放在去 Chase Center 前，不壓縮勇士購物時間<small class="place-description">Oracle Park 是 MLB 舊金山巨人隊的棒球場，緊鄰海灣；即使不看球，也能看球場外觀、雕像與海灣步道，感受美國棒球文化。</small></li>
-          <li class="opt">Thrive City 咖啡、簡餐或晚餐；疲累就買完周邊回旅館休息</li>
-        </ul>
-        <div class="sug note"><span class="tag">提醒</span><strong>出發前查 Chase Center 館內是否有開放導覽、公開參觀或適合的活動</strong>，核對日期、預約方式、票價與入場限制；目前未確認有可訂導覽。另查 Warriors Shop／勇士商店的非比賽日營業時間及活動日管制。館外廣場與商店可逛，不代表可以進入觀眾席。若 2/4 無法完成，優先另調 2/9 白天補上；2/10 為 outlet 購物日不安排，2/11 僅作最後備援。<a href="https://www.chasecenter.com/events" target="_blank" rel="noopener">官方活動資訊</a>。交通不要沿用「Ferry Building 直接搭 T 線」：T 線現行經 Chinatown／Union Square，實際步行與轉乘於出發前查詢。</div>
-      </div>
-    </li>
-
-    <li class="day sf">
-      <div class="rail" aria-hidden="true"><span class="node"></span></div>
-      <div class="daycard">
-        <div class="dayhead"><span class="date mono">02/05</span><span class="dow">週五</span><span class="chip">住 舊金山</span></div>
-        <h3>纜車、岸邊看惡魔島 ＋ 街區文化 ＋ North Beach 晚餐</h3>
-        <div class="sug note" data-timeline="02/05">
-          <h4 style="margin:0 0 10px">大致時間線｜當地時間</h4>
-          <ul class="plain">
-            <li><strong>08:00–09:00</strong>　早餐、出門</li>
-            <li><strong>09:00–10:00</strong>　Cable Car 排隊與乘車；若加九曲花街，下方時段順延並減少其他加選</li>
-            <li><strong>10:00–11:30</strong>　Aquatic Park 看惡魔島、碼頭短逛；Pier 39／機械遊戲館擇一加選</li>
-            <li><strong>11:30–12:15</strong>　In-N-Out 午餐；接著移動至 North Beach</li>
-            <li><strong>12:15–13:15</strong>　移動、North Beach 咖啡與街區散步，不再吃第二頓午餐</li>
-            <li><strong>13:15–14:30</strong>　City Lights／Chinatown；若加 Coit Tower，替換這段部分行程</li>
-            <li><strong>14:30–15:15</strong>　回 HI 放東西</li>
-            <li><strong>15:15–17:00</strong>　旅館休息、調時差</li>
-            <li><strong>17:00–17:30</strong>　休息後搭車回 North Beach；疲累就改HI 東側 O’Farrell St（Mason → Powell）簡餐</li>
-            <li><strong>17:30–19:00</strong>　Sotto Mare 特色海鮮晚餐候選；候位久就改 Green St（Columbus → Grant）的熟食店</li>
-            <li><strong>19:00–19:30</strong>　有精神再沿 Columbus Ave 店家街段短逛；也可飯後直接回住宿</li>
-            <li><strong>19:30左右</strong>　叫車回 HI，整理隔天 Sacramento 兩晚小包</li>
-          </ul>
-        </div>
-        <div class="sug note" data-meals="02/05">
-          <h4>今天吃什麼｜兩人份規劃</h4>
-          <ul class="plain">
-            <li><strong>08:00 早餐</strong>：咖啡（HI 東側找店範圍：O’Farrell St（Mason St → Powell St），以及 Powell St（O’Farrell St → Geary St））＋小份麵包，為中午漢堡留胃口。兩人 US$15–25。</li>
-            <li><strong>11:30–12:15 午餐｜已選定</strong>：<a href="https://locations.in-n-out.com/154" target="_blank" rel="noopener">In-N-Out｜333 Jefferson St</a>：兩人先各一個單層 Cheeseburger，不先加薯條或奶昔；若想試 Double-Double，可共點一個切半，吃完再決定加點。加州代表漢堡體驗；兩人 US$25–35。</li>
-            <li><strong>12:45–13:15 咖啡／點心</strong>：North Beach 改為咖啡、小點與街區散步，不再安排第二頓完整午餐。不安排 Tony’s 整張披薩；切片 Pizza 留在 2/10，不與漢堡硬吃兩頓午餐。</li>
-            <li><strong>17:30–19:00 晚餐｜特色餐候選</strong>：<a href="https://www.sottomaresf.com/menu" target="_blank" rel="noopener">Sotto Mare｜552 Green St，North Beach</a>，選 Cioppino 番茄海鮮燉湯等熟食，不點生蠔。兩人預留 US$100–140（估算，含稅與小費、不含酒）；先詢問份量再加菜。尚未訂位，營業與候位方式出發前確認；排隊太久就改 Green St（Columbus → Grant）範圍的簡餐。中午 In-N-Out 與晚餐相隔約五小時，下午不再加完整正餐。</li>
-          </ul>
-        </div>
-        <div class="sug note" data-area="02/05"><h4>這天逛哪一段｜找店與導航範圍</h4><ul class="plain"><li><strong>白天海濱</strong>：Aquatic Park 的 Beach St／Hyde St → Jefferson St → In-N-Out（333 Jefferson）；Pier 39 是往東延伸的加選，不自動包含在短逛內。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Aquatic%20Park%20San%20Francisco" target="_blank" rel="noopener">定位地圖</a></li><li><strong>North Beach</strong>：Columbus Ave（Broadway → Union St）；書店以 City Lights（261 Columbus）為起點，晚餐找店限 Green St（Columbus → Grant）。晚間只短走 Green／Columbus 交會處兩側，不重走整段。 <a href="https://www.google.com/maps/search/?api=1&amp;query=City%20Lights%20Booksellers%20San%20Francisco" target="_blank" rel="noopener">定位地圖</a></li><li><strong>Chinatown</strong>：Grant Ave（Broadway → California St）作本次短逛範圍；從北往南走再搭車／步行回 HI，當天依體力決定。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Grant%20Avenue%20California%20Street%20San%20Francisco" target="_blank" rel="noopener">定位地圖</a></li></ul></div>
-        <h4>景點細節與加選</h4>
-        <ul class="stops">
-          <li class="hi">體驗 Cable Car；以 Powell–Hyde 路線到海濱為規劃方向，班次與排隊時間當天確認<small class="place-description">Cable Car 是由地下纜索牽引的歷史登山纜車，本身就是舊金山代表體驗；坐著穿過坡道與街區看城市，不是空中吊掛的纜車。</small></li>
-          <li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Aquatic%20Park%20San%20Francisco" target="_blank" rel="noopener">Aquatic Park San Francisco</a> 岸邊遠望惡魔島：不上島、不需惡魔島船票；能見度依霧雨而定<small class="place-description">Aquatic Park 是漁人碼頭西側的小海灣、沙灘與海濱休憩區；可以沿岸散步、看船和遠處惡魔島。惡魔島是曾作為聯邦監獄的海灣小島，這次只在岸上看外觀。</small></li>
-          <li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Fisherman%27s%20Wharf%20San%20Francisco" target="_blank" rel="noopener">Fisherman's Wharf San Francisco</a> 短逛<small class="place-description">漁人碼頭是帶有漁港歷史的觀光區，有海鮮攤、紀念品店與碼頭景色；適合短逛、買點心，感受熱鬧的海港氣氛。</small></li>
-          <li class="opt">海濱加選：<a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Lombard%20Street%20San%20Francisco" target="_blank" rel="noopener">Lombard Street San Francisco</a> 九曲花街、<a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Pier%2039%20San%20Francisco" target="_blank" rel="noopener">Pier 39 San Francisco</a>、<a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Musee%20Mecanique%20San%20Francisco" target="_blank" rel="noopener">Musee Mecanique San Francisco</a>；依路線挑選，不需全走<small class="place-description">九曲花街：著名的彎曲陡坡街道，從街邊欣賞彎道與住宅、拍照即可。Pier 39：有商店與餐飲的觀光碼頭，可找海獅觀景區，海獅數量依當天而異。Musée Mécanique：收藏老式投幣遊戲機與機械玩具的遊戲館，適合體驗復古美式娛樂。</small></li>
-          <li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=North%20Beach%20San%20Francisco" target="_blank" rel="noopener">North Beach San Francisco</a> 咖啡與街區散步（已在碼頭吃 In-N-Out）；逛 <a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=City%20Lights%20Booksellers%20San%20Francisco" target="_blank" rel="noopener">City Lights Booksellers San Francisco</a><small class="place-description">North Beach 是義大利移民文化濃厚的街區，適合喝咖啡、吃披薩、看街景；名稱有 Beach，但這裡不是沙灘。City Lights 是與「垮掉的一代」文學運動有關的獨立書店，可逛書、看選書與文學氛圍。</small></li>
-          <li class="opt"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Coit%20Tower%20San%20Francisco" target="_blank" rel="noopener">Coit Tower San Francisco</a>：體力好再走，留意上坡<small class="place-description">Coit Tower 是 Telegraph Hill 山頂的白色紀念塔；可看城市景色與塔內歷史壁畫。上觀景層的票券及開放狀況另查，上坡也會比一般街區散步費力。</small></li>
-          <li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Chinatown%20San%20Francisco" target="_blank" rel="noopener">Chinatown San Francisco</a> 短逛；下午回 HI 放戰利品、休息，再吃晚餐<small class="place-description">Chinatown 是歷史悠久的華人街區；可以看中式牌樓、逛雜貨與糕餅店，觀察華人移民文化如何融入美國城市生活。</small></li>
-          <li class="hi">晚上：North Beach 特色晚餐＋Columbus Ave 短逛<small class="place-description">休息後再回義大利文化街區，這次重點是坐下來吃一餐、看餐廳與街道燈光；不需購買活動門票。短逛限店家集中的街段，不加夜間爬坡或海濱長走；若不想晚上出門，直接改 HI 東側 O’Farrell St（Mason → Powell）晚餐與休息。</small></li>
-          <li>晚餐後可叫車直接回 HI；下午回住宿休息會增加一次往返，這是保留體力的安排，並非全程順路</li>
-        </ul>
-        <div class="sug note"><span class="tag">提醒</span>2/5 晚上改為可提早結束的晚餐與街區體驗。下午休息照留，隔天還要搭車到 Sacramento；不需為晚餐等候太久。Chinatown 春節相關活動日期另查官方公告，不預設有夜間活動。</div>
-      </div>
-    </li>
-
-    <li class="day sac x-sac">
-      <div class="rail" aria-hidden="true"><span class="node xf"></span></div>
-      <div class="daycard">
-        <div class="dayhead"><span class="date mono">02/06</span><span class="dow">週六</span><span class="chip">住 Sacramento</span></div>
-        <h3>移動日：前往 Sacramento ＋ 國王 vs 太陽</h3>
-        <div class="sug note" data-timeline="02/06">
-          <h4 style="margin:0 0 10px">大致時間線｜當地時間</h4>
-          <ul class="plain">
-            <li><strong>07:30–08:30</strong>　早餐、整理兩晚小包、退房／寄放大箱</li>
-            <li><strong>08:30起</strong>　前往 SFC 接駁站；實際出門時間按訂妥班次倒推，提早 20–30 分鐘到站</li>
-            <li><strong>上午出發</strong>　目標選約 09:00–10:00 出發的聯程；此為選班目標，不是已確認班表</li>
-            <li><strong>約12:00–13:30</strong>　目標抵達 Sacramento、前往 Holiday Inn 寄放行李；依列車實際抵達時間順延</li>
-            <li><strong>13:00–15:00</strong>　午餐、Old Sacramento 短逛；若到站較晚，先吃飯再入住</li>
-            <li><strong>15:00–16:30</strong>　入住與休息；可入住時間以飯店規定為準</li>
-            <li><strong>16:30–17:30</strong>　Yard House（DOCO）提早吃晚餐，候位久就改 Chipotle DOCO，進場前吃完</li>
-            <li><strong>約17:45–18:15</strong>　前往球場；若 19:00 開球，目標提早 45–60 分鐘入場，開門時間待查</li>
-            <li><strong>19:00（待核對）</strong>　國王 vs 太陽；以官方賽程與門票為準</li>
-            <li><strong>散場後</strong>　直接回飯店；不預設比賽結束時間</li>
-          </ul>
-        </div>
-        <div class="sug note" data-meals="02/06">
-          <h4>今天吃什麼｜兩人份規劃</h4>
-          <ul class="plain">
-            <li><strong>07:30 早餐</strong>：咖啡、貝果或蛋三明治外帶，搭車前吃；可前晚準備麵包，避免為早餐錯過接駁。兩人 US$15–25。</li>
-            <li><strong>抵達後午餐</strong>：<a href="https://www.steamersoldsac.com/store" target="_blank" rel="noopener">Steamers Bakery & Café｜Old Sacramento</a>：美式咖啡館，選湯、沙拉或三明治，配合抵達時間確認仍供餐；若列車晚到，改DOCO 的 K St 步行廣場（4th → 5th St）找簡餐，以 Yard House 為定位點。兩人 US$35–50。</li>
-            <li><strong>16:30–17:30 晚餐</strong>：先以 <a href="https://www.google.com/maps/search/?api=1&amp;query=Yard+House+405+K+Street+Sacramento" target="_blank" rel="noopener">Yard House｜405 K St，#100</a> 作為候選。這是美式休閒餐廳，可看當天菜單選雞翅、三明治或主餐；餐點未預訂。兩人預留 US$60–90（含稅與小費的估算，不含酒）。<small>DOCO 是 Downtown Commons，指 Golden 1 Center 周圍的商店、餐廳與廣場，不是另一座車站。從 Holiday Inn（300 J St）往 4th St／K St 路口走到餐廳，估約 5–10 分鐘，依飯店出口與現場動線調整；餐後沿 DOCO 廣場走向票券指定球場入口，另留步行與安檢時間。<a href="https://www.google.com/maps/dir/?api=1&amp;origin=Holiday+Inn+Sacramento+Downtown+Arena+300+J+St&amp;destination=Yard+House+405+K+St+Sacramento&amp;travelmode=walking" target="_blank" rel="noopener">飯店到餐廳步行導航</a>。它的優點是看球前方便與美式餐酒館氣氛，並非這趟必吃名店；出發前查營業與候位。若 16:30 到店後被告知要等超過 20–30 分鐘，改到 Chipotle DOCO（615 David J Stern Walk，K／7th St 方向）買餐並在店內或回飯店吃完，不為排隊犧牲入場緩衝。</small></li>
-          </ul>
-        </div>
-        <div class="sug note" data-area="02/06"><h4>這天逛哪一段｜找店與導航範圍</h4><ul class="plain"><li><strong>Old Sacramento</strong>：2nd St（I St → L St）及 K St（Front → 2nd St）；以 2nd／K 路口定位，河岸 Front St 為短程加選。 <a href="https://www.google.com/maps/search/?api=1&amp;query=2nd%20Street%20K%20Street%20Sacramento" target="_blank" rel="noopener">定位地圖</a></li><li><strong>DOCO 晚餐</strong>：K St 步行廣場（4th → 5th St），定位 Yard House（405 K St）；飯後走向 Golden 1 Center 票券指定入口。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Yard%20House%20405%20K%20Street%20Sacramento" target="_blank" rel="noopener">定位地圖</a></li></ul></div>
-        <h4>景點細節與加選</h4>
-        <ul class="stops">
-          <li>上午從 HI Downtown 退房；跨夜寄放確認後，大箱留旅館，只帶兩晚小包</li>
-          <li class="hi">前往 SFC 接駁站（目前為 401 Mission St，Mission／Fremont 路口）→ 接駁巴士到 Emeryville（EMY）→ Capitol Corridor 到 Sacramento（SAC）</li>
-          <li>抵達後先到 Holiday Inn Downtown–Arena 寄放或入住，不帶行李進球場</li>
-          <li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Old%20Sacramento%20Waterfront" target="_blank" rel="noopener">Old Sacramento Waterfront</a> 輕鬆散步、找午餐<small class="place-description">Old Sacramento 是保留淘金與鐵路時代風貌的河岸老街區；可以走木造騎樓步道、看老建築、逛小店與河景，體驗美國西部歷史氛圍。</small></li>
-          <li class="opt">若很早抵達且有精神，可提前逛 California State Railroad Museum；主安排在 2/7，不趕閉館</li>
-          <li class="hi">晚上：Sacramento Kings vs Phoenix Suns，原規劃 19:00；購票時再次核對官方賽程<small class="place-description">比賽地點 Golden 1 Center 是國王隊主場；除了看球，也可以提早逛球隊商店、看暖身與場內娛樂，感受 NBA 現場氣氛，實際可入場時間以公告為準。</small></li>
-          <li>散場後依事先確認的路線回 Holiday Inn（300 J St）</li>
-        </ul>
-        <div class="sug note"><span class="tag">提醒</span>優先訂上午出發、SFC → SAC 同一行程列出的巴士＋火車班次；銜接與延誤處理以票券條款為準。市區到 SFC 可叫車省搬行李；到站預留約 20－30 分鐘。接駁站是街邊站點，不要直接前往 Salesforce 樓上巴士月台。舊金山 Lunar New Year Concert 保留在備選池，但與這晚 Sacramento 看球無法並存。</div>
-      </div>
-    </li>
-
-    <li class="day sac">
-      <div class="rail" aria-hidden="true"><span class="node"></span></div>
-      <div class="daycard">
-        <div class="dayhead"><span class="date mono">02/07</span><span class="dow">週日</span><span class="chip">住 Sacramento</span></div>
-        <h3>美國鐵路歷史 ＋ 老城區 ＋ 國王 vs 火箭</h3>
-        <div class="sug note" data-timeline="02/07">
-          <h4 style="margin:0 0 10px">大致時間線｜當地時間</h4>
-          <ul class="plain">
-            <li><strong>08:30–09:30</strong>　外出早餐／咖啡</li>
-            <li><strong>09:30–10:00</strong>　前往鐵道博物館</li>
-            <li><strong>10:00–12:00</strong>　鐵道博物館；須配合確認後的開館時間</li>
-            <li><strong>12:00–13:30</strong>　搭車前往 Midtown，Tank House BBQ 午餐（目標 12:15 後用餐）</li>
-            <li><strong>13:30–14:30</strong>　Midtown 短逛、搭車回飯店；BBQ 取代原本重複的老城散步</li>
-            <li><strong>14:30後</strong>　回飯店休息；若是下午或傍晚開球，縮短白天行程</li>
-            <li><strong>開球前2–3小時</strong>　Chipotle DOCO 場外晚餐，吃完再入場；午餐 BBQ 保留</li>
-            <li><strong>開球前45–60分鐘</strong>　目標進場，仍須核對球場開門時間</li>
-            <li><strong>開球時間待確認</strong>　國王 vs 火箭；散場後回飯店</li>
-          </ul>
-        </div>
-        <div class="sug note" data-meals="02/07">
-          <h4>今天吃什麼｜兩人份規劃</h4>
-          <ul class="plain">
-            <li><strong>08:30 早餐</strong>：<a href="https://www.steamersoldsac.com/store" target="_blank" rel="noopener">Steamers Bakery & Café</a> 或在 J St（3rd → 5th St）找營業中的咖啡店外帶：想體驗美式早餐可選蛋料理／鬆餅，午餐要吃 BBQ 就選小份。兩人 US$20–40。</li>
-            <li><strong>12:15–13:30 午餐｜已選定</strong>：<a href="https://tankhousebbq.com/" target="_blank" rel="noopener">Tank House BBQ｜1925 J St</a>：煙燻牛胸肉 brisket＋肋排 ribs，先詢問店員最小份量，選一份可分享的小拼盤，或小份牛胸肉加少量肋排，配菜先一樣；避免整份肋排加兩份主餐。不是桌邊自己烤的烤肉。兩人 US$60–90；從鐵道博物館另留交通時間。</li>
-            <li><strong>開球前 2–3 小時 晚餐</strong>：<a href="https://locations.chipotle.com/ca/sacramento/615-david-j-stern-walk" target="_blank" rel="noopener">Chipotle DOCO｜615 David J Stern Walk</a>，位於 K St／7th St 方向；可選雞肉飯碗 bowl，飯、豆類與配料依胃口選，與 Mission 的 Taco 體驗做區別。兩人預留 US$30–45（估算，含稅，依加料與飲料調整）。在店內或回飯店吃完再進場，不帶剩食入場。<small>從 Holiday Inn 出發往 DOCO 的 K St 步行商店街，再往 7th St 方向；先抓步行 10–15 分鐘，依現場動線調整。<a href="https://www.google.com/maps/dir/?api=1&amp;origin=Holiday+Inn+Sacramento+Downtown+Arena&amp;destination=Chipotle+615+David+J+Stern+Walk+Sacramento&amp;travelmode=walking" target="_blank" rel="noopener">步行導航</a>。球賽日也可能排隊，提前查當天營業與取餐方式；若已知無法供餐，出門前先在 J St（3rd → 5th St）買簡餐回飯店吃，不等到安檢前才找食物。</small></li>
-          </ul>
-        </div>
-        <div class="sug note" data-area="02/07"><h4>這天逛哪一段｜找店與導航範圍</h4><ul class="plain"><li><strong>Midtown</strong>：本次只走 J St（19th → 21st St）與 21st St（J → L St），以 Tank House（1925 J St）為起點；不是要把整個 Midtown 走完。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Tank%20House%20BBQ%20Sacramento" target="_blank" rel="noopener">定位地圖</a></li><li><strong>早餐找店</strong>：優先 Steamers；替代搜尋範圍是 J St（3rd → 5th St），確認營業後再走，不為早餐繞到 Midtown。 <a href="https://www.google.com/maps/search/?api=1&amp;query=3rd%20Street%20J%20Street%20Sacramento" target="_blank" rel="noopener">定位地圖</a></li></ul></div>
-        <h4>景點細節與加選</h4>
-        <ul class="stops">
-          <li>自行外出買咖啡或早餐（飯店未含早餐）</li>
-          <li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=California%20State%20Railroad%20Museum%20Sacramento" target="_blank" rel="noopener">California State Railroad Museum Sacramento</a>：主安排今天，入館前查營業時間與票券<small class="place-description">加州州立鐵道博物館展出大型火車頭與修復車廂，介紹鐵路如何連接美國、帶動西部發展；可以近距離看火車與展覽，不需要先懂鐵道知識。</small></li>
-          <li>鐵道博物館後搭車到 Midtown 吃 Tank House BBQ；Old Sacramento 的主要散步留在 2/6</li>
-          <li class="opt"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=California%20State%20Capitol%20Park%20Sacramento" target="_blank" rel="noopener">California State Capitol Park Sacramento</a>、<a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Crocker%20Art%20Museum%20Sacramento" target="_blank" rel="noopener">Crocker Art Museum Sacramento</a> 或 Midtown 咖啡店：擇一，依時間與興趣安排<small class="place-description">Capitol Park：州議會大廈周邊的公園，可看政府建築外觀、樹木與紀念設施；室內參觀另查。Crocker Art Museum：美術館，適合慢慢看繪畫、雕塑等藝術作品。Midtown：較偏日常生活的街區，可找咖啡店、看街頭藝術與獨立小店。</small></li>
-          <li>下午回飯店休息</li>
-          <li class="hi">晚上：Sacramento Kings vs Houston Rockets；開球時間與門票待核對<small class="place-description">比賽地點 Golden 1 Center 是國王隊主場；除了看球，也可以提早逛球隊商店、看暖身與場內娛樂，感受 NBA 現場氣氛，實際可入場時間以公告為準。</small></li>
-          <li>賽後返回 Holiday Inn Downtown–Arena，再住一晚</li>
-        </ul>
-        <div class="sug note"><span class="tag">提醒</span>兩晚看球是主軸。若 2/6 已逛鐵道博物館，今天可改州議會公園／Crocker／Midtown，不重複入館。</div>
-      </div>
-    </li>
-
-    <li class="day sf x-sf">
-      <div class="rail" aria-hidden="true"><span class="node xf"></span></div>
-      <div class="daycard">
-        <div class="dayhead"><span class="date mono">02/08</span><span class="dow">週一</span><span class="chip">住 舊金山</span></div>
-        <h3>返回舊金山 ＋ Japantown／Fillmore</h3>
-        <div class="sug note" data-timeline="02/08">
-          <h4 style="margin:0 0 10px">大致時間線｜當地時間</h4>
-          <ul class="plain">
-            <li><strong>08:00–09:00</strong>　早餐／咖啡、整理行李</li>
-            <li><strong>09:00–10:00</strong>　退房、前往 Sacramento Valley Station，按選定班次提前到站</li>
-            <li><strong>上午至中午</strong>　目標搭約 10:00–11:00 出發的回程聯程；尚未確認班表</li>
-            <li><strong>約13:00–14:30</strong>　目標返回 SFC，午餐、前往 HI；延誤時依序順延</li>
-            <li><strong>15:00–16:00</strong>　入住 HI、拿回寄放行李、休息</li>
-            <li><strong>16:00–18:00</strong>　Japantown；Fillmore 為有精神才加的短逛</li>
-            <li><strong>18:00–19:30</strong>　Fillmore 特色餐候選或 Japantown 簡餐，之後回旅館</li>
-          </ul>
-        </div>
-        <div class="sug note" data-meals="02/08">
-          <h4>今天吃什麼｜兩人份規劃</h4>
-          <ul class="plain">
-            <li><strong>08:00 早餐</strong>：Sacramento 的 J St（3rd → 5th St，從 Holiday Inn 出門往東）找咖啡＋麵包／蛋三明治，配合回程列車出發。兩人 US$20–30。</li>
-            <li><strong>返回舊金山後 午餐</strong>：先在 SFC 下車點的 Mission St（Fremont → 1st St）找 deli 三明治或熱湯；若沒合適店家，回 HI 後在 O’Farrell St（Mason → Powell）找餐，不沿途漫無目的找店；若回程跨過午餐時段，先在 Sacramento 買好外帶，車上吃。兩人 US$30–45。</li>
-            <li><strong>18:00–19:30 晚餐｜特色餐候選</strong>：<a href="https://www.statebirdsf.com/" target="_blank" rel="noopener">State Bird Provisions｜1529 Fillmore St</a>：Japantown／Fillmore 行程旁的加州創意料理餐廳，可共享多道小盤熟食；依當季菜單選，不點生蠔。這是本次較高預算的可選餐，兩人先抓 US$160–220，不含酒、不是套餐報價；尚未訂位，預約開放時間與菜單待確認。若不想花這筆或移動日太累，改 Japan Center 商場內（Post／Geary、Laguna／Fillmore 之間）找熟食定食／烏龍麵，兩人 US$40–60，店家待選。</li>
-          </ul>
-        </div>
-        <div class="sug note" data-area="02/08"><h4>這天逛哪一段｜找店與導航範圍</h4><ul class="plain"><li><strong>Japantown</strong>：Japan Center 商場與 Peace Plaza：Post St／Geary Blvd、Laguna St／Fillmore St 之間。先導航 Peace Plaza，再依商場指示找餐飲。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Japantown%20Peace%20Plaza%20San%20Francisco" target="_blank" rel="noopener">定位地圖</a></li><li><strong>Fillmore</strong>：晚餐先定位 State Bird（1529 Fillmore）；散步限 Fillmore St（Geary → Sutter），想多逛才延至 California St。 <a href="https://www.google.com/maps/search/?api=1&amp;query=State%20Bird%20Provisions%20San%20Francisco" target="_blank" rel="noopener">定位地圖</a></li></ul></div>
-        <h4>景點細節與加選</h4>
-        <ul class="stops">
-          <li>外出買早餐後從 Holiday Inn 退房，時間以訂單為準</li>
-          <li class="hi">上午或中午搭 Capitol Corridor＋SFC 接駁返回舊金山</li>
-          <li>回 HI Downtown 寄放行李；15:00 後入住第二段 Queen Room with En-Suite</li>
-          <li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Japantown%20San%20Francisco" target="_blank" rel="noopener">Japantown San Francisco</a>：逛店、點心、吃飯<small class="place-description">Japantown 是日本裔文化街區，核心有商場與和平塔廣場；可以逛日式雜貨、書店、甜點與餐飲，移動日適合輕鬆走，也有室內逛街空間。</small></li>
-          <li class="opt"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Fillmore%20Street%20Japantown%20San%20Francisco" target="_blank" rel="noopener">Fillmore Street Japantown San Francisco</a> 咖啡館與街區散步<small class="place-description">這裡安排的是 Japantown 附近的 Fillmore Street 商店街，適合看店面、喝咖啡與感受住宅街區；不是安排進入同名的 The Fillmore 音樂場館看表演。</small></li>
-        </ul>
-        <div class="sug note"><span class="tag">提醒</span>移動日不追日落。若時差、下雨或交通延誤，入住休息後只出門吃一餐也可以；Japantown 可移到其他市區空檔。</div>
-      </div>
-    </li>
-
-    <li class="day sf">
-      <div class="rail" aria-hidden="true"><span class="node"></span></div>
-      <div class="daycard">
-        <div class="dayhead"><span class="date mono">02/09</span><span class="dow">週二</span><span class="chip">住 舊金山</span></div>
-        <h3>藝術宮 ＋ 金門大橋 ＋ Marina 街區</h3>
-        <div class="sug note" data-timeline="02/09">
-          <h4 style="margin:0 0 10px">大致時間線｜當地時間</h4>
-          <ul class="plain">
-            <li><strong>08:30–09:30</strong>　早餐／咖啡</li>
-            <li><strong>09:30–10:15</strong>　搭車前往藝術宮</li>
-            <li><strong>10:15–11:15</strong>　藝術宮散步拍照</li>
-            <li><strong>11:15–12:30</strong>　移動至 Presidio 選一處停留；Crissy Field 為替代加選，不全部步行硬串</li>
-            <li><strong>12:30–13:30</strong>　午餐；店家位置之後依實際路線選</li>
-            <li><strong>13:30–14:00</strong>　移動至金門大橋觀景區</li>
-            <li><strong>14:00–15:00</strong>　看橋、拍照、短走；風大就縮短</li>
-            <li><strong>15:00–16:00</strong>　搭車回 Marina／Chestnut St，預留候車時間</li>
-            <li><strong>16:00–18:30</strong>　咖啡、逛店；17:00 後 A16 晚餐候選，或改外帶</li>
-            <li><strong>18:30後</strong>　回 HI；若補訪 Chase Center，須重排下午，不追加在此時間線後</li>
-          </ul>
-        </div>
-        <div class="sug note" data-meals="02/09">
-          <h4>今天吃什麼｜兩人份規劃</h4>
-          <ul class="plain">
-            <li><strong>08:30 早餐</strong>：咖啡（HI 東側找店範圍：O’Farrell St（Mason St → Powell St），以及 Powell St（O’Farrell St → Geary St））＋貝果／早餐三明治，兩人 US$20–30。</li>
-            <li><strong>12:30–13:30 午餐</strong>：Presidio 限 Main Post／Tunnel Tops 範圍，以 Visitor Center（210 Lincoln Blvd）為定位點，選當天營業的咖啡館或熟食攤，方向為熱湯＋三明治，兩人 US$35–50。先到訪客中心查看餐飲指示；若沒合適供餐，回 Marina 的 Chestnut St（Divisadero → Fillmore）吃，並縮短公園停留；雨天找室內座位，不依賴戶外攤車必定出攤。</li>
-            <li><strong>17:00–18:30 晚餐｜坐下來吃的候選</strong>：<a href="https://www.a16pizza.com/san-francisco/menu" target="_blank" rel="noopener">A16｜2355 Chestnut St</a>：逛 Marina 後吃南義風格料理，可選義大利麵、當季熟食與配菜分享，Pizza 留給隔天；兩人 US$90–140，酒另計。它是順路的餐廳選項，不是已確認必吃，先看當季菜單再決定；若選了前晚較高預算的 State Bird，這晚可改 Chestnut St（Divisadero → Fillmore）外帶三明治／沙拉（兩人 US$35–50）。</li>
-          </ul>
-        </div>
-        <div class="sug note" data-area="02/09"><h4>這天逛哪一段｜找店與導航範圍</h4><ul class="plain"><li><strong>Presidio</strong>：Main Post 的 Visitor Center（210 Lincoln Blvd）→ Tunnel Tops，先選這一小區；Crissy Field 是另外的海濱加選，不把整座 Presidio 當成步行點。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Presidio%20Visitor%20Center%20210%20Lincoln%20Boulevard" target="_blank" rel="noopener">定位地圖</a></li><li><strong>Marina 找店</strong>：Chestnut St（Divisadero → Fillmore）；A16（2355 Chestnut）在這條走廊內。以 Chestnut／Scott 路口導航到商店街。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Chestnut%20Street%20Scott%20Street%20San%20Francisco" target="_blank" rel="noopener">定位地圖</a></li><li><strong>金門大橋</strong>：南端 Golden Gate Bridge Welcome Center 廣場及人行道入口，拍照或短走後折返；不預設過橋。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Golden%20Gate%20Bridge%20Welcome%20Center" target="_blank" rel="noopener">定位地圖</a></li></ul></div>
-        <h4>景點細節與加選</h4>
-        <ul class="stops">
-          <li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Palace%20of%20Fine%20Arts%20San%20Francisco" target="_blank" rel="noopener">Palace of Fine Arts San Francisco</a><small class="place-description">藝術宮是為 1915 年博覽會興建的古典風格建築地標，有圓頂、柱廊與湖景；重點是戶外散步、欣賞建築和倒影拍照，不是進館看名畫。</small></li>
-          <li class="hi"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Golden%20Gate%20Bridge%20San%20Francisco" target="_blank" rel="noopener">Golden Gate Bridge San Francisco</a>：看景拍照；不必走完整座橋<small class="place-description">金門大橋是跨越海灣入口的橘紅色吊橋，也是舊金山代表地標；可以在觀景區拍照，天氣舒適再走一小段人行道，看海灣與橋的結構。</small></li>
-          <li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Presidio%20San%20Francisco" target="_blank" rel="noopener">Presidio San Francisco</a> 選一個重點停留，路線依天氣與交通調整<small class="place-description">Presidio 是由昔日軍事基地轉為公園的大片綠地，有歷史建築、步道與海灣景觀；本次適合挑一處觀景草地或休憩區，不必把整座公園走完。</small></li>
-          <li class="opt"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Crissy%20Field%20San%20Francisco" target="_blank" rel="noopener">Crissy Field San Francisco</a> 海濱散步；風大就縮短<small class="place-description">Crissy Field 是昔日機場改成的海濱草地與步道，能從接近海平面的角度看金門大橋；適合平緩散步、拍橋與沙灘景色。</small></li>
-          <li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Chestnut%20Street%20Marina%20San%20Francisco" target="_blank" rel="noopener">Chestnut Street Marina San Francisco</a> 咖啡、三明治、店家與晚餐<small class="place-description">Chestnut Street 是 Marina 住宅區的商店街，有咖啡館、餐飲與小店；重點是買杯咖啡逛街、看當地生活，作為看完海景後的休息站。</small></li>
-          <li class="opt">Chase Center 補訪：僅當 2/4 未完成；需跨區搭車，取代部分白天景點，不當成順路</li>
-        </ul>
-        <div class="sug note"><span class="tag">提醒</span>優先留給晴朗、風較小的一天；若這天下雨，可與 2/10 室內 Great Mall 購物日對調。主要完成藝術宮與金門大橋，其他點依體力取捨。</div>
-      </div>
-    </li>
-
-    <li class="day sf">
-      <div class="rail" aria-hidden="true"><span class="node"></span></div>
-      <div class="daycard">
-        <div class="dayhead"><span class="date mono">02/10</span><span class="dow">週三</span><span class="chip">住 舊金山</span></div>
-        <h3>Great Mall Outlet 購物日 ＋ Haight 切片 Pizza</h3>
-        <div class="sug note" data-timeline="02/10">
-          <h4 style="margin:0 0 10px">大致時間線｜當地時間</h4>
-          <ul class="plain">
-            <li><strong>08:00–08:30</strong>　早餐／咖啡，外帶也可以</li>
-            <li><strong>08:30–10:00</strong>　Powell St 搭 BART 往 Berryessa 方向至 Milpitas，再步行到 Great Mall；單程含步行約 1.5 小時，是否直達或需轉乘依 2027 年班表</li>
-            <li><strong>10:00–15:00</strong>　Great Mall 購物：The North Face → Columbia → Coach → Polo Ralph Lauren；12:00–13:00 前後在商場內吃午餐</li>
-            <li><strong>15:00–16:30</strong>　步行回 Milpitas 站，搭 BART 回 Powell St，戰利品先放回 HI</li>
-            <li><strong>16:45–17:30</strong>　搭 Muni 前往 Haight-Ashbury，短逛 Haight St；日落約 17:40</li>
-            <li><strong>17:30–18:30</strong>　Slice House Haight 切片 Pizza；累了就改 HI 東側 O’Farrell St（Mason → Powell）簡餐，不去 Haight</li>
-            <li><strong>19:00後</strong>　回 HI 整理行李，確認大箱重量，為隔天退房與機場做準備</li>
-          </ul>
-        </div>
-        <div class="sug note" data-meals="02/10">
-          <h4>今天吃什麼｜兩人份規劃</h4>
-          <ul class="plain">
-            <li><strong>08:00 早餐</strong>：咖啡（HI 東側找店範圍：O’Farrell St（Mason St → Powell St），以及 Powell St（O’Farrell St → Geary St））＋貝果／早餐三明治，08:30 搭 BART 前吃完或外帶上車前吃。兩人 US$15–25。</li>
-            <li><strong>12:00–13:00 午餐</strong>：Great Mall 商場內美食區或餐廳，不為午餐離開商場；選熱食、飯碗或三明治，兩人 US$25–40。店家當天看商場指示選。</li>
-            <li><strong>17:30–18:30 晚餐｜已選定</strong>：<a href="https://slicehousehaightst.com/_pages/about.html" target="_blank" rel="noopener">Slice House Haight｜1535 Haight St</a>：美式切片 Pizza，兩人先點不同口味共 2 片（各一片），吃完仍餓再加 1 片，不一次點整張；口味以當日櫃檯供應為準。兩人 US$30–45。若購物太累，就改在 HI 東側 O’Farrell St 吃簡餐，不為 Pizza 再跨區。</li>
-          </ul>
-        </div>
-        <div class="sug note" data-area="02/10"><h4>這天逛哪一段｜找店與導航範圍</h4><ul class="plain"><li><strong>Great Mall</strong>：447 Great Mall Dr, Milpitas；從 Milpitas BART 站／Transit Center 步行約 10–15 分鐘；從 Powell St 出發單程含步行約 1.5 小時。室內購物中心，下雨也能逛。The North Face 在 458 Great Mall Dr（近 Entrance 4），Columbia Factory Store 在 #256A，Coach Outlet 在 234 Great Mall Dr（與 Polo Ralph Lauren Factory Store 相鄰）。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Great%20Mall%20447%20Great%20Mall%20Dr%20Milpitas" target="_blank" rel="noopener">定位地圖</a>｜<a href="https://www.simon.com/mall/great-mall/stores/print" target="_blank" rel="noopener">商場店家列表</a></li><li><strong>Haight</strong>：Haight St（Stanyan → Masonic），以 Haight／Ashbury 路口為核心；Slice House（1535 Haight）在這段內。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Haight%20Street%20Ashbury%20Street%20San%20Francisco" target="_blank" rel="noopener">定位地圖</a></li></ul></div>
-        <h4>景點細節與加選</h4>
-        <ul class="stops">
-          <li class="hi"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Great%20Mall%20Milpitas" target="_blank" rel="noopener">Great Mall Milpitas</a>：Outlet 購物，主要買 The North Face、Columbia、Coach、Polo Ralph Lauren<small class="place-description">Great Mall 是灣區南邊的大型室內 outlet 購物中心，品牌 outlet 與折扣店混合，鄰近 Milpitas BART 站。四家都已在官方門市頁或商場目錄確認；各店庫存、尺寸與折扣不同，想買特定款式可事先打電話問。Nike Factory Store、Levi's 也在同一商場，有時間再順逛。</small></li>
-          <li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Haight-Ashbury%20San%20Francisco" target="_blank" rel="noopener">Haight-Ashbury San Francisco</a> 街區短逛<small class="place-description">Haight-Ashbury 與 1960 年代嬉皮、反主流文化密切相關；可以看彩色街景、逛復古服飾與唱片店，感受不同於市中心商場的街區個性。這天只短逛，以晚餐為主。</small></li>
-          <li class="opt">Chase Center 補訪：本日以購物為主，不安排；若 2/4 未完成，改到 2/9 或 2/11</li>
-        </ul>
-        <div class="sug note"><span class="tag">提醒</span>稅金、免稅額與行李空間見下方「Outlet 購物筆記」。Great Mall 是室內商場，可與 2/9 對調：2/9 若下雨，就把金門大橋移到這天、購物移到 2/9。原本這天的 Golden Gate Park、Tartine 早餐與西岸海景移到「其他想去的地方」。</div>
-        <div class="sug note" data-outlet-notes="02/10">
-          <h4>Outlet 購物筆記｜四家店資訊</h4>
-          <ul class="plain">
-            <li><strong>The North Face</strong>：458 Great Mall Dr（Space 458），最近入口 Entrance 4。 <a href="https://locations.thenorthface.com/en-us/ca/milipitas/usa335" target="_blank" rel="noopener">官方門市頁</a></li>
-            <li><strong>Columbia Factory Store</strong>：447 Great Mall Dr #256A，電話 (408) 273-7000。 <a href="https://stores.columbia.com/milpitas-factory-store" target="_blank" rel="noopener">官方門市頁</a></li>
-            <li><strong>Coach Outlet</strong>：234 Great Mall Dr，位於 Saks OFF 5TH 與 Polo Ralph Lauren 之間。</li>
-            <li><strong>Polo Ralph Lauren Factory Store</strong>：與 Coach Outlet 相鄰。</li>
-            <li><strong>有空再逛</strong>：Nike Factory Store、Puma、Converse、Levi's 也在 Great Mall。</li>
-            <li><strong>店面大小與庫存查不到</strong>：官網與商場目錄只列地址，各店庫存、尺寸與折扣不同；想買特定款式或尺寸，出發前一兩週打電話問。</li>
-            <li><strong>購物順序</strong>：先買 The North Face、Columbia 的外套（最佔空間），再逛 Coach、Polo，邊買邊估行李空間。</li>
-          </ul>
-          <h4>買之前要知道</h4>
-          <ul class="plain">
-            <li><strong>銷售稅不能退</strong>：美國標價不含稅，結帳另加約 9–10%，沒有退稅制度。</li>
-            <li><strong>台灣入境免稅額</strong>：自用物品每人約 NT$20,000，超過要申報；兩人買多時留意，出發前查關務署最新規定。</li>
-            <li><strong>行李空間</strong>：回程 27 吋箱可能裝不下，可在 outlet 買折扣行李箱（如 Samsonite）；確認星宇回程每人托運件數與重量。</li>
-            <li><strong>交通</strong>：兩人各準備 Clipper 卡（實體或手機錢包）；BART 單程含步行約 1.5 小時，回程避開傍晚尖峰會比較好坐。</li>
-          </ul>
-        </div>
-      </div>
-    </li>
-
-    <li class="day sf">
-      <div class="rail" aria-hidden="true"><span class="node term"></span></div>
-      <div class="daycard">
-        <div class="dayhead"><span class="date mono">02/11</span><span class="dow">週四</span><span class="chip ghost">SFO 23:10 起飛</span></div>
-        <h3>Mission 文化與捲餅 ＋ 回程</h3>
-        <div class="sug note" data-timeline="02/11">
-          <h4 style="margin:0 0 10px">大致時間線｜當地時間</h4>
-          <ul class="plain">
-            <li><strong>08:30–10:00</strong>　早餐、整理行李，提早退房寄放</li>
-            <li><strong>10:00–10:45</strong>　前往 Mission</li>
-            <li><strong>10:45–12:00</strong>　壁畫、街區散步</li>
-            <li><strong>12:00–13:00</strong>　午餐：Mission-style burrito</li>
-            <li><strong>13:00–15:00</strong>　Dolores Park／Castro 擇一，有餘裕再兩者串聯</li>
-            <li><strong>15:00–16:30</strong>　咖啡、最後採買或返回旅館；球場補訪需替換下午行程</li>
-            <li><strong>16:30–17:30</strong>　提早吃晚餐、回 HI 取行李、確認交通</li>
-            <li><strong>18:00–18:30</strong>　建議從 HI 出發往 SFO，保留步行、候車與延誤緩衝</li>
-            <li><strong>19:30–20:00前</strong>　目標已到 SFO 國際航廈，辦理報到、托運與安檢</li>
-            <li><strong>23:10</strong>　預定航班起飛</li>
-          </ul>
-        </div>
-        <div class="sug note" data-meals="02/11">
-          <h4>今天吃什麼｜兩人份規劃</h4>
-          <ul class="plain">
-            <li><strong>08:30 早餐</strong>：咖啡（HI 東側找店範圍：O’Farrell St（Mason St → Powell St），以及 Powell St（O’Farrell St → Geary St））＋小份麵包，兩人 US$15–25，保留午餐胃口。</li>
-            <li><strong>12:00–13:00 午餐｜已選定</strong>：<a href="https://elfarolitosf.com/menu/" target="_blank" rel="noopener">El Farolito｜Mission 區分店</a>：兩人先共點一個 burrito 切半；若想同餐比較 taco，可改先點兩個 taco，再決定是否加一個 burrito 分享，不一次全點。Taco 是小餅皮包餡，burrito 是大份捲餅；可比較牛肉與豬肉等不同口味。兩人 US$25–40；分店位置與壁畫路線出發前一起確認。</li>
-            <li><strong>16:30–17:30 晚餐</strong>：回 HI 取行李前吃熱湯、熟食飯碗或三明治，固定回到 HI 東側 O’Farrell St（Mason → Powell）找店，避免取行李前再跨區；以好消化、快速吃完為主。兩人 US$30–45；若午餐太飽可延至機場吃，但仍先準時出發。</li>
-          </ul>
-        </div>
-        <div class="sug note" data-area="02/11"><h4>這天逛哪一段｜找店與導航範圍</h4><ul class="plain"><li><strong>Mission 壁畫與街區</strong>：Clarion Alley（Mission → Valencia）看壁畫，Valencia St（17th → 20th）逛店。若午餐選 24th St 的分店，需另移動，不視為同一小段。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Clarion%20Alley%20Valencia%20Street%20San%20Francisco" target="_blank" rel="noopener">定位地圖</a></li><li><strong>公園或 Castro</strong>：Dolores Park 限公園本體（18th／20th、Dolores／Church 圍成區域）；Castro 限 Castro St（Market → 19th），以 Castro／18th 路口定位。兩者間需另外移動。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Castro%20Street%2018th%20Street%20San%20Francisco" target="_blank" rel="noopener">定位地圖</a></li><li><strong>取行李前晚餐</strong>：回 HI 東側 O’Farrell St（Mason → Powell）找店，再回 312 Mason St 拿行李；不在機場出發前追加其他街區。 <a href="https://www.google.com/maps/search/?api=1&amp;query=Powell%20Street%20OFarrell%20Street%20San%20Francisco" target="_blank" rel="noopener">定位地圖</a></li></ul></div>
-        <h4>景點細節與加選</h4>
-        <ul class="stops">
-          <li>11:00 前退房，向 HI 寄放行李（另付費）</li>
-          <li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Mission%20District%20San%20Francisco" target="_blank" rel="noopener">Mission District San Francisco</a>：白天看壁畫、吃 Mission-style burrito<small class="place-description">Mission 是拉丁裔文化鮮明的街區，可以透過巷弄壁畫看社區故事，再吃當地代表性的 Mission-style burrito：份量較大的美式墨西哥捲餅；本次先以 Clarion Alley（Mission → Valencia）看壁畫，再沿 Valencia St（17th → 20th）逛店；午餐另移動至所選分店，不預設整區都在同一條街。</small></li>
-          <li><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Mission%20Dolores%20Park%20San%20Francisco" target="_blank" rel="noopener">Mission Dolores Park San Francisco</a> 或 <a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Castro%20District%20San%20Francisco" target="_blank" rel="noopener">Castro District San Francisco</a> 擇一；有餘裕可兩者都逛<small class="place-description">Dolores Park：坡地草坪公園，適合坐著休息、野餐與看市區景色。Castro：與 LGBTQ+ 社群及平權歷史密切相關的街區，可看彩虹旗、歷史街景與店家，感受舊金山的多元文化。</small></li>
-          <li class="opt">Oracle Park 外觀：若 2/4 未完成且時間充裕，可替換下午街區行程</li>
-          <li class="opt">Chase Center／Thrive City：只作最後補訪；不影響取行李與機場時間</li>
-          <li>傍晚回 HI 取行李，出發前確認 BART 營運與機場路線</li>
-          <li class="hi">目標 19:30－20:00 抵達 SFO 國際航廈，搭 23:10 班機；依當日交通倒推離開旅館時間</li>
-        </ul>
-        <div class="sug note"><span class="tag">提醒</span>最後一天留在市區，不安排 Oakland、Sausalito 或其他跨城行程。保留取行李與機場報到緩衝，未完成的加選點可以跳過。</div>
-      </div>
-    </li>
-
-  </ol>
-  <div class="card" style="margin-top:16px">
-    <h3>還能體驗的美式餐點｜選擇加入，不必吃齊</h3>
-    <ul class="plain">
-      <li><strong>最值得補一餐：美式早餐／Diner</strong>。蛋、培根、Hash Browns 薯絲餅與 Pancakes 美式鬆餅；或 Biscuits and Gravy（美式鬆軟鹹司康淋肉汁，不是餅乾）。Sacramento 可參考 <a href="https://www.themorningfork.com/new-menu/" target="_blank" rel="noopener">The Morning Fork｜1111 21st St</a>，需要另到 Midtown，列替換候選；不與 2/7 BBQ 排成兩頓接近的大餐，也不為早餐壓縮 2/8 列車時間。</li>
-      <li><strong>BBQ 配菜順便試</strong>：Mac and Cheese 起司通心粉、Cornbread 玉米麵包、Coleslaw 高麗菜沙拉；看 Tank House 當日菜單選有供應的，不保證三種都有。兩人共享一至兩樣即可。</li>
-      <li><strong>球場小吃</strong>：Hot Dog 熱狗或 Nachos 玉米片搭起司醬可在一般餐廳遇到時試；本次兩場球賽都在場外吃完，不安排場內餐。</li>
-      <li><strong>熟食三明治</strong>：Pastrami 香料煙燻牛肉或 Reuben（通常為鹽醃牛肉、酸菜、起司與醬汁）的美式熟食店體驗；Deli Board 是下方備選，實際組合看菜單。</li>
-      <li><strong>甜點可兩人分一份</strong>：Apple Pie 蘋果派、Pecan Pie 胡桃派或 Cheesecake 起司蛋糕；路過烘焙店或餐廳有供應再吃，不為湊種類增加交通。</li>
-    </ul>
-    <h3>美食取捨｜我會優先推薦的體驗</h3>
-    <ul class="plain">
-      <li><strong>優先：加州創意料理 State Bird Provisions</strong>。若願意留一餐較高預算，我會優先於一般義式料理 A16；可查招牌炸鵪鶉與當季熟食小盤。2/8 Fillmore 晚餐候選，預約未完成；不為這餐犧牲跨城休息。</li>
-      <li><strong>優先：Tartine 烘焙＋Acme 麵包</strong>。Acme 配合 2/4 市場午餐；Tartine 原排 2/10 早餐，因改為 outlet 日暫不排，若 2/9 或 2/11 早上有空可補（Inner Sunset 或 Mission 店）；體驗舊金山的烘焙與麵包文化，不需要每餐都進餐廳。</li>
-      <li><strong>有興趣再替換：Deli Board 美式熟食三明治</strong>。東岸熟食店風格搭配西岸變化，厚肉餡、起司與醬料是重點；位於 1058 Folsom St，並非每日景點旁。適合若另排 SoMa／SFMOMA 時取代午餐，不額外吃第二餐。官方目前僅週二至週日午間外帶，不能排在 2/8 週一或晚餐；兩人預留 US$50–70，2027 年再核對。<a href="https://www.deliboardsf.com/" target="_blank" rel="noopener">店家資訊</a></li>
-      <li><strong>海鮮熟食備選：Cioppino</strong>。Sotto Mare 的番茄海鮮燉湯仍可作為想吃海鮮時的替代；不吃生蠔不等於必須刪掉所有海鮮。已列為 2/5 晚餐候選，中午保留 In-N-Out；下午只喝咖啡或少量點心。<a href="https://www.sottomaresf.com/menu" target="_blank" rel="noopener">菜單</a></li>
-      <li><strong>BBQ 保留，但不宣稱 Tank House 是全城最佳</strong>。它符合體驗煙燻牛胸肉與肋排的目的，也能配合 Sacramento；目前屬料理與路線合適的候選。Gott’s、博物館午餐與未指定店家的簡餐則以方便為主，並非每間都是值得專程前往的名店。</li>
-    </ul>
-    <h3>其他想去的地方｜依興趣替換，不必全部完成</h3>
-    <ul class="plain">
-      <li>Exploratorium／SFMOMA：室內文化備選，挑有興趣的一館；先查營業日與展覽。<small class="place-description">Exploratorium 是強調動手操作的科學探索館，可玩光影、感官等互動展品；SFMOMA 是現代與當代藝術館，適合看繪畫、攝影與裝置作品。前者偏動手體驗，後者偏藝術欣賞。</small></li>
-      <li>Oakland Museum of California ＋ Lake Merritt：對加州歷史、藝術與移民文化有興趣時，可替換一個完整市區日。<small class="place-description">Oakland 是海灣對岸的另一座城市。OMCA 從藝術、歷史與自然等角度介紹加州；Lake Merritt 是市區的湖泊與環湖休憩空間，可以搭配散步、看水鳥，體驗東灣城市生活。</small></li>
-      <li>Sausalito：晴天海灣小鎮半日遊，渡輪往返；需先查班表，避免壓到已訂活動。<small class="place-description">Sausalito 是金門大橋另一側的海灣小鎮，有碼頭、海景與小店；重點是搭渡輪看海灣、沿水岸散步與吃午餐，適合想放慢步調的半天。</small></li>
-      <li>舊金山交響樂團 Lunar New Year Concert：保留參考，但原先 2/6 檔期與 Sacramento 看球衝突，除非更改跨城安排，否則不加入。<small class="place-description">這是以農曆新年為主題的交響音樂會，可在音樂廳聽管弦樂演出；本次只保留為參考，不安排購票。</small></li>
-      <li>Golden Gate Park ＋ Tartine Inner Sunset（原 2/10 行程）：改為 outlet 日後暫不排，有空檔時再替換。<small class="place-description">Tartine Inner Sunset（1226 9th Ave）吃咖啡與 Morning Bun，再到金門公園選 California Academy of Sciences（水族館、雨林、天文館）或 de Young 美術館二選一；晴天可改 Ocean Beach、Lands End＋Sutro Baths 或 Twin Peaks 看海景與市景。Painted Ladies 也在這一帶。</small></li>
-      <li>Google／矽谷此次不安排（2/10 去 Milpitas 只為 outlet 購物）；惡魔島保留岸邊觀景體驗。</li>
-    </ul>
-  </div>
-</section>
-
 <!-- ============ baggage ============ -->
-<section id="baggage">
+<section id="baggage" data-tab="stay">
   <div class="sign">
     <span class="rule" aria-hidden="true"></span>
     <h2><span class="en">Baggage</span><span class="zh">27 吋行李，可行嗎？</span></h2>
@@ -1019,8 +1080,34 @@ footer a{color:var(--ink)}
   </div>
 </section>
 
+<!-- ============ checklist ============ -->
+<section id="checklist" data-tab="prep">
+  <div class="sign sac">
+    <span class="rule" aria-hidden="true"></span>
+    <h2><span class="en">Checklist</span><span class="zh">訂票與準備順序</span></h2>
+  </div>
+
+  <ul class="check">
+    <li>已完成：Agoda 訂妥 Holiday Inn Sacramento Downtown–Arena，2/6－2/8，雙床標準房、不含早餐，含稅 USD 340.90</li>
+    <li>Sacramento 訂單已確認 2027/2/2 扣款；核對預訂 24 小時後的一般取消政策與確切截止時間</li>
+    <li>已完成：Agoda 訂妥 HI Downtown 2/3－2/6、2/8－2/11，共 6 晚、目前含稅 USD 737.73</li>
+    <li>核對兩段取消期限，並於 2027/1/30、2/4 自動扣款前確認付款卡與額度</li>
+    <li>向 HI Downtown 確認 2/6－2/8 跨夜行李寄放的件數、尺寸與總費用</li>
+    <li>兩場球賽皆在場外用餐後入場。Golden 1 Center 現行規定禁止外帶食物與飲料（嬰兒食品／配方奶例外），出發前再查 <a href="https://www.golden1center.com/visit/prohibited-items/" target="_blank" rel="noopener">官方禁帶物品規定</a>；不把餐盒與飲料帶到安檢口。</li>
+    <li>國王兩場門票先觀察座位與價格；若指定中線、球員席對面等熱門區域出現可接受價格就買</li>
+    <li><strong>預訂 Gray Line「Muir Woods &amp; Sausalito」半日團：2/9 07:40 Union Square 出發</strong>（集合點 478 Post St，約 US$80／人）。先確認二月有開團，提前幾週訂；24 小時前可免費取消。<a href="https://graylineofsanfrancisco.com/tours/muir-woods-sausalito-tour/" target="_blank" rel="noopener">官方行程頁</a></li><li><strong>2027 年 1 月重查 Muni 票價</strong>：1/4 起漲價，官網兩頁數字不一致（纜車單程 US$9 或 12；含纜車 1 日券是 Visitor Passport US$15 或新的 Cable Car Plus Pass US$18）。確認後在 MuniMobile 或 Clipper 買 2/5 用的 1 日券（當天 23:59 到期）。一般 Muni Day Pass 不含纜車，不要買錯。<a href="https://www.sfmta.com/fares" target="_blank" rel="noopener">SFMTA 票價</a></li><li>確認 Cheesecake Factory（Union Square Macy’s 8 樓，251 Geary St）2027 年 2 月仍營業；Macy’s 大樓正在評估改建</li><li>出發前一週查 Pier 39 海獅數量、Bay Lights 燈光與金門大橋人行道開放時間</li>
+    <li>惡魔島改為 2/5 Aquatic Park 岸邊遠望，不安排登島船票</li>
+    <li>2027 年班表開放後，再確認 Capitol Corridor 往返班次與 Thruway 接駁巴士</li>
+    <li>出發前量行李箱含輪子與把手的外部尺寸，重量控制在 23 公斤內</li>
+    <li>勇士商店目前每天 10:00–17:00；出發前再查一次營業時間與 Thrive City 活動管制。勇士 2/3–2/13 在客場，沒有主場比賽</li>
+    <li>2/10 Great Mall：出發前確認 The North Face、Columbia、Coach、Polo 營業時間，以及 2027 年 BART 往 Milpitas 班次</li><li><strong>兩人各在手機錢包加一張 Clipper 卡</strong>：纜車、公車、地鐵、BART、Golden Gate Transit 都能用</li>
+    <li>購買旅遊保險、設定 eSIM、準備 AirTag 與行李鎖</li>
+    <li>出發前安裝 Uber App 並綁定信用卡（2/3 抵達當晚 SFO → HI 叫車用）</li>
+  </ul>
+</section>
+
 <!-- ============ safety ============ -->
-<section id="safety">
+<section id="safety" data-tab="prep">
   <div class="sign">
     <span class="rule" aria-hidden="true"></span>
     <h2><span class="en">Safety</span><span class="zh">第一次去美國</span></h2>
@@ -1054,7 +1141,7 @@ footer a{color:var(--ink)}
     <div class="card">
       <h3>Lodging <span>住宿位置</span></h3>
       <ul class="plain">
-        <li>舊金山已訂 HI San Francisco Downtown Hostel（312 Mason St），機場搭 BART 至 Powell St；事先確認步行路線。</li>
+        <li>舊金山已訂 HI San Francisco Downtown Hostel（312 Mason St）；2/3 抵達當晚叫 Uber 到門口。搭 BART 時從 Powell St 站 Hallidie Plaza 出口沿 Powell St 往北到 O’Farrell St 左轉，再右轉 Mason St；晚上不要從 Market St 直接走 Mason St 經 Turk／Eddy 上來。</li>
         <li>Sacramento 已訂 Holiday Inn Downtown–Arena（300 J St）；先確認車站到飯店與球場散場回程路線。</li>
         <li>訂房前看近期評論，特別搜尋 location、night、noise、walk。</li>
       </ul>
@@ -1074,34 +1161,8 @@ footer a{color:var(--ink)}
   <p class="emergency"><b>911</b><span>美國緊急電話。</span></p>
 </section>
 
-<!-- ============ checklist ============ -->
-<section id="checklist">
-  <div class="sign sac">
-    <span class="rule" aria-hidden="true"></span>
-    <h2><span class="en">Checklist</span><span class="zh">訂票與準備順序</span></h2>
-  </div>
-
-  <ul class="check">
-    <li>已完成：Agoda 訂妥 Holiday Inn Sacramento Downtown–Arena，2/6－2/8，雙床標準房、不含早餐，含稅 USD 340.90</li>
-    <li>Sacramento 訂單已確認 2027/2/2 扣款；核對預訂 24 小時後的一般取消政策與確切截止時間</li>
-    <li>已完成：Agoda 訂妥 HI Downtown 2/3－2/6、2/8－2/11，共 6 晚、目前含稅 USD 737.73</li>
-    <li>核對兩段取消期限，並於 2027/1/30、2/4 自動扣款前確認付款卡與額度</li>
-    <li>向 HI Downtown 確認 2/6－2/8 跨夜行李寄放的件數、尺寸與總費用</li>
-    <li>兩場球賽皆在場外用餐後入場。Golden 1 Center 現行規定禁止外帶食物與飲料（嬰兒食品／配方奶例外），出發前再查 <a href="https://www.golden1center.com/visit/prohibited-items/" target="_blank" rel="noopener">官方禁帶物品規定</a>；不把餐盒與飲料帶到安檢口。</li>
-    <li>國王兩場門票先觀察座位與價格；若指定中線、球員席對面等熱門區域出現可接受價格就買</li>
-    <li>確認 2/5 North Beach 晚餐候選的營業與候位方式；疲累時改HI 東側 O’Farrell St（Mason → Powell）簡餐，保留下午休息</li>
-    <li>惡魔島改為 2/5 Aquatic Park 岸邊遠望，不安排登島船票</li>
-    <li>2027 年班表開放後，再確認 Capitol Corridor 往返班次與 Thruway 接駁巴士</li>
-    <li>出發前量行李箱含輪子與把手的外部尺寸，重量控制在 23 公斤內</li>
-    <li>必查：Chase Center 是否有館內導覽、公開參觀或適合活動；確認可預約日期、費用與入場限制</li>
-    <li>必查：勇士商店非比賽日營業時間與 Thrive City 活動管制；2/4 下午預留 2－3 小時，必要時挪到 2/9（2/10 為 outlet 購物日）</li>
-    <li>2/10 Great Mall：出發前確認 The North Face、Columbia、Coach、Polo 營業時間，以及 2027 年 BART 往 Milpitas 班次；兩人各準備 Clipper 卡（實體或手機錢包）</li>
-    <li>購買旅遊保險、設定 eSIM、準備 AirTag 與行李鎖</li>
-  </ul>
-</section>
-
 <!-- ============ links ============ -->
-<section id="links">
+<section id="links" data-tab="prep">
   <div class="sign">
     <span class="rule" aria-hidden="true"></span>
     <h2><span class="en">Links</span><span class="zh">官方連結</span></h2>
@@ -1142,17 +1203,190 @@ footer a{color:var(--ink)}
 </div>
 
 <script>
+/* Tabs + one-day-at-a-time view. Without JS the page stays one long scroll. */
 (function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !('IntersectionObserver' in window)) return;
-  document.documentElement.classList.add('js');
+  var root = document.documentElement;
+  var nav = document.querySelector('.tabs');
+  var tabLinks = [].slice.call(document.querySelectorAll('[data-tab-link]'));
+  var panels = [].slice.call(document.querySelectorAll('section[data-tab]'));
+  var days = [].slice.call(document.querySelectorAll('#route .day'));
+  var pick = document.querySelector('.daypick');
+  if (!nav || !days.length || !pick) return;
+  root.classList.add('tabbed');
+  pick.hidden = false;
+
+  var info = days.map(function (d) {
+    var date = d.querySelector('.date').textContent.trim();
+    return {
+      el: d,
+      key: 'day-' + date.replace('/', ''),
+      date: date,
+      dow: d.querySelector('.dow').textContent.replace('週', ''),
+      title: d.querySelector('.daycard h3').textContent.trim()
+    };
+  });
+
+  // Day picker buttons, coloured by where you sleep that night.
+  info.forEach(function (it, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = it.el.className.replace(/\bday\b/, '').trim();
+    b.innerHTML = '<span class="dot" aria-hidden="true"></span><b>' +
+      it.date.replace(/^0/, '').replace('/0', '/') + '</b><em>' + it.dow + '</em>';
+    b.setAttribute('aria-label', it.date + ' ' + it.title);
+    b.addEventListener('click', function () { go(it.key); });
+    pick.appendChild(b);
+    it.btn = b;
+
+    // Prev / next links at the bottom of each day.
+    var pager = document.createElement('div');
+    pager.className = 'pager';
+    var prev = info[i - 1], next = info[i + 1];
+    pager.innerHTML =
+      (prev ? '<a class="prev" href="#' + prev.key + '"><small>← ' + prev.date + '</small><span>' + prev.title + '</span></a>' : '<span class="gap"></span>') +
+      (next ? '<a class="next" href="#' + next.key + '"><small>' + next.date + ' →</small><span>' + next.title + '</span></a>' : '<span class="gap"></span>');
+    it.el.querySelector('.daycard').appendChild(pager);
+
+    // "Expand all" toggle for the folded notes.
+    var all = it.el.querySelector('.fold-all');
+    if (all) {
+      var folds = [].slice.call(it.el.querySelectorAll('details.fold'));
+      var sync = function () {
+        all.textContent = folds.every(function (f) { return f.open; }) ? '全部收合' : '全部展開';
+      };
+      all.hidden = false;
+      all.addEventListener('click', function () {
+        var open = !folds.every(function (f) { return f.open; });
+        folds.forEach(function (f) { f.open = open; });
+        sync();
+      });
+      folds.forEach(function (f) { f.addEventListener('toggle', sync); });
+    }
+  });
+
+  function go(hash) {
+    if (location.hash.slice(1) === hash) render(true);
+    else location.hash = hash;
+  }
+
+  function lift() {
+    // Keep the tab bar in view after switching, without jumping when already near the top.
+    // The nav is sticky, so measure where it would sit: right under the hero.
+    var hero = document.querySelector('.hero');
+    var top = hero.getBoundingClientRect().bottom + window.pageYOffset;
+    if (window.pageYOffset > top) window.scrollTo(0, top);
+  }
+
+  function defaultDay() {
+    var now = new Date();
+    if (now.getFullYear() === 2027 && now.getMonth() === 1) {
+      var key = 'day-02' + ('0' + now.getDate()).slice(-2);
+      if (info.some(function (it) { return it.key === key; })) return key;
+    }
+    return info[0].key;
+  }
+
+  var currentDay = defaultDay();
+
+  function render(scroll) {
+    var h = location.hash.slice(1);
+    var tab = 'plan';
+    if (/^day-\d{4}$/.test(h) && info.some(function (it) { return it.key === h; })) currentDay = h;
+    else if (tabLinks.some(function (a) { return a.getAttribute('data-tab-link') === h; })) tab = h;
+
+    panels.forEach(function (p) { p.hidden = p.getAttribute('data-tab') !== tab; });
+    tabLinks.forEach(function (a) {
+      if (a.getAttribute('data-tab-link') === tab) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    info.forEach(function (it) {
+      var on = it.key === currentDay;
+      it.el.classList.toggle('on', on);
+      if (on) {
+        it.btn.setAttribute('aria-current', 'true');
+        if (it.btn.scrollIntoView && pick.scrollWidth > pick.clientWidth) {
+          pick.scrollLeft = it.btn.offsetLeft - pick.clientWidth / 2 + it.btn.offsetWidth / 2;
+        }
+      } else it.btn.removeAttribute('aria-current');
+    });
+    if (scroll) lift();
+  }
+
+  // The plan tab link returns to the last-viewed day.
+  tabLinks.forEach(function (a) {
+    if (a.getAttribute('data-tab-link') === 'plan') {
+      a.addEventListener('click', function (e) { e.preventDefault(); go(currentDay); });
+    }
+  });
+
+  window.addEventListener('hashchange', function () { render(true); });
+  render(false);
+})();
+</script>
+<script type="application/json" id="route-data">{"02/03": [[37.62245, -122.38399, "SFO 抵達", 0], [37.78649, -122.40956, "HI 旅館", 0]], "02/04": [[37.78649, -122.40956, "HI 旅館", 0], [37.79153, -122.39938, "Boichik Bagels", 0], [37.79555, -122.39347, "Ferry Building", 0], [37.77861, -122.38947, "Oracle Park", 1], [37.7679, -122.38742, "Chase Center", 0], [37.78737, -122.40728, "Union Square／Cheesecake Factory", 0]], "02/05": [[37.78649, -122.40956, "HI 旅館", 0], [37.78489, -122.40773, "Powell 纜車站", 0], [37.80195, -122.41923, "Hyde & Lombard／九曲花街", 0], [37.80588, -122.42296, "Aquatic Park／Ghirardelli", 0], [37.80777, -122.41847, "In-N-Out", 0], [37.80946, -122.41037, "Pier 39 海獅", 0], [37.78649, -122.40956, "回 HI 休息", 0], [37.79288, -122.39147, "Ferry Building／Pier 14", 0]], "02/06": [[37.78649, -122.40956, "HI 退房", 0], [37.79032, -122.39673, "SFC 接駁站", 0], [37.84059, -122.29187, "Emeryville 轉火車", 0], [38.58507, -121.50099, "Sacramento 站", 0], [38.58186, -121.50234, "Holiday Inn", 0], [38.58246, -121.50453, "Steamers／Old Sac", 0], [38.58123, -121.50083, "Yard House", 0], [38.58014, -121.4995, "Golden 1 Center", 0]], "02/07": [[38.58186, -121.50234, "Holiday Inn", 0], [38.58497, -121.5043, "鐵道博物館", 0], [38.58205, -121.50598, "Railroad Fish & Chips", 0], [38.58046, -121.50745, "Tower Bridge", 0], [38.57667, -121.49371, "州議會大廈", 1], [38.58088, -121.49883, "Chipotle DOCO", 0], [38.58014, -121.4995, "Golden 1 Center", 0]], "02/08": [[38.58186, -121.50234, "Holiday Inn 退房", 0], [38.58507, -121.50099, "Sacramento 站", 0], [37.84059, -122.29187, "Emeryville 轉巴士", 0], [37.79032, -122.39673, "SFC 下車", 0], [37.78649, -122.40956, "HI 入住", 0]], "02/09": [[37.78649, -122.40956, "HI 旅館", 0], [37.78838, -122.40925, "Gray Line 集合點", 0], [37.83275, -122.48153, "金門大橋 Vista Point", 0], [37.89701, -122.58107, "Muir Woods", 0], [37.85905, -122.48525, "Sausalito", 0], [37.78794, -122.4075, "Union Square", 0], [37.80745, -122.47484, "金門大橋 Welcome Center", 0]], "02/10": [[37.78492, -122.40693, "Powell St BART", 0], [37.4101, -121.89219, "Milpitas 站", 0], [37.41572, -121.89768, "Great Mall", 0], [37.78492, -122.40693, "回 Powell／HI", 0], [37.77628, -122.43274, "Painted Ladies", 0]], "02/11": [[37.78649, -122.40956, "HI 退房寄放", 0], [37.76299, -122.42066, "Clarion Alley", 0], [37.75267, -122.41824, "El Farolito", 0], [37.75972, -122.42713, "Dolores Park", 0], [37.76071, -122.43512, "Castro", 1], [37.78649, -122.40956, "HI 取行李", 0], [37.62245, -122.38399, "SFO 23:10", 0]]}</script>
+<script>
+/* Per-day route maps (Leaflet). Built only when a day becomes visible. */
+document.addEventListener('DOMContentLoaded', function () {
+  var raw = document.getElementById('route-data');
+  if (!window.L || !raw || !('IntersectionObserver' in window)) return;
+  var data = JSON.parse(raw.textContent);
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('lit'); io.unobserve(e.target); }
+      if (e.isIntersecting) { io.unobserve(e.target); build(e.target); }
     });
-  }, { rootMargin: '0px 0px -15% 0px', threshold: 0.05 });
-  document.querySelectorAll('.day').forEach(function (d) { io.observe(d); });
-})();
+  }, { rootMargin: '200px 0px' });
+  [].forEach.call(document.querySelectorAll('.daymap'), function (el) {
+    el.classList.add('live');
+    io.observe(el);
+  });
+
+  function build(el) {
+    var stops = data[el.getAttribute('data-map')];
+    var box = el.querySelector('.map');
+    if (!stops || !box) return;
+    var color = getComputedStyle(el).getPropertyValue('--c').trim() || '#C0362C';
+    box.style.setProperty('--pc', color);
+    var map = L.map(box, { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, zoomSnap: 0.25 });
+    // Esri light-gray canvas: no API key, and unlike tile.openstreetmap.org it
+    // does not block pages opened from file:// (which send no Referer).
+    var esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+    L.tileLayer(esri + 'World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
+      maxZoom: 16
+    }).addTo(map);
+    L.tileLayer(esri + 'World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16 }).addTo(map);
+    var pts = stops.map(function (s) { return [s[0], s[1]]; });
+    L.polyline(pts, { color: color, weight: 4, opacity: 0.8, dashArray: '1 9', lineCap: 'round' }).addTo(map);
+
+    // Stops at the same spot share one pin, e.g. "1·6".
+    var groups = {}, order = [];
+    stops.forEach(function (s, i) {
+      var k = s[0] + ',' + s[1];
+      if (!groups[k]) { groups[k] = { ll: [s[0], s[1]], nums: [], names: [], opt: true }; order.push(k); }
+      groups[k].nums.push(i + 1); groups[k].names.push(s[2]);
+      if (!s[3]) groups[k].opt = false;
+    });
+    var byIndex = [];
+    order.forEach(function (k) {
+      var g = groups[k];
+      var m = L.marker(g.ll, {
+        icon: L.divIcon({ className: 'pin' + (g.opt ? ' opt' : ''), html: '<span>' + g.nums.join('·') + '</span>', iconSize: [0, 0] }),
+        title: g.names.join(' / ')
+      }).addTo(map).bindTooltip(g.names.join(' / '), { direction: 'top', offset: [0, -12] });
+      g.nums.forEach(function (n) { byIndex[n - 1] = m; });
+    });
+    map.fitBounds(pts, { padding: [26, 26], maxZoom: 15 });
+
+    [].forEach.call(el.querySelectorAll('.mapstops li'), function (li, i) {
+      li.addEventListener('click', function () {
+        var m = byIndex[i];
+        if (!m) return;
+        map.setView(m.getLatLng(), Math.max(map.getZoom(), 15));
+        m.openTooltip();
+      });
+    });
+  }
+});
 </script>
 </body>
 </html>

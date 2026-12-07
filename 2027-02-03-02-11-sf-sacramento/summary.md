@@ -31,6 +31,12 @@
 - 走路距離：Gray Line 漁人碼頭集合點（2805 Leavenworth St）約 3 分、F 線 Jones St & Beach St 月台約 4 分、Powell–Mason 纜車起點（Bay & Taylor）約 4 分、Powell–Hyde 起點（Hyde & Beach）約 8 分。
 - 交通原則：白天走路、F 線或 30 號公車；**拖大行李（2/3、2/6、2/8、2/11）和晚上從市區回來叫 Uber**。
 - 機場：2/3 抵達當晚叫 Uber 到門口（約 35–45 分，UberX 含小費約 US$55–75；行李塞不下改 UberXL）。Waymo 在 SFO 只能在租車中心上下車，不考慮。
+- **飯店附近超市與外帶**（`#nearby` 卡片，2026-12-07 新增；外帶不用付小費比較省，營業時間出發前確認）：
+  - 超市：Trader Joe's（401 Bay St，約 5–6 分）、Safeway（350 Bay St，約 7 分，熟食區＋藥局）。自備環保袋（購物袋收費）；2/4 早上先買水和零食，2/8 再補貨。
+  - 漁人碼頭外帶：In-N-Out（333 Jefferson）、Boudin（160 Jefferson）、Jefferson & Taylor 螃蟹攤（二月 Dungeness crab 季，"cracked, to go"）、Hollywood Cafe（530 North Point，隔壁，只開到下午）。
+  - North Beach（10–15 分／30 號公車）：Golden Boy Pizza（542 Columbus）、Tony's Coal-Fired Pizza & Slice House（1556 Stockton）、Molinari Delicatessen（373 Columbus，白天）、Liguria Bakery（1700 Stockton，早上）。
+  - Chinatown（約 20 分）：Good Mong Kok Bakery（1039 Stockton，點心，可能只收現金）、Golden Gate Bakery（1029 Grant，蛋塔，營業不固定）。
+  - 入住時問房間有沒有冰箱／微波爐；Uber Eats／DoorDash 外送比自取貴約 25–40%。
 - 原訂 HI San Francisco Downtown Hostel（312 Mason St，6 晚 USD 737.73）**兩段已取消**。
 
 ### Holiday Inn Sacramento Downtown–Arena — 300 J St, Sacramento 95814
@@ -152,7 +158,7 @@ Golden Gate Park＋Tartine Inner Sunset、Haight-Ashbury＋Slice House、Explora
 - 分頁 = `section[data-tab]`，網址 hash：`#plan`／`#day-0204`（每日行程）、`#food`、`#stay`、`#prep`。
   - **plan**：`#route` 天氣提醒 →「怎麼看這份行程」摺疊（時間說明）→ 日期選擇列（JS 產生）→ 每日卡片 `li.day`（一次顯示一天）→「其他想去的地方」摺疊。
   - **food**：`#food-sec` 九天三餐一覽 `.mealgrid` → 用餐安排、兩人小食量 → 還能體驗的美式餐點、美食取捨。
-  - **stay**：`#flights` 航段 → `#lodging` 住宿 → `#baggage` 行李。
+  - **stay**：`#flights` 航段 → `#lodging` 住宿（舊金山飯店卡片後接 `#nearby` 超市與外帶）→ `#baggage` 行李。
   - **prep**：`#checklist` → `#safety` → `#links`。
 - 每日卡片內容：dayhead／h3 → 照片列 `.photos`（Wikimedia Commons 圖片直接引用 upload.wikimedia.org 縮圖，figcaption 內附作者與授權連結，CC 授權必須保留）→ 時間線 `.tl[data-timeline]`（`<li><b>時間</b><span>內容<ul class="go">逐步路線</ul></span></li>`，`li.alt` 為 ↺ 備案）→ 路線地圖 `.daymap[data-map]`（Leaflet＋OSM 圖磚；站點座標在頁尾 `script#route-data` JSON，格式 `[lat, lng, 名稱, 是否加選]`，順序要和 `ol.mapstops` 一致）→ 三餐速覽 `ul.meals`（`li.cand` = 未訂位候選）→ 附註 `.folds` 內的 `details.fold`：`f-eat` 吃什麼點法與備案、`f-area` 逛哪一段、`f-stops` 景點介紹與加選、`f-warn` 提醒（summary 顯示提醒第一句）、2/10 另有 `f-shop` Outlet 購物筆記。
 - 改某天的餐廳時，要同時改：該天 `ul.meals`、`f-eat` 細節、`.mealgrid` 對應列。

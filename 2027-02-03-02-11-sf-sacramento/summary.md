@@ -8,9 +8,9 @@
 
 - 9 天 8 晚、2 人同行、全程大眾運輸不自駕；第一次去美國。
 - 住宿動線：舊金山 3 晚（2/3–2/6）→ Sacramento 2 晚（2/6–2/8）→ 舊金山 3 晚（2/8–2/11）。舊金山住漁人碼頭的 Holiday Inn Express（2026-12-07 從 Mason St 的 HI 改訂，因為擔心 Tenderloin 一帶治安）。
-- 主題（2026-11-25 重排）：「第一次的美國：壯觀、只有這裡有」，每天一個主角——2/4 調時差＋勇士商店、2/5 Powell–Hyde 纜車＋海獅、2/6–2/7 國王兩場、2/9 紅杉林＋走上金門大橋、2/10 outlet＋Painted Ladies。勇士 2/3–2/13 客場，沒有主場比賽。設計紀錄：`docs/superpowers/specs/2026-11-25-sf-itinerary-redesign-design.md`。
+- 主題（2026-11-25 重排）：「第一次的美國：壯觀、只有這裡有」，每天一個主角——2/4 調時差＋勇士商店、2/5 Powell–Hyde 纜車＋海獅、2/6–2/7 國王兩場、2/9 走過金門大橋＋Sausalito（2026-12-08 取消 Gray Line 紅杉林團，改自由行）、2/10 outlet＋Painted Ladies。勇士 2/3–2/13 客場，沒有主場比賽。設計紀錄：`docs/superpowers/specs/2026-11-25-sf-itinerary-redesign-design.md`。
 - 每日卡片的時間線內有逐步路線（`ul.go`：走法、搭哪一線、在哪下車、付款、地圖連結、↺ 備案）。
-- 二月雨季，白天約 9–15°C，日落約 17:40；天氣差時 2/9（金門大橋）可與 2/10（室內 outlet）對調。
+- 二月雨季，白天約 9–15°C，日落約 17:40；2/5 纜車、2/9 金門大橋、2/10 outlet 三天可看天氣互換（2026-12-08 決定）：出發前一週看預報，金門大橋排最晴的一天，最可能下雨的一天給室內 outlet，纜車排剩下那天；outlet 換到 2/5 就把戰利品收進大箱寄放飯店（假設飯店可寄放）。
 
 ## 航班（星宇豪華經濟艙，桃園 T2）
 
@@ -23,14 +23,15 @@
 
 ### Holiday Inn Express & Suites San Francisco Fisherman's Wharf — 550 North Point St, SF 94133
 - 漁人碼頭，North Point St 介於 Taylor St 與 Jones St 之間。標準房 1 King Bed Standard（1 張特大床、25 m²），**附早餐**，2 位成人。
-- 第一段 2/3→2/6：Agoda USD 677.03（2027/01/30 扣款）＋到店設施費 USD 97.50 ＝ USD 774.53；**2027/02/01 前免費取消**。
-- 第二段 2/8→2/11：Agoda USD 715.61（2027/02/04 扣款）＋到店設施費 USD 97.50 ＝ USD 813.11；**2027/02/06 前免費取消**。
-- 舊金山 6 晚合計 USD 1,587.64（平均每晚約 USD 264.61）；訂單另列設施費稅金每段 USD 14.67，是否另收待確認。
+- 第一段 2/3→2/6：Agoda USD 677.03（2027/01/30 扣款）＋到店付款 USD 97.50（設施費 82.83 ＋ 稅 14.67）＝ USD 774.53；**2027/02/01 前免費取消**。
+- 第二段 2/8→2/11：Agoda USD 715.61（2027/02/04 扣款）＋到店付款 USD 97.50（設施費 82.83 ＋ 稅 14.67）＝ USD 813.11；**2027/02/06 前免費取消**。
+- 舊金山 6 晚合計 USD 1,587.64（平均每晚約 USD 264.61）；到店付款已含設施費稅金，不會另收。
 - 訂房備註已要求高樓層、不靠 North Point St 與電梯的安靜房間，並詢問 2/6–2/8 跨夜寄放兩個 27 吋大箱（**待飯店回覆**；不行就把大箱帶上 Amtrak）。
 - 入住／退房時間、早餐供應時間（週末可能較晚）入住時問櫃檯。
-- 走路距離：Gray Line 漁人碼頭集合點（2805 Leavenworth St）約 3 分、F 線 Jones St & Beach St 月台約 4 分、Powell–Mason 纜車起點（Bay & Taylor）約 4 分、Powell–Hyde 起點（Hyde & Beach）約 8 分。
+- 走路距離：F 線 Jones St & Beach St 月台約 4 分、Powell–Mason 纜車起點（Bay & Taylor）約 4 分、Powell–Hyde 起點（Hyde & Beach）約 8 分。
 - 交通原則：白天走路、F 線或 30 號公車；**拖大行李（2/3、2/6、2/8、2/11）和晚上從市區回來叫 Uber**。
 - 機場：2/3 抵達當晚叫 Uber 到門口（約 35–45 分，UberX 含小費約 US$55–75；行李塞不下改 UberXL）。Waymo 在 SFO 只能在租車中心上下車，不考慮。
+- 叫車 App（HTML「第一次去美國 › 交通與步行」）：Uber、Lyft、Waymo 都裝，叫車前比價；Waymo 是無人車、只限舊金山市區、免小費，不過橋到 Marin。價格約台灣 2–4 倍：市區 15 分約 US$15–20（NT$500–650），SFO→漁人碼頭 UberX 平均約 US$52、含小費 US$55–75。Uber／Lyft 小費 15–20% App 內付。短程白天優先公車／F 線（約 US$3），拖行李、晚上、公車等超過 15–20 分才叫車。
 - **飯店附近超市與外帶**（`#nearby` 卡片，2026-12-07 新增；外帶不用付小費比較省，營業時間出發前確認）：
   - 超市：Trader Joe's（401 Bay St，約 5–6 分）、Safeway（350 Bay St，約 7 分，熟食區＋藥局）。自備環保袋（購物袋收費）；2/4 早上先買水和零食，2/8 再補貨。
   - 漁人碼頭外帶：In-N-Out（333 Jefferson）、Boudin（160 Jefferson）、Jefferson & Taylor 螃蟹攤（二月 Dungeness crab 季，"cracked, to go"）、Hollywood Cafe（530 North Point，隔壁，只開到下午）。
@@ -92,13 +93,18 @@
 - 15:00 入住第二段、取回大箱，休息；晚餐飯店附近。早睡，隔天一早集合。
 - Japantown／Fillmore 已移除（對台灣人不新鮮）。
 
-### 2/9（二）住舊金山｜紅杉林＋走上金門大橋
-- 07:00 前後飯店早餐 → 走 3 分到 **Gray Line 漁人碼頭集合點 2805 Leavenworth St**（Beach St 路口）。訂團時出發地點選 Fisherman's Wharf，集合時間以該站為準（Union Square 是 07:40）。
-- 約 07:40–12:40 **Gray Line Muir Woods & Sausalito 半日團**（約 US$80／人，含 Muir Woods 門票；北端 Vista Point 拍照、Muir Woods 90 分（Cathedral Grove）、Sausalito 60 分）。**待訂**；問回程能否在漁人碼頭下車。
-- 漁人碼頭一帶午餐 → 13:30 Uber 到 Golden Gate Bridge Welcome Center（約 15 分、US$15–20）；公車備案 Van Ness & North Point 搭 Muni 28 號往南到 Toll Plaza。
-- 14:00–16:00 **走上金門大橋**東側人行道到 South Tower 折返；Battery East 拍全橋；Welcome Center 9:00–18:00。濃霧／強風只在觀景台拍。
-- 16:00 Uber 回飯店（或 28 號往北）；飯店附近晚餐。藝術宮改加選。
-- 下雨：紅杉林照走；大橋移到 2/10 下午。
+### 2/9（二）住舊金山｜走過金門大橋＋Sausalito 渡輪回城（自由行）
+- 08:00 飯店早餐；出門前查好 Sausalito → Ferry Building 回程渡輪班次。防風外套、帽子、手套。
+- 09:30 Uber／Lyft 到 Golden Gate Bridge Welcome Center（約 15 分、US$15–20；市區也可叫 Waymo，以 app 服務範圍為準）；公車備案 Van Ness & North Point 搭 Muni 28 號往南到 Toll Plaza。
+- 10:00–11:30 **走過金門大橋**（南→北約 2.7 km，東側人行道）；先在 Welcome Center 上廁所、到 Battery East 拍全橋。濃霧／強風只走到 South Tower 折返，叫車去 Sausalito。
+- 11:30 北端 Vista Point 回拍大橋 → 11:45 **Uber／Lyft 到 Sausalito Ferry Terminal**（約 10 分、US$15–20；Waymo 還沒開到 Marin）。備案：Golden Gate Transit 公車（班次少，當天 Google Maps 查，等超過 15–20 分就改叫車）；走路約 1 小時，前半段是 Alexander Ave 車道路肩、景色普通，不推薦。
+- 加選（推薦）11:45–12:15 **Battery Spencer**：Vista Point 叫車約 5 分、US$10–15（或穿 101 地下道接 Conzelman Rd 上坡走 20–25 分），最經典的「整座橋＋市區」高角度；拍完同停車場叫車去 Sausalito。
+- 金門大橋拍照點（HTML 2/9 附註 `f-photo`「金門大橋拍照點」）：★今天經過 Battery East（南岸側面）、Vista Point（北岸平視＋市區）、Battery Spencer（北岸高處，經典）；另列 Hawk Hill、Fort Point（橋下仰拍）、Torpedo Wharf／Crissy Field（可改叫車到 Crissy Field 沿海走 3 km 到 Welcome Center）、Baker Beach（西側沙灘夕陽）。橋上拍不到全橋；霧多上午濃、午後散，回程渡輪上可再拍。
+- 12:15–15:00 **Sausalito** 午餐＋Bridgeway 海邊散步；午餐候選 Fish.（350 Harbor Dr，兩人 US$40–60）；加選 Waldo Point Harbor 船屋區（走約 20 分）。
+- 約 15:00 **Golden Gate Ferry** Sausalito → Ferry Building（約 30 分、每人約 US$15，Clipper／信用卡）。Blue & Gold 往 Pier 41 的航線 2026/5 起停駛，復駛未定。
+- Ferry Building 搭 F 線到 Jones & Beach 回飯店（約 30 分）或 Uber；飯店附近晚餐。
+- 花費：兩人約 US$50–60（Uber×2＋渡輪），原 Gray Line 團連小費約 US$180。
+- 下雨／濃霧／強風：和 2/5 或 2/10 互換（金門大橋排最晴的一天）。
 
 ### 2/10（三）住舊金山｜Great Mall Outlet 購物日＋Painted Ladies 夕陽
 - 07:30 飯店早餐。
@@ -107,7 +113,7 @@
 - 15:15–16:30 搭 BART 回 Powell；戰利品直接帶著（回飯店再出門會趕不上夕陽）。
 - 16:45 Market St & 5th St 搭 **7 Haight-Noriega 往西** → Haight & Pierce 下車 → Pierce St 往北 4 個路口到 Alamo Square。
 - 17:10–17:45 **Painted Ladies** 看夕陽（公園東側斜坡拍 Steiner St 那排彩色房子）→ Uber 回飯店（約 20 分、US$20–25）→ 飯店附近晚餐。
-- 19:30 後整理行李、確認重量。2/9 下雨的話可與這天對調。
+- 19:30 後整理行李、確認重量。可與 2/5、2/9 看天氣互換（outlet 給最可能下雨的一天）。
 - Slice House／Haight-Ashbury 因不順路移到備選。
 
 ### 2/11（四）SFO 23:10 起飛｜Mission＋回程
@@ -129,7 +135,7 @@
 Golden Gate Park＋Tartine Inner Sunset、Haight-Ashbury＋Slice House、Exploratorium／SFMOMA、Oakland Museum of California＋Lake Merritt、SF Symphony Lunar New Year Concert（與 2/6 球賽衝突）。不排：冰球、登惡魔島（太冷）、Cable Car Museum、Japantown／Fillmore、Twin Peaks、Google／矽谷。
 
 ## 票券（2026-11-25 查）
-- Muni 2027/1/4 漲價，官網兩頁不一致：纜車單程 US$9 或 12；含纜車 1 日券 Visitor Passport US$15 或新的 Cable Car Plus Pass US$18。只在 2/5 買 1 日券，其他天 Clipper／信用卡感應單程約 US$2.85–3.00；Muni Day Pass 不含纜車。7 日券、CityPASS 不划算。BART、Golden Gate Transit 不在 Muni 票券內。
+- Muni 2027/1/4 漲價，官網兩頁不一致：纜車單程 US$9 或 12；含纜車 1 日券 Visitor Passport US$15 或新的 Cable Car Plus Pass US$18。只在纜車日（預定 2/5，可能依天氣互換）買 1 日券，其他天 Clipper／信用卡感應單程約 US$2.85–3.00；Muni Day Pass 不含纜車。7 日券、CityPASS 不划算。BART、Golden Gate Transit 不在 Muni 票券內。
 
 ## 行李（27 吋可行）
 - Amtrak／Capitol Corridor：每人 2 件、每件 28×22×14 吋、50 lb／23 kg；無託運，行李隨身上車（車廂端部大型行李架）。
@@ -138,20 +144,20 @@ Golden Gate Park＋Tartine Inner Sunset、Haight-Ashbury＋Slice House、Explora
 
 ## 待辦清單（未完成項）
 - [ ] 核對 Holiday Inn 一般取消政策截止時間；2/2 扣款前確認卡片額度。
-- [ ] Holiday Inn Express：免費取消到 2/1、2/6；1/30、2/4 扣款前確認卡片額度；到店另付設施費共 USD 195（可能另加稅 USD 29.34）。
+- [ ] Holiday Inn Express：免費取消到 2/1、2/6；1/30、2/4 扣款前確認卡片額度；到店另付設施費含稅共 USD 195（每段 USD 97.50）。
 - [ ] 等 Holiday Inn Express 回覆 2/6–2/8 跨夜寄放兩個 27 吋大箱；不行就帶上 Amtrak。
 - [ ] 買國王兩場門票（觀察中線、球員席對面區域價格）。
-- [ ] **訂 Gray Line Muir Woods & Sausalito 2/9，出發地點選 Fisherman's Wharf**（2805 Leavenworth St；記下集合時間、確認二月有開團、問回程能否在漁人碼頭下車）。
-- [ ] 2027 年 1 月重查 Muni 票價，買 2/5 含纜車 1 日券。
+- [ ] 2027 年 1 月重查 Muni 票價，買纜車日用的含纜車 1 日券（預定 2/5，可能依天氣互換）。
 - [ ] 確認 Cheesecake Factory（Macy's 8 樓）2027/2 仍營業。
 - [ ] 出發前一週查 Pier 39 海獅、Bay Lights、金門大橋人行道開放時間。
+- [ ] 出發前一週查 Golden Gate Ferry Sausalito → Ferry Building 2/9 回程班次；看 Blue & Gold Pier 41 是否復駛。
 - [ ] 2027 班表開放後訂 Capitol Corridor 往返＋Thruway 接駁。
 - [ ] 量行李尺寸、控制 23 kg 內。
 - [ ] 出發前再查勇士商店營業時間（目前每天 10:00–17:00）。
 - [ ] 2/10 Great Mall：確認四家店的營業時間、2027 年 BART 往 Milpitas 班次。
 - [ ] 兩人各在手機錢包加 Clipper 卡。
 - [ ] 買旅遊保險、設定 eSIM、準備 AirTag 與行李鎖。
-- [ ] 出發前安裝 Uber App 並綁信用卡（2/3 抵達當晚叫車用）。
+- [ ] 出發前裝好 Uber、Lyft、Waymo 三個 App 並綁信用卡（2/3 抵達當晚先用 Uber；之後叫車三個比價）。
 
 ## index.html 區塊結構（方便定位修改）
 - Hero（日期、統計、路線條）→ 分頁列 `nav.tabs`（JS 切換；沒有 JS 時所有區塊照順序全部顯示）。
@@ -160,6 +166,6 @@ Golden Gate Park＋Tartine Inner Sunset、Haight-Ashbury＋Slice House、Explora
   - **food**：`#food-sec` 九天三餐一覽 `.mealgrid` → 用餐安排、兩人小食量 → 還能體驗的美式餐點、飯店附近內用候選、美食取捨。
   - **stay**：`#flights` 航段 → `#lodging` 住宿（舊金山飯店卡片後接 `#nearby` 超市與外帶）→ `#baggage` 行李。
   - **prep**：`#checklist` → `#safety` → `#links`。
-- 每日卡片內容：dayhead／h3 → 照片列 `.photos`（Wikimedia Commons 圖片直接引用 upload.wikimedia.org 縮圖，figcaption 內附作者與授權連結，CC 授權必須保留）→ 時間線 `.tl[data-timeline]`（`<li><b>時間</b><span>內容<ul class="go">逐步路線</ul></span></li>`，`li.alt` 為 ↺ 備案）→ 路線地圖 `.daymap[data-map]`（Leaflet＋OSM 圖磚；站點座標在頁尾 `script#route-data` JSON，格式 `[lat, lng, 名稱, 是否加選]`，順序要和 `ol.mapstops` 一致）→ 三餐速覽 `ul.meals`（`li.cand` = 未訂位候選）→ 附註 `.folds` 內的 `details.fold`：`f-eat` 吃什麼點法與備案、`f-area` 逛哪一段、`f-stops` 景點介紹與加選、`f-warn` 提醒（summary 顯示提醒第一句）、2/10 另有 `f-shop` Outlet 購物筆記。
+- 每日卡片內容：dayhead／h3 → 照片列 `.photos`（Wikimedia Commons 圖片直接引用 upload.wikimedia.org 縮圖，figcaption 內附作者與授權連結，CC 授權必須保留）→ 時間線 `.tl[data-timeline]`（`<li><b>時間</b><span>內容<ul class="go">逐步路線</ul></span></li>`，`li.alt` 為 ↺ 備案）→ 路線地圖 `.daymap[data-map]`（Leaflet＋OSM 圖磚；站點座標在頁尾 `script#route-data` JSON，格式 `[lat, lng, 名稱, 是否加選]`，順序要和 `ol.mapstops` 一致）→ 三餐速覽 `ul.meals`（`li.cand` = 未訂位候選）→ 附註 `.folds` 內的 `details.fold`：`f-eat` 吃什麼點法與備案、`f-area` 逛哪一段、`f-stops` 景點介紹與加選、`f-warn` 提醒（summary 顯示提醒第一句）、2/10 另有 `f-shop` Outlet 購物筆記、2/9 另有 `f-photo` 金門大橋拍照點。
 - 改某天的餐廳時，要同時改：該天 `ul.meals`、`f-eat` 細節、`.mealgrid` 對應列。
 - 改某天的景點順序時，要同時改：`route-data` 該日陣列、該天 `ol.mapstops`；照片列視需要增刪。

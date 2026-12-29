@@ -8,7 +8,7 @@
 
 - 9 天 8 晚、2 人同行、全程大眾運輸不自駕；第一次去美國。
 - 住宿動線：舊金山 3 晚（2/3–2/6）→ Sacramento 2 晚（2/6–2/8）→ 舊金山 3 晚（2/8–2/11）。舊金山住漁人碼頭的 Holiday Inn Express（2026-12-07 從 Mason St 的 HI 改訂，因為擔心 Tenderloin 一帶治安）。
-- 主題（2026-11-25 重排）：「第一次的美國：壯觀、只有這裡有」，每天一個主角——2/4 調時差＋勇士商店＋Target、2/5 Powell–Hyde 纜車＋海獅、2/6–2/7 國王兩場、2/9 走過金門大橋＋Sausalito（2026-12-08 取消 Gray Line 紅杉林團，改自由行）、2/10 outlet＋Painted Ladies。勇士 2/3–2/13 客場，沒有主場比賽。設計紀錄：`docs/superpowers/specs/2026-11-25-sf-itinerary-redesign-design.md`。
+- 主題（2026-11-25 重排）：「第一次的美國：壯觀、只有這裡有」，每天一個主角——2/4 週四農夫市集＋勇士商店＋Target、2/5 Powell–Hyde 纜車＋海獅、2/6–2/7 國王兩場、2/9 走過金門大橋＋Sausalito（2026-12-08 取消 Gray Line 紅杉林團，改自由行）、2/10 outlet＋Painted Ladies。勇士 2/3–2/13 客場，沒有主場比賽。設計紀錄：`docs/superpowers/specs/2026-11-25-sf-itinerary-redesign-design.md`。
 - 每日卡片以停留點和交通交錯排列，交通列直接寫搭什麼、在哪上下車、多久；點開有逐步走法與 ↺ 備案。
 - 二月雨季，白天約 9–15°C，日落約 17:40；2/5 纜車、2/9 金門大橋、2/10 outlet 三天可看天氣互換（2026-12-08 決定）：出發前一週看預報，金門大橋排最晴的一天，最可能下雨的一天給室內 outlet，纜車排剩下那天；outlet 換到 2/5 就把戰利品收進大箱寄放飯店（每件 US$15）。
 
@@ -33,7 +33,7 @@
 - 機場：2/3 抵達當晚叫 Uber 到門口（約 35–45 分，UberX 含小費約 US$55–75；行李塞不下改 UberXL）。Waymo 在 SFO 只能在租車中心上下車，不考慮。
 - 叫車 App（HTML「第一次去美國 › 交通與步行」）：Uber、Lyft、Waymo 都裝，叫車前比價；Waymo 是無人車、只限舊金山市區、免小費，不過橋到 Marin。價格約台灣 2–4 倍：市區 15 分約 US$15–20（NT$500–650），SFO→漁人碼頭 UberX 平均約 US$52、含小費 US$55–75。Uber／Lyft 小費 15–20% App 內付。短程白天優先公車／F 線（約 US$3），拖行李、晚上、公車等超過 15–20 分才叫車。
 - **飯店附近超市與外帶**（`#nearby` 卡片，2026-12-07 新增；外帶不用付小費比較省，營業時間出發前確認）：
-  - 超市：Trader Joe's（401 Bay St，約 5–6 分）、Safeway（350 Bay St，約 7 分，熟食區＋藥局）。自備環保袋（購物袋收費）；都排白天去：2/5 中午從 Pier 39 回飯店順路去 Trader Joe's，2/8 下午再補貨（2026-12-26 決定，不想待太晚）。
+  - 超市：Trader Joe's（401 Bay St，約 5–6 分）、Safeway（350 Bay St，約 7 分，熟食區＋藥局）。自備環保袋（購物袋收費）；2/4 Target 之後搭車去 Trader Joe's 再走回飯店，2/8 下午再補貨（2026-12-29 改）。
   - 漁人碼頭外帶：In-N-Out（333 Jefferson）、Boudin（160 Jefferson）、Jefferson & Taylor 螃蟹攤（二月通常是 Dungeness crab 季；2026–27 季舊金山延到 2027/1/15 開捕、可能再延，"cracked, to go"）、Hollywood Cafe（530 North Point，隔壁，只開到下午）。
   - North Beach（10–15 分／30 號公車）：Golden Boy Pizza（542 Green St）、Tony's Coal-Fired Pizza & Slice House（1556 Stockton）、Molinari Delicatessen（373 Columbus，白天）、Liguria Bakery（1700 Stockton，早上）。
   - 入住時問房間有沒有冰箱／微波爐；Uber Eats／DoorDash 外送比自取貴約 25–40%。
@@ -50,35 +50,31 @@
 - 19:10 抵 SFO → 入境領行李（預留 1–2 小時）→ 21:10–22:30 在航廈 rideshare 上車區叫 **Uber** 到 Holiday Inn Express 入住（約 35–45 分）。
 - 不排景點；餓了在 SFO 買簡餐（預留 US$25–45）。
 
-### 2/4（四）住舊金山｜調時差的輕鬆日：Ferry Building＋勇士商店＋Target
-- 07:30 飯店早餐 → 08:30 走 4 分到 Jones St & Beach St 搭 **F 線**往 Castro 方向，約 25 分到 Ferry Building。
-- 09:00–11:45 Ferry Building（鐘樓、市集、背面看海灣大橋），市集小份午餐。**Boichik Bagels**（22 Battery St，走 6 分）改為加選點心，兩人分一個。
-- 11:45 沿 Embarcadero 走到 Oracle Park（Willie Mays 雕像，加選）→ 經 3rd St 橋走到 **Chase Center**（約 20 分）。
-- 13:00–14:30 **Chase Center／Warriors Shop**（每天 10:00–17:00），非比賽日不能進觀眾席。
-- 14:30 T 線北行 UCSF / Chase Center (16th St) → Yerba Buena / Moscone 站，沿 4th St 往北走約 5 分。
-- 15:00–16:00 **Target Metreon 店**（789 Mission St；2026 年 12 月底為 8:00–20:00，二月待確認）。太累就跳過，T 線多坐一站到 Union Square。2/10 晚上去 Geary 店的方案已否決（叫車不划算）。
-- 16:00–16:45 早晚餐 **Super Duper Burgers**（783 Mission St，Target 同棟；單點漢堡每人約 US$11）。2026-12-29 使用者決定換掉 Cheesecake Factory；備案 Gott's Thrive City 或回飯店附近吃。
-- 16:45 走約 10 分到 Union Square 拍照（可跳過）。
-- 17:15 叫 Uber 回飯店（約 15–20 分、US$12–18），約 17:35 到，不在市區待到晚上；公車備案 30 Stockton 往北。
+### 2/4（四）住舊金山｜調時差的輕鬆日：週四農夫市集＋勇士商店＋Target＋Trader Joe’s
+- 08:00 飯店早餐 → 09:30 走 4 分到 Jones St & Beach St 搭 **F 線**往 Castro 方向，約 25 分到 Ferry Building。
+- 10:00–11:45 **Ferry Building 農夫市集**（週二、四 10:00–14:00，週六 8:00–14:00；因為是週四才特地去）＋午餐。**Boichik Bagels**（22 Battery St，走 6 分）加選。
+- 11:45 沿 Embarcadero 走到 Oracle Park（加選）→ 經 3rd St 橋走到 **Chase Center**。
+- 13:00–14:30 **Chase Center／Warriors Shop**（每天 10:00–17:00）。
+- 14:30 T 線北行到 Yerba Buena / Moscone 站，走 5 分。
+- 15:00–16:00 **Target Metreon 店**（一定去；789 Mission St；2026 年 12 月底為 8:00–20:00，二月待確認）。**Ghirardelli 方塊巧克力在這裡買**（2026-12-29 查 target.com：12.5 oz 綜合包原價 US$15.49、特價 US$13.17；品牌官網自選 75 顆 US$54.95、特價 US$46.71；Ghirardelli Square 門市價沒查到）。
+- 16:00 早晚餐 **Super Duper Burgers**（783 Mission St，每人約 US$11；備案 Gott's Thrive City）。
+- 16:45 Uber 到 **Trader Joe's**（401 Bay St，一定去，17:05–17:40）→ 走 5–6 分回飯店。使用者 2026-12-29 決定 Target 和 Trader Joe’s 當天一定去；太累先跳過 Boichik、Oracle Park。Union Square 移到 2/5。
 
-### 2/5（五）住舊金山｜纜車日：Powell–Mason＋Powell–Hyde＋九曲花街＋海獅＋海灣大橋夜景
-- 07:00 飯店早餐；買含纜車的 1 日券（Cable Car Plus，每人 US$18），MuniMobile／Clipper，纜車坐幾次都含。
-- 07:45 走 4 分到 Bay & Taylor 起點站搭 **Powell–Mason** 坐到終點 Powell & Market（約 20 分）。
-- 08:15 Powell & Market 排隊換搭 **Powell–Hyde**（認車頭 "Powell & Hyde"），站外側踏板、右手邊看海。排隊超過 45 分：坐回 Bay & Taylor，改從 Hyde & Beach 起點搭 Powell–Hyde 上坡。
-- Hyde & Lombard 下車：坡頂看惡魔島 → 沿階梯走下**九曲花街**到 Leavenworth St（雨天跳過，直接坐到 Hyde & Beach）。
-- Leavenworth 往北到 Beach St → Aquatic Park＋**Ghirardelli Square**。
-- 10:45 **In-N-Out**（333 Jefferson St）→ Boudin（160 Jefferson，酸麵包濃湯分食）→ **Pier 39 K-Dock 海獅**；Musée Mécanique 加選。
-- 12:45–13:45 從 Pier 39 走約 8 分到 **Trader Joe's**（401 Bay St）採買伴手禮、零食、水，再走 5–6 分回飯店；冷藏食品等 2/8 再買。
-- 13:45–16:30 飯店休息。
-- 16:30 Jones & Beach 搭 F 線到 Ferry Building／**Pier 14 看 Bay Lights**（2026/3 重新點亮，黃昏到天亮）。晚餐 Ferry Building 一帶候選（Gott's 等）。
-- 回程 F 線往 Fisherman's Wharf 方向（或 Uber US$12–18）；晚上整理 Sacramento 小包。
+### 2/5（五）住舊金山｜纜車日：繞一圈不回頭（2026-12-29 重排，使用者同意不午休）
+- 08:00 飯店早餐 → 09:00 走到 **Pier 39 海獅**（09:15）→ Boudin 看做麵包（10:10）→ **In-N-Out** 午餐（10:45）→ Aquatic Park＋Ghirardelli（11:35）。Musée Mécanique 加選。
+- 12:05 **Hyde & Beach 售票亭**（10:00–16:00，12:30–13:00 休息）買 Cable Car Plus（每人 US$18；2 趟纜車＋2 趟 F 線單買 US$30，省 US$12）；官方未公布銷售點，買不到就買單程 US$12。Bay & Taylor 沒查到售票亭。
+- 12:15 排 **Powell–Hyde** 上坡（回頭看海灣）→ 13:00 Hyde & Lombard 看惡魔島、走階梯下**九曲花街**（雨天不下車）。
+- 13:30 從花街底部沿 Lombard St 往東走約 10 分到 Mason & Greenwich 搭 **Powell–Mason** 到 Powell & Market；客滿就走到起點 Bay & Taylor。
+- 14:10 纜車轉盤＋Union Square（可跳過）→ 15:25 F 線 → 15:45 Ferry Building 休息、點心。
+- 17:00 晚餐 **Tadich Grill**（先訂位；備案 Gott’s）→ 18:20 **Pier 14** Bay Lights 夜景 → 18:50 F 線，約 19:20 回飯店。使用者對 Boudin 濃湯麵包碗沒興趣（2026-12-29），市區晚餐與備案都不要再排（機場的可留）。
+- 1 日券含纜車、F 線、Muni 公車與地鐵（不含 BART、渡輪），這天不用叫 Uber；累了從市區搭 30 號公車回飯店。2/4 若改搭公車回來（最多 3 趟 US$9），可買 US$6 的 One-Day Pass：Clipper 可事先買（操作方式使用者自己再研究），或上車投現（先跟司機說，備剛好的錢）；MuniMobile 2027/1/3 起停賣。單程票 120 分鐘內轉乘免費，所以最多只差 US$3。
 
 ### 2/6（六）住 Sacramento｜移動日＋國王 vs 太陽
 - 07:00 飯店早餐、退房、大箱寄放飯店（每件 US$15）→ 08:30 叫 Uber 到 SFC 接駁站（約 15–20 分、US$15–20）。
 - 搭 Amtrak：SFC 接駁站（401 Mission St，Mission／Fremont 街邊站，非 Salesforce 樓上）→ 巴士到 Emeryville → Capitol Corridor 到 Sacramento Valley Station。**09:25 SFC 巴士 → 10:08 Emeryville 724 次 → 12:07 到**（備案 11:25 → 14:05）；單程每人 US$38，不劃位，要帶護照。班表有效到 2027/6/27，1 月底再查。
 - Sacramento Valley Station 沿 3rd St 往南走約 10 分到 Holiday Inn。
 - 午餐 **Steamers Bakery & Café**（US$35–50）＋ **Old Sacramento 淘金小鎮**：J St 穿過 I-5 下方通道約 5 分；2nd St／Front St 木頭走廊、Delta King 明輪船、金色 Tower Bridge。
-- 15:00 入住休息 → 16:30 晚餐 **Yard House**（405 K St, DOCO，US$60–90），候位超過 20–30 分改 Chipotle DOCO。
+- 15:00 入住休息 → 16:00 Uber → 16:10 **蒲公英壁畫**（1915 I St）＋**錦鯉壁畫**（MARRS 大樓背面，1050 20th St；可跳過）→ 16:30 晚餐 **The Old Spaghetti Factory**（1910 J St，1909 年火車站、店內有老電車座位；週六 11:30–22:00；每人約 US$34，依加州其他分店菜單估算），候位超過 30 分改 Chipotle DOCO → 17:45 Uber 到球場（天黑不走路）。2026-12-29 使用者決定不吃 Yard House，頁面已移除。
 - **19:00（NBA 官方賽程）Kings vs Suns @ Golden 1 Center**，提早 45–60 分入場；散場直接回飯店。
 
 ### 2/7（日）住 Sacramento｜鐵道博物館＋河邊午餐＋州議會＋國王 vs 火箭
@@ -90,20 +86,20 @@
 - 17:15 晚餐 **Chipotle DOCO**（615 David J Stern Walk，US$30–45）。
 - **19:30 Kings vs Rockets（NBA 官方賽程）**。
 
-### 2/8（一）住舊金山｜回舊金山＋休息日
+### 2/8（一）住舊金山｜回舊金山＋生日晚餐
 - 08:30 J St 早餐 → 退房，10:15 走到 Sacramento Valley Station → **10:53 537 次 → 12:36 Emeryville 轉巴士 → 13:05 SFC**（週一是平日班表；備案 09:53 → 12:10、11:53 → 14:05）。
 - SFC 叫 Uber 回飯店（約 15–20 分、US$15–20）；午餐在 North Beach（Columbus Ave）或漁人碼頭一帶。
-- 15:00 入住第二段、取回大箱，休息；天黑前走去 Trader Joe's 補貨約 30 分；晚餐飯店附近。早睡，隔天一早集合。
+- 15:00 入住第二段、取回大箱，休息；16:00 走去 Trader Joe's 補貨約 30 分（可跳過），16:40 前回飯店換衣服。
+- 17:10 沿 Columbus Ave 走約 18 分（備案：30 號公車 Columbus & Bay → Columbus & Union；下雨叫 Uber 5–10 分、US$10–15）→ **17:45 生日晚餐 Original Joe’s**（601 Union St，點烤牛肋排 US$62.95 含薯泥、奶油菠菜；每人約 US$105；**尚未訂位**，備註 birthday；備案 Izzy’s）→ 19:15 Uber 回飯店。早睡。
 - Japantown／Fillmore 已移除（對台灣人不新鮮）。
 
-### 2/9（二）住舊金山｜走過金門大橋＋Sausalito 渡輪回城（自由行）
-- 08:00 飯店早餐；出門前查好 Sausalito → Ferry Building 回程渡輪班次。防風外套、帽子、手套。
-- 09:30 Uber／Lyft 到 Golden Gate Bridge Welcome Center（約 15 分、US$15–20；市區也可叫 Waymo，以 app 服務範圍為準）；公車備案 Van Ness & North Point 搭 Muni 28 號往南到 Toll Plaza。
-- 10:00–11:30 **走過金門大橋**（南→北約 2.7 km，東側人行道）；先在 Welcome Center 上廁所、到 Battery East 拍全橋。濃霧／強風只走到 South Tower 折返，叫車去 Sausalito。
-- 11:30 北端 Vista Point 回拍大橋 → 11:45 **Uber／Lyft 到 Sausalito Ferry Terminal**（約 10 分、US$15–20；Waymo 還沒開到 Marin）。備案：Golden Gate Transit 公車（班次少，當天 Google Maps 查，等超過 15–20 分就改叫車）；走路約 1 小時，前半段是 Alexander Ave 車道路肩、景色普通，不推薦。
-- 加選（推薦）11:45–12:15 **Battery Spencer**：Vista Point 叫車約 5 分、US$10–15（或穿 101 地下道接 Conzelman Rd 上坡走 20–25 分），最經典的「整座橋＋市區」高角度；拍完同停車場叫車去 Sausalito。
-- 金門大橋拍照點（HTML 2/9 附註 `f-photo`「金門大橋拍照點」）：★今天經過 Battery East（南岸側面）、Vista Point（北岸平視＋市區）、Battery Spencer（北岸高處，經典）；另列 Hawk Hill、Fort Point（橋下仰拍）、Torpedo Wharf／Crissy Field（可改叫車到 Crissy Field 沿海走 3 km 到 Welcome Center）、Baker Beach（西側沙灘夕陽）。橋上拍不到全橋；霧多上午濃、午後散，回程渡輪上可再拍。
-- 12:15–15:20 **Sausalito** 午餐＋Bridgeway 海邊散步；午餐候選 Fish.（350 Harbor Dr，兩人 US$40–60）；加選 Waldo Point Harbor 船屋區（走約 20 分）。
+### 2/9（二）住舊金山｜金門大橋 5 個拍照點＋走過大橋＋Sausalito 渡輪回城（自由行）
+- 拍照點 2026-12-29 依使用者要求從附註移進主行程，每點都有導航；`f-photo` 摺疊已刪除。由南到北不回頭。
+- 07:45 飯店早餐，出門前查回程渡輪班次。藝術宮加選：07:00 早餐、07:40 出門搭 28 號，看完叫 Uber 到 Torpedo Wharf。
+- 08:45 Uber → 09:00 **1 Torpedo Wharf**（遠拍全橋）→ 走 10 分 → 09:35 **2 Fort Point**（橋下仰拍，可跳過；堡壘週二通常不開；大潮時 Marine Drive 會封閉，前一天查 NPS）→ 上坡 15 分 → 10:05 **3 Battery East**（側面全橋）。Baker Beach 加選（叫車約 8 分，多花約 1 小時）。
+- 10:20 Welcome Center 上廁所，**走過金門大橋**（東側人行道 2.7 km，約 1.5 小時；濃霧／強風走到 South Tower 折返）。
+- 11:50 **4 Vista Point** → 12:05 Uber 約 5 分、US$10–15 → 12:10 **5 Battery Spencer**（最經典，時間不夠也要留）→ 12:35 Uber 到 Sausalito（約 10 分、US$15–20；Waymo 沒開到 Marin）。
+- 12:45–15:20 **Sausalito** 午餐（Fish.，350 Harbor Dr）＋Bridgeway 散步；加選 Waldo Point Harbor 船屋區。
 - **15:35 Golden Gate Ferry** Sausalito → Ferry Building（16:05 到、每人 US$8.50，Clipper／感應信用卡，紙票 US$14；2027/1/11 起平日班次 13:35、15:35、17:05、18:30，沒有 15:00）。Blue & Gold 往 Pier 41 的航線 2026/5 起停駛，復駛未定。
 - Ferry Building 搭 F 線到 Jones & Beach 回飯店（約 30 分）或 Uber；飯店附近晚餐。
 - 花費：兩人約 US$50–60（Uber×2＋渡輪），原 Gray Line 團連小費約 US$180。
@@ -126,24 +122,28 @@
 - 13:00 Dolores Park 或 Castro 擇一。
 - 15:30 Uber 回漁人碼頭（約 25 分）→ 16:30 飯店附近早晚餐（US$30–45）→ 取行李 → 18:00–18:30 叫 Uber（UberXL 視行李）往 SFO（約 35–45 分、含小費約 US$55–75）→ 19:30–20:00 前抵 SFO。
 - 不排跨城行程。
+- **SFO 機場吃與買**（2/11 附註第一個摺疊；2026-12-29 查，多為第三方指南，flysfo.com 未能核對）：國際航廈報到（Aisle 6，起飛前 3.5 小時開櫃），登機多為第一航廈 B 登機區（紀錄多是 B5）。吃：SF Eats（Tony’s 到 23:00、Napa Farms 到 22:00）、Starbird（B13，到 23:00）、Gateside Market（B18，到 24:00）、Boudin（國際 A2，約 US$14，到 23:00／23:30，安檢內走約 5 分；使用者說機場這家可以留）。買：GR Chocolate Boutique（B13，到 22:00）、Green Apple Books（B13）。DFS 免稅店是否營業不明；Ghirardelli、See’s 在第三航廈不順路。Alaska Lounge 限頭等與商務艙。
+- 2/3 抵達（國際航廈安檢外）：Starbucks（約到 22:00）、Wendy’s（約 US$13.5，到 23:00）、Roasting Plant Coffee（到 23:00）。
 
 ## 使用方式（2026-12-29 使用者說明）
 前一晚看隔天有哪些行程，當天依心情和天氣挑著去；餓了才查附近有什麼餐廳、小店。旅途中也會查接下來的行程，**最重要的是交通怎麼銜接**。版面要配合這個用法。「出發前」頁只放還沒做的事，做完或取消的直接刪掉；頁面內文也不寫「已移除、原本排、這次不安排」；沒有要去的點不要出現在網頁上，只記在本檔。
 
 ## 餐飲原則
 - **每餐都寫一家明確的目標店（2026-12-29 使用者要求）**：不寫「××一帶」，只從頁面已有的備選挑，另附一個備案；當天仍可看心情換。每日行程若寫法不同，以這份為準：
-  - 2/4 晚餐：Super Duper Burgers（備案：Boudin 濃湯麵包碗；每人約 US$11 起）
-  - 2/5 晚餐：Tadich Grill（備案：Ferry Building 的 Gott’s；每人約 US$65）
-  - 2/6 晚餐：Yard House（備案：Chipotle；每人約 US$35）
-  - 2/7 早餐：Steamers Bakery & Café（備案：飯店附近買咖啡麵包；每人約 US$15）
-  - 2/7 午餐：Railroad Fish & Chips（備案：Delta King 船上餐廳；每人約 US$20）
+  - 2/4 晚餐：Super Duper Burgers（備案：Thrive City 的 Gott’s；每人約 US$11 起）
+  - 2/5 晚餐：Tadich Grill（17:00；備案：Ferry Building 的 Gott’s；每人約 US$65）
+  - 2/6 午餐：Steamers（備案：Fanny Ann’s 漢堡、Bear & Crown）；晚餐：The Old Spaghetti Factory（備案：Chipotle；每人約 US$34）
+  - 2/7 早餐：Steamers Bakery & Café（備案：Fox & Goose，要叫車；每人約 US$15）
+  - 2/7 午餐：Railroad Fish & Chips（備案：Delta King、Bear & Crown；每人約 US$20）；晚餐：Chipotle（使用者想試，保留）
   - 2/8 早餐：Steamers Bakery & Café（備案：飯店附近買咖啡麵包；每人約 US$13）
   - 2/8 午餐：Cafe de Casa（備案：In-N-Out；每人約 US$16）
-  - 2/8 晚餐：Sotto Mare（備案：Tony’s 披薩；每人約 US$35）
+  - 2/8 晚餐：Original Joe’s 生日晚餐（備案：Izzy’s；每人約 US$105，超過平常每餐上限，使用者選定）
   - 2/9 午餐：Fish.（備案：Bridgeway 沿路小店；每人約 US$39）
   - 2/9 晚餐：Tony’s Pizza Napoletana（備案：隔壁買切片披薩；每人約 US$48）
   - 2/10 晚餐：Fog Harbor Fish House（備案：In-N-Out；每人約 US$67）
-  - 2/11 晚餐：In-N-Out（備案：Boudin；每人約 US$14）
+  - 2/11 晚餐：In-N-Out（備案：Cafe de Casa；每人約 US$14）
+- **小費（2026-12-29 標在 `#around` 每家店與地圖彈窗）**：要小費（稅前 18–20%）＝Original Joe’s、Izzy’s、Scoma’s、Fog Harbor Fish House、Pat’s Cafe、Buena Vista、Tony’s Pizza Napoletana、Sotto Mare、Tadich Grill、St. Francis Fountain、Frank Fat’s、Delta King 船上餐廳、The Old Spaghetti Factory、Bear & Crown、Fox & Goose、Swan Oyster Depot、House of Prime Rib、Woodhouse Fish Co.；其餘都是櫃檯點餐或外帶，可不給（Mama’s、Steamers、Railroad Fish & Chips、Fanny Ann’s 是依網友評論判斷為櫃檯點餐）。帳單已含 Gratuity／Service charge 就不用再給；4–7% surcharge 不是小費。
+- **2/8 女友生日晚餐候選（2026-12-29 查，使用者 2026-12-29 選 Original Joe’s，備案 Izzy’s；Sotto Mare 只留在附近清單）**：House of Prime Rib 最喜歡，但 OpenTable 2/8 兩人已無線上空位、現場可能要等數小時。替代：Izzy’s（3345 Steiner St，週一 17:00–21:00，烤牛肋排含馬鈴薯與奶油菠菜 US$58，SevenRooms 2/8 17:00–20:00 都有位）、Original Joe’s North Beach（601 Union St，週一 16:00–22:00，烤牛肋排含配菜 US$62.95，6% 附加費，OpenTable 2/8 剩 17:30、17:45、18:15）、EPIC Steak（369 The Embarcadero，海灣大橋景，週一 16:00–21:00，烤牛肋排 US$64、只有週日一賣完為止）。Harris’ 與 Bobo’s 週一休。非牛排：Kokkari、Scoma’s、Foreign Cinema。
 - **選餐原則（2026-11-25）**：台灣人聽過、但只有在美國吃得到的（In-N-Out、Bagel、Chipotle、Boudin、Ghirardelli、Mission burrito），而且**要順路**；只有「非吃不可」才專程去。每人每餐上限約 NT$3,000（約 US$93，含稅與小費）。舊金山 6 天早餐都吃飯店（附早餐）；Boichik Bagels 改為 2/4 加選點心。
 - 已移除：State Bird、A16、Sotto Mare（貴／不順路／台灣人沒聽過）、Slice House（不順路）。
 - **飯店附近內用候選**（2026-12-29 起併入「吃什麼」頁的 `#around` 清單）：Scoma's（Pier 47，約 6 分，Cioppino，US$80–130）、Fog Harbor Fish House（Pier 39 二樓，US$70–110，可訂位）、Ghirardelli Square（飯後甜點 US$15–25）、Tony's Pizza Napoletana（1570 Stockton，排隊／訂位，US$50–80）、Pat's Cafe（2330 Taylor，美式早餐 US$35–50）、Mama's（1701 Stockton，早午餐排隊，US$40–60）。不吃 Gary Danko（超過上限）。
@@ -164,7 +164,9 @@
 
 ## Threads 推薦（2026-12-29 新增）
 使用者很相信 Threads 上台灣人的推薦，要求全部放進頁面並加標籤（`em.th`「Threads 推薦」），**排除亞洲食物**；不順路的也要列。來源是搜尋「舊金山」的前 100 篇，其中三十多篇旅遊相關的有看留言。價格是每人估算。
-- 進當天備選：2/4 Super Duper Burgers（783 Mission St，Target 同棟，已改為當天晚餐，單點漢堡約 US$11）、Arsicault Mission Rock 店（1070 Bridgeview Way，可頌，8:00–15:00，約 US$11）；2/6 Salesforce Park（425 Mission St，免費，6:00–20:00，搭 Amtrak 巴士前逛，08:00 出門）；2/8 Sotto Mare（552 Green St，換晚餐，兩人分海鮮鍋每人約 US$35）；2/9 藝術宮（去大橋前，07:30 早餐、08:20 出門，Muni 28 號 Van Ness & North Point → Richardson & Francisco，再搭 28 號下一站就是大橋；圓頂 1–3 月可能因維修不定時封閉，公告沒寫年份）；2/11 Bi-Rite Creamery（3692 18th St，12:00–21:00，約 US$7–9）、Tartine Bakery（600 Guerrero St，7:30–18:00，約 US$13）、Butter & Crumble（271 Francisco St，週四～日 9:00 起賣完為止，約 US$11–14；2/5 中午可碰運氣）。
+- 進當天備選：2/4 Super Duper Burgers（783 Mission St，Target 同棟，已改為當天晚餐，單點漢堡約 US$11）、Arsicault Mission Rock 店（1070 Bridgeview Way，可頌，8:00–15:00，約 US$11）；2/6 Salesforce Park（425 Mission St，免費，6:00–20:00，搭 Amtrak 巴士前逛，08:00 出門）；2/8 Sotto Mare（552 Green St，換晚餐，兩人分海鮮鍋每人約 US$35）；2/9 藝術宮（去大橋前，07:00 早餐、07:40 出門，Muni 28 號 Van Ness & North Point → Richardson & Francisco，看完叫 Uber 到 Torpedo Wharf；圓頂 1–3 月可能因維修不定時封閉，公告沒寫年份）；2/11 Bi-Rite Creamery（3692 18th St，12:00–21:00，約 US$7–9）、Tartine Bakery（600 Guerrero St，7:30–18:00，約 US$13）、Butter & Crumble（271 Francisco St，週四～日 9:00 起賣完為止，約 US$11–14；2/5 中午可碰運氣）。
+- 沙加緬度（2026-12-29 搜尋「沙加緬度」前 103 篇＋7 組中英文關鍵字、18 篇留言；中文旅遊文很少，多為當地人推薦；使用者只要順路的）：The Old Spaghetti Factory、蒲公英＋錦鯉壁畫（畫家 Maren Conrad）、Fanny Ann’s Saloon（1023 2nd St，週末 11:30 開、週一休，價格沒查到）、Bear & Crown（1022 2nd St，週末 10:00 開，每人約 US$33，依 2023 年菜單與評論估算）、Fox & Goose（1001 R St，早餐 7:00–14:00，每人約 US$25，第三方估價）、Capital Books（1011 K St，週六 10:00–18:00、週日 11:00–16:00）。
+- 沙加緬度不順路，沒放網頁：Tower Cafe、Iron Horse Tavern、Fixins、Urban Roots、Tres Hermanas、Ginger Elizabeth、The Firehouse（週六 17:00 才開）。
 - 飯店附近：Cafe de Casa（685 Beach St，8:00–18:00、週日到 17:00，約 US$16）。
 - 不順路（`#around` 的 `data-area="out"`）：榮譽軍團美術館（週二～日約 9:30–17:15，來自旅遊指南，官網未核對）、b. patisserie（2821 California St，週一二休）、Arsicault 本店（397 Arguello Blvd）、Juniper（1401 Polk St，營業日各網站不一致）、Swan Oyster Depot（1517 Polk St，只收現金、週日休、時間各網站不一致）、House of Prime Rib（1906 Van Ness Ave，約 US$89，難訂；2/9 線上已無位）、Woodhouse Fish Co.（1914 Fillmore St，約 US$37）。
 - 原本就有、也被推薦的（已加標籤）：纜車、九曲花街、In-N-Out（評價兩極，順路吃就好）、Boudin、Pier 39、Trader Joe's、Buena Vista、Boichik、Tadich、Mama's、Chipotle、金門大橋、Battery Spencer、Sausalito、Painted Ladies、Dolores Park、Deli Board。
@@ -184,21 +186,23 @@ Golden Gate Park＋Tartine Inner Sunset、Haight-Ashbury＋Slice House、Explora
 - Sacramento Valley Station → Holiday Inn 步行約 10–15 分；天黑／下雨就叫車。
 
 ## 待辦清單（未完成項）
+- [ ] **現在就訂 2/8 Original Joe’s**：兩人 17:45，OpenTable，備註 birthday（2026-12-29 查剩 17:30、17:45、18:15；訂不到改 Izzy’s，SevenRooms）。
 - [ ] 現在就辦 ESTA（兩人各一份，持台灣晶片護照且無美簽時需要；官網 esta.cbp.dhs.gov，核准共 US$40.62／人；先檢查護照效期）。
-- [ ] 出發前一週查 Target Metreon 店（2/4）、Trader Joe's 401 Bay St（2/5）營業時間。
+- [ ] 出發前一週查 Target Metreon 店（2/4）、Trader Joe's 401 Bay St（2/4）營業時間。
 - [ ] 核對 Holiday Inn 一般取消政策截止時間；2/2 扣款前確認卡片額度。
 - [ ] Holiday Inn Express：免費取消到 2/1、2/6；1/30、2/4 扣款前確認卡片額度；到店另付設施費含稅共 USD 195（每段 USD 97.50）。
 - [ ] 2/6 寄放大箱時確認每件 US$15 是一次收費還是按天算。
 - [ ] 買國王兩場門票（觀察中線、球員席對面區域價格）。
-- [ ] 1 月底確認 Cable Car Plus 1 日券（US$18）在哪裡買；纜車日預定 2/5，可能依天氣互換。
+- [ ] 1 月底確認 Cable Car Plus 1 日券（US$18）在哪裡買（可能是 Hyde & Beach 或 Powell & Market 售票亭，官方未公布）；纜車日預定 2/5，可能依天氣互換。
 - [ ] 出發前一週查 Pier 39 海獅、Bay Lights、金門大橋人行道開放時間。
 - [ ] 出發前一週查 Golden Gate Ferry Sausalito → Ferry Building 2/9 回程班次；看 Blue & Gold Pier 41 是否復駛。
-- [ ] 1 月底再查 Capitol Corridor 班次與停駛公告後買票（去 724 次、回 537 次，來回每人約 US$76）。
+- [ ] 1 月底再查 Capitol Corridor 班次與停駛公告後買票（去 724 次、回 537 次，來回每人約 US$76；起訖選 SFC ↔ Sacramento，接駁巴士多半要先訂位）。
 - [ ] 出發前在台灣試註冊 Waymo（收驗證簡訊）；查藝術宮圓頂維修公告、榮譽軍團美術館與 Juniper／Swan 的營業時間。
 - [ ] 量行李尺寸、控制 23 kg 內。
 - [ ] 出發前再查勇士商店營業時間（目前每天 10:00–17:00）。
 - [ ] 2/10 Great Mall：確認四家店的營業時間、2027 年 BART 往 Milpitas 班次。
 - [ ] 兩人各在手機錢包加 Clipper 卡。
+- [ ] 研究怎麼在 Clipper 買 US$6 One-Day Pass（2/4 不搭 Uber 才需要；備案上車投現）。
 - [ ] 出發前一週查備選店營業時間（Tadich、Frank Fat's、Delta King、Caffe Trieste、St. Francis Fountain）與舊金山螃蟹季是否已開；想去 Frank Fat's 先訂位。
 - [ ] 買旅遊保險、設定 eSIM、準備 AirTag 與行李鎖。
 - [ ] 出發前裝好 Uber、Lyft、Waymo 三個 App 並綁信用卡（2/3 抵達當晚先用 Uber；之後叫車三個比價）。
@@ -214,6 +218,6 @@ Golden Gate Park＋Tartine Inner Sunset、Haight-Ashbury＋Slice House、Explora
 - 每日地圖（2026-12-29 重做）：主要路線是當天顏色 `--c` 的實線，備選景點（`route-data` 第 4 欄為 1）是藍綠色虛線；餐廳藍、小吃咖啡橘黃、小店桃紅，按圖例可隱藏。點地圖或站名跳出說明、「導航」與「看行程」；「放大地圖」是全螢幕，手機只有全螢幕能單指拖曳。
 - `script#route-data` 每筆是 `[緯度, 經度, 站名, 1=備選, ol.flow 第幾張卡（從 0 算，交通也算）, 選填說明]`，順序要和 `ol.mapstops` 一致；沒寫說明就用卡片的時間與小字。增減 `ol.flow` 的卡片時，卡號要跟著改。店家的點自動取自 `#around`：離當天任一站 700 公尺內、離當天飯店 1 公里內（使用者要保留飯店附近走得到的店），加上當天 `f-story` 列的店（店名要和 `#around` 一致）。
 - `ol.flow > li`：`.st` 是停留點、`.leg` 是交通；`data-t` 是開始時間（時間未定就不寫）；`.hi` 主角、`.fix` 固定時間。標題列直接寫搭什麼、在哪上下車、多久、多少錢；`<details>` 內是逐步走法 `ul.go`（`li.alt` 為 ↺ 備案）與故事 `p.tale`。`.leg` 的 `a.nav` 不帶起點，會從目前位置導航，所以跳過某站也能用。
-- 附註 `details.fold`：`f-story` 順路小店與餐廳備選（`ul.tales`）、`f-eat` 點法與備案、`f-area` 導航範圍、`f-stops` 景點介紹、`f-warn` 提醒、2/10 `f-shop`、2/9 `f-photo`。
+- 附註 `details.fold`：`f-story` 順路小店與餐廳備選（`ul.tales`）、`f-eat` 點法與備案、`f-area` 導航範圍、`f-stops` 景點介紹、`f-warn` 提醒、2/10 `f-shop`、2/11 `f-shop` 機場吃與買。
 - 改某天的餐廳時，要同時改：該天 `ul.meals`、`f-eat` 細節、`.mealgrid` 對應列。
 - 改某天的景點順序時，要同時改：`route-data` 該日陣列、該天 `ol.mapstops`；照片列視需要增刪。

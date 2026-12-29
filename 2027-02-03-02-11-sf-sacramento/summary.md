@@ -67,11 +67,11 @@
 - 13:30 從花街底部沿 Lombard St 往東走約 10 分到 Mason & Greenwich 搭 **Powell–Mason** 到 Powell & Market；客滿就走到起點 Bay & Taylor。
 - 14:10 纜車轉盤＋Union Square（可跳過）→ 15:25 F 線 → 15:45 Ferry Building 休息、點心。
 - 17:00 晚餐 **Tadich Grill**（先訂位；備案 Gott’s）→ 18:20 **Pier 14** Bay Lights 夜景 → 18:50 F 線，約 19:20 回飯店。使用者對 Boudin 濃湯麵包碗沒興趣（2026-12-29），市區晚餐與備案都不要再排（機場的可留）。
-- 1 日券含纜車、F 線、Muni 公車與地鐵（不含 BART、渡輪），這天不用叫 Uber；累了從市區搭 30 號公車回飯店。2/4 若改搭公車回來（最多 3 趟 US$9），可買 US$6 的 One-Day Pass：Clipper 可事先買（操作方式使用者自己再研究），或上車投現（先跟司機說，備剛好的錢）；MuniMobile 2027/1/3 起停賣。單程票 120 分鐘內轉乘免費，所以最多只差 US$3。
+- 1 日券含纜車、F 線、Muni 公車與地鐵（不含 BART、渡輪），這天不用叫 Uber；累了從市區搭 30 號公車回飯店。2/4 若改搭公車回來（最多 3 趟 US$9），可買 US$6 的 One-Day Pass：要用 Clipper App 買（使用者 2026-12-29 查到台灣 Play 商店不能下載，到美國再試；商店看帳號國家，可能仍載不到；Google 錢包內不能買票券），或上車投現（先跟司機說，備剛好的錢）；MuniMobile 2027/1/3 起停賣。單程票 120 分鐘內轉乘免費，所以最多只差 US$3。
 
 ### 2/6（六）住 Sacramento｜移動日＋國王 vs 太陽
 - 07:00 飯店早餐、退房、大箱寄放飯店（每件 US$15）→ 08:30 叫 Uber 到 SFC 接駁站（約 15–20 分、US$15–20）。
-- 搭 Amtrak：SFC 接駁站（401 Mission St，Mission／Fremont 街邊站，非 Salesforce 樓上）→ 巴士到 Emeryville → Capitol Corridor 到 Sacramento Valley Station。**09:25 SFC 巴士 → 10:08 Emeryville 724 次 → 12:07 到**（備案 11:25 → 14:05）；單程每人 US$38，不劃位，要帶護照。班表有效到 2027/6/27，1 月底再查。
+- 搭 Amtrak：SFC 接駁站（401 Mission St，Mission／Fremont 街邊站，非 Salesforce 樓上）→ 巴士到 Emeryville → Capitol Corridor 到 Sacramento Valley Station。**09:25 SFC 巴士 → 10:08 Emeryville 724 次 → 12:07 到**（備案 11:25 → 14:05）；單程每人 US$38，不劃位，要帶護照。買法：amtrak.com，SFC → SAC 來回、2 人，2026-12-29 實查 2/6 與 2/8 已開賣、兩個目標班次都是 US$38（巴士 6674 接 724 次）；舊金山–Emeryville 巴士不用訂位（官方 FAQ），Tap2Ride 不含巴士。退票：Capitol Corridor FAQ 說出發日前可全退、票一年內可改搭；Amtrak 一般規定較嚴，以付款頁為準。班表有效到 2027/6/27，1/27 再查。
 - Sacramento Valley Station 沿 3rd St 往南走約 10 分到 Holiday Inn。
 - 午餐 **Steamers Bakery & Café**（US$35–50）＋ **Old Sacramento 淘金小鎮**：J St 穿過 I-5 下方通道約 5 分；2nd St／Front St 木頭走廊、Delta King 明輪船、金色 Tower Bridge。
 - 15:00 入住休息 → 16:00 Uber → 16:10 **蒲公英壁畫**（1915 I St）＋**錦鯉壁畫**（MARRS 大樓背面，1050 20th St；可跳過）→ 16:30 晚餐 **The Old Spaghetti Factory**（1910 J St，1909 年火車站、店內有老電車座位；週六 11:30–22:00；每人約 US$34，依加州其他分店菜單估算），候位超過 30 分改 Chipotle DOCO → 17:45 Uber 到球場（天黑不走路）。2026-12-29 使用者決定不吃 Yard House，頁面已移除。
@@ -187,25 +187,49 @@ Golden Gate Park＋Tartine Inner Sunset、Haight-Ashbury＋Slice House、Explora
 - Sacramento Valley Station → Holiday Inn 步行約 10–15 分；天黑／下雨就叫車。
 
 ## 待辦清單（未完成項）
-- [ ] 現在就辦 ESTA（兩人各一份，持台灣晶片護照且無美簽時需要；官網 esta.cbp.dhs.gov，核准共 US$40.62／人；先檢查護照效期）。
-- [ ] 出發前一週查 Target Metreon 店（2/4）、Trader Joe's 401 Bay St（2/4）營業時間。
-- [ ] 核對 Holiday Inn 一般取消政策截止時間；2/2 扣款前確認卡片額度。
-- [ ] Holiday Inn Express：免費取消到 2/1、2/6；1/30、2/4 扣款前確認卡片額度；到店另付設施費含稅共 USD 195（每段 USD 97.50）。
-- [ ] 2/6 寄放大箱時確認每件 US$15 是一次收費還是按天算。
-- [ ] 買國王兩場門票（觀察中線、球員席對面區域價格）。
-- [ ] 1 月底確認 Cable Car Plus 1 日券（US$18）在哪裡買（可能是 Hyde & Beach 或 Powell & Market 售票亭，官方未公布）；纜車日預定 2/5，可能依天氣互換。
-- [ ] 出發前一週查 Pier 39 海獅、Bay Lights、金門大橋人行道開放時間。
-- [ ] 出發前一週查 Golden Gate Ferry Sausalito → Ferry Building 2/9 回程班次；看 Blue & Gold Pier 41 是否復駛。
-- [ ] 1 月底再查 Capitol Corridor 班次與停駛公告後買票（去 724 次、回 537 次，來回每人約 US$76；起訖選 SFC ↔ Sacramento，接駁巴士多半要先訂位）。
-- [ ] 出發前在台灣試註冊 Waymo（收驗證簡訊）；查藝術宮圓頂維修公告、榮譽軍團美術館與 Juniper／Swan 的營業時間。
-- [ ] 量行李尺寸、控制 23 kg 內。
-- [ ] 出發前再查勇士商店營業時間（目前每天 10:00–17:00）。
-- [ ] 2/10 Great Mall：確認四家店的營業時間、2027 年 BART 往 Milpitas 班次。
-- [ ] 兩人各在手機錢包加 Clipper 卡。
-- [ ] 研究怎麼在 Clipper 買 US$6 One-Day Pass（2/4 不搭 Uber 才需要；備案上車投現）。
-- [ ] 出發前一週查備選店營業時間（Tadich、Frank Fat's、Delta King、Caffe Trieste、St. Francis Fountain）與舊金山螃蟹季是否已開；想去 Frank Fat's 先訂位。
-- [ ] 買旅遊保險、設定 eSIM、準備 AirTag 與行李鎖。
-- [ ] 出發前裝好 Uber、Lyft、Waymo 三個 App 並綁信用卡（2/3 抵達當晚先用 Uber；之後叫車三個比價）。
+（使用者有拖延症，2026-12-29 要求每件事都排日期；以下是最晚完成日，與「出發前」頁的分組一致。）
+- **12/30（三）** 最急，約 30 分鐘
+  - [ ] 申請 ESTA（兩人各一份）
+- **1/2（六）** 訂車票、買保險
+  - [ ] 買往返沙加緬度的火車票（兩人來回約 US$152）
+  - [ ] 買旅遊保險
+  - [ ] 看 Sacramento Holiday Inn 訂單的「取消選項」，記下免費取消到哪一天
+- **1/9（六）** 訂餐廳、裝 App
+  - [ ] 訂 Tadich Grill：2/5（五）17:00、2 位，順便確認晚餐幾點開始 📍Tadich Grill
+  - [ ] 訂 Fog Harbor：2/10（三）18:15、2 位（Yelp）；還不能訂就 1/23 再試
+  - [ ] 出發前在台灣裝好 Uber、Lyft、Waymo 三個叫車 App 並綁信用卡（2/3 抵達當晚 SFO → 飯店先用 Uber
+  - [ ] 兩人各在手機錢包加一張 Clipper 卡（Google 錢包直接加，不用下載 App）
+- **1/16（六）** 買球票、買東西
+  - [ ] 國王兩場門票最晚今天買（2/6 太陽 19:00、2/7 火箭 19:30）：現在就可以開始看價格，中線、球員席對面有能接受的價格就先買，不要等過今天
+  - [ ] 買 eSIM、AirTag、行李鎖、摺疊環保袋
+  - [ ] 量行李箱含輪子與把手的外部尺寸；看缺什麼衣服
+- **1/23（六）** 確認一日券
+  - [ ] 查 Cable Car Plus（US$18）在哪裡賣 SFMTA 票價；沒公布就照計畫，2/5 直接去 Hyde & Beach 售票亭問
+  - [ ] Tadich Grill 或 Fog Harbor 還沒訂到的，再訂一次
+  - [ ] 換一點美元小鈔：上車投現買一日券要剛好 US$6，兩人共 US$12
+- **1/27（三）** 出發前一週，一次查完
+  - [ ] 看天氣，決定三天的順序
+  - [ ] 再看一次火車有沒有停駛或改時間 Capitol Corridor
+  - [ ] 查營業時間
+  - [ ] 查 Pier 39 海獅數量、Bay Lights 燈光、金門大橋人行道開放時間、2/9 Sausalito 回程渡輪 Golden Gate Ferry
+  - [ ] 查 Golden 1 Center 官方禁帶物品規定；目前禁止外帶食物與飲料
+  - [ ] （可選，頁面沒列）查藝術宮圓頂維修公告、榮譽軍團美術館與 Juniper／Swan 的營業時間。
+  - [ ] （可選，頁面沒列）查備選店營業時間（Tadich、Frank Fat's、Delta King、Caffe Trieste、St. Francis Fountain）與舊金山螃蟹季是否已開；想去 Frank Fat's 先訂位。
+- **1/29（五）** 住宿扣款前
+  - [ ] 確認信用卡額度夠：1/30 扣 US$677.03、2/2 扣 US$340.90、2/4 扣 US$715.61
+  - [ ] 舊金山飯店要改要退，最後機會：第一段 2/1 前免費取消、第二段 2/6 前。到店另付設施費含稅共 US$195（每段 US$97.50）
+- **1/31（日）** 打包
+  - [ ] 衣服比台北冬天再多帶一點
+  - [ ] 行李每件控制在 23 公斤內；帶護照、信用卡、美元小鈔、環保袋、充電線
+  - [ ] 火車票、球票、餐廳訂位、住宿訂單都截圖存手機，兩人各一份
+- **2/3（三）** 晚上去桃園機場，班機 2/4 00:05 起飛
+  - [ ] 星期三晚上就要到機場，不是星期四：機票寫 2/4 00:05，約 2/3 21:30 前到第二航廈
+  - [ ] eSIM 裝好、Uber 登入好，落地就能叫車
+- **到美國後**
+  - [ ] 2/3 到飯店：下載 Clipper App（買 US$6 One-Day Pass 用；載不到就 2/4 上車投現）
+  - [ ] 2/4 Trader Joe’s：不要買 Everything but the Bagel 調味料
+  - [ ] 2/5 中午：Hyde & Beach 售票亭買 Cable Car Plus，每人 US$18
+  - [ ] 2/6 早上：寄放兩個 27 吋大箱：飯店已同意，每件 US$15、兩件 US$30；寄放時確認是一次收費還是按天算
 
 ## index.html 區塊結構（方便定位修改）
 - Hero（日期、統計、路線條）→ 分頁列 `nav.tabs`（JS 切換；沒有 JS 時所有區塊照順序全部顯示）。

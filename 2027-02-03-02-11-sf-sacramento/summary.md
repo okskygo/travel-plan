@@ -90,7 +90,8 @@
 - 08:30 J St 早餐 → 退房，10:15 走到 Sacramento Valley Station → **10:53 537 次 → 12:36 Emeryville 轉巴士 → 13:05 SFC**（週一是平日班表；備案 09:53 → 12:10、11:53 → 14:05）。
 - SFC 叫 Uber 回飯店（約 15–20 分、US$15–20）；午餐在 North Beach（Columbus Ave）或漁人碼頭一帶。
 - 15:00 入住第二段、取回大箱，休息；16:00 走去 Trader Joe's 補貨約 30 分（可跳過），16:40 前回飯店換衣服。
-- 17:10 沿 Columbus Ave 走約 18 分（備案：30 號公車 Columbus & Bay → Columbus & Union；下雨叫 Uber 5–10 分、US$10–15）→ **17:45 生日晚餐 Original Joe’s**（601 Union St，點烤牛肋排 US$62.95 含薯泥、奶油菠菜；每人約 US$105；**已訂位 17:45、2 位**，2026-12-29 使用者在 OpenTable 訂好；備案 Izzy’s）→ 19:15 Uber 回飯店。早睡。
+- 17:10 沿 Columbus Ave 走約 18 分（備案：30 號公車 Columbus & Bay → Columbus & Union；下雨叫 Uber 5–10 分、US$10–15）→ **17:45 生日晚餐 Original Joe’s**（601 Union St，點烤牛肋排 US$62.95 含薯泥、奶油菠菜；每人約 US$110；**已訂位 17:45、2 位**，2026-12-29 使用者在 OpenTable 訂好；備案 Izzy’s）→ 19:15 Uber 回飯店。早睡。
+- Original Joe’s 中文菜單：`original-joes-menu.html`（依 2026 年 11 月官方晚餐 PDF 翻譯，從 2/8 晚餐卡片連過去）。兩人推薦（使用者說生日不用省，以好吃為主）：Dungeness Crab Cake（使用者指定必點）＋慢烤牛肋排＋Bruno 牛排（配菜選義式餃，使用者提議，取代單點義式餃）＋奶油蛋糕各 1 份；兩人含 20% 小費約 US$216；怕吃不完就先不點牛肋排，兩人約 US$131，每人約 US$110。牛排、海鮮、雞、小牛肉附一樣配菜（可選義大利麵），牛肋排固定配薯泥和奶油菠菜。甜點不在這份 PDF 上，價格是估的。
 - Japantown／Fillmore 已移除（對台灣人不新鮮）。
 
 ### 2/9（二）住舊金山｜金門大橋 5 個拍照點＋走過大橋＋Sausalito 渡輪回城（自由行）
@@ -137,7 +138,7 @@
   - 2/7 午餐：Railroad Fish & Chips（備案：Delta King、Bear & Crown；每人約 US$20）；晚餐：Chipotle（使用者想試，保留）
   - 2/8 早餐：Steamers Bakery & Café（備案：飯店附近買咖啡麵包；每人約 US$13）
   - 2/8 午餐：Cafe de Casa（備案：In-N-Out；每人約 US$16）
-  - 2/8 晚餐：Original Joe’s 生日晚餐（備案：Izzy’s；每人約 US$105，超過平常每餐上限，使用者選定）
+  - 2/8 晚餐：Original Joe’s 生日晚餐（備案：Izzy’s；每人約 US$110，超過平常每餐上限，使用者選定）
   - 2/9 午餐：Fish.（備案：Bridgeway 沿路小店；每人約 US$39）
   - 2/9 晚餐：Tony’s Pizza Napoletana（備案：隔壁買切片披薩；每人約 US$48）
   - 2/10 晚餐：Fog Harbor Fish House（備案：In-N-Out；每人約 US$67）

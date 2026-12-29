@@ -57,9 +57,9 @@
 - 13:00–14:30 **Chase Center／Warriors Shop**（每天 10:00–17:00），非比賽日不能進觀眾席。
 - 14:30 T 線北行 UCSF / Chase Center (16th St) → Yerba Buena / Moscone 站，沿 4th St 往北走約 5 分。
 - 15:00–16:00 **Target Metreon 店**（789 Mission St；2026 年 12 月底為 8:00–20:00，二月待確認）。太累就跳過，T 線多坐一站到 Union Square。2/10 晚上去 Geary 店的方案已否決（叫車不划算）。
-- 16:00 走約 10 分到 Union Square（路過看 Dewey Monument）。
-- 16:15–17:30 提早吃 **Cheesecake Factory**（Macy's 8 樓，251 Geary St；大樓改建評估中，出發前確認；備案 Gott's Thrive City 或回飯店附近吃）。
-- 17:30 叫 Uber 回飯店（約 15–20 分、US$12–18），約 18:00 到，不在市區待到晚上；公車備案 30 Stockton 往北。
+- 16:00–16:45 早晚餐 **Super Duper Burgers**（783 Mission St，Target 同棟；單點漢堡每人約 US$11）。2026-12-29 使用者決定換掉 Cheesecake Factory；備案 Gott's Thrive City 或回飯店附近吃。
+- 16:45 走約 10 分到 Union Square 拍照（可跳過）。
+- 17:15 叫 Uber 回飯店（約 15–20 分、US$12–18），約 17:35 到，不在市區待到晚上；公車備案 30 Stockton 往北。
 
 ### 2/5（五）住舊金山｜纜車日：Powell–Mason＋Powell–Hyde＋九曲花街＋海獅＋海灣大橋夜景
 - 07:00 飯店早餐；買含纜車的 1 日券（Cable Car Plus，每人 US$18），MuniMobile／Clipper，纜車坐幾次都含。
@@ -131,7 +131,20 @@
 前一晚看隔天有哪些行程，當天依心情和天氣挑著去；餓了才查附近有什麼餐廳、小店。旅途中也會查接下來的行程，**最重要的是交通怎麼銜接**。版面要配合這個用法。「出發前」頁只放還沒做的事，做完或取消的直接刪掉；頁面內文也不寫「已移除、原本排、這次不安排」；沒有要去的點不要出現在網頁上，只記在本檔。
 
 ## 餐飲原則
-- **選餐原則（2026-11-25）**：台灣人聽過、但只有在美國吃得到的（In-N-Out、Bagel、Cheesecake Factory、Chipotle、Boudin、Ghirardelli、Mission burrito），而且**要順路**；只有「非吃不可」才專程去。每人每餐上限約 NT$3,000（約 US$93，含稅與小費）。舊金山 6 天早餐都吃飯店（附早餐）；Boichik Bagels 改為 2/4 加選點心。
+- **每餐都寫一家明確的目標店（2026-12-29 使用者要求）**：不寫「××一帶」，只從頁面已有的備選挑，另附一個備案；當天仍可看心情換。每日行程若寫法不同，以這份為準：
+  - 2/4 晚餐：Super Duper Burgers（備案：Boudin 濃湯麵包碗；每人約 US$11 起）
+  - 2/5 晚餐：Tadich Grill（備案：Ferry Building 的 Gott’s；每人約 US$65）
+  - 2/6 晚餐：Yard House（備案：Chipotle；每人約 US$35）
+  - 2/7 早餐：Steamers Bakery & Café（備案：飯店附近買咖啡麵包；每人約 US$15）
+  - 2/7 午餐：Railroad Fish & Chips（備案：Delta King 船上餐廳；每人約 US$20）
+  - 2/8 早餐：Steamers Bakery & Café（備案：飯店附近買咖啡麵包；每人約 US$13）
+  - 2/8 午餐：Cafe de Casa（備案：In-N-Out；每人約 US$16）
+  - 2/8 晚餐：Sotto Mare（備案：Tony’s 披薩；每人約 US$35）
+  - 2/9 午餐：Fish.（備案：Bridgeway 沿路小店；每人約 US$39）
+  - 2/9 晚餐：Tony’s Pizza Napoletana（備案：隔壁買切片披薩；每人約 US$48）
+  - 2/10 晚餐：Fog Harbor Fish House（備案：In-N-Out；每人約 US$67）
+  - 2/11 晚餐：In-N-Out（備案：Boudin；每人約 US$14）
+- **選餐原則（2026-11-25）**：台灣人聽過、但只有在美國吃得到的（In-N-Out、Bagel、Chipotle、Boudin、Ghirardelli、Mission burrito），而且**要順路**；只有「非吃不可」才專程去。每人每餐上限約 NT$3,000（約 US$93，含稅與小費）。舊金山 6 天早餐都吃飯店（附早餐）；Boichik Bagels 改為 2/4 加選點心。
 - 已移除：State Bird、A16、Sotto Mare（貴／不順路／台灣人沒聽過）、Slice House（不順路）。
 - **飯店附近內用候選**（2026-12-29 起併入「吃什麼」頁的 `#around` 清單）：Scoma's（Pier 47，約 6 分，Cioppino，US$80–130）、Fog Harbor Fish House（Pier 39 二樓，US$70–110，可訂位）、Ghirardelli Square（飯後甜點 US$15–25）、Tony's Pizza Napoletana（1570 Stockton，排隊／訂位，US$50–80）、Pat's Cafe（2330 Taylor，美式早餐 US$35–50）、Mama's（1701 Stockton，早午餐排隊，US$40–60）。不吃 Gary Danko（超過上限）。
 - 兩人小食量：先少量分食，吃完再加（"We have small appetites. Can we share this?"）。
@@ -151,10 +164,10 @@
 
 ## Threads 推薦（2026-12-29 新增）
 使用者很相信 Threads 上台灣人的推薦，要求全部放進頁面並加標籤（`em.th`「Threads 推薦」），**排除亞洲食物**；不順路的也要列。來源是搜尋「舊金山」的前 100 篇，其中三十多篇旅遊相關的有看留言。價格是每人估算。
-- 進當天備選：2/4 Super Duper Burgers（783 Mission St，Target 同棟，換晚餐，單點漢堡約 US$11）、Arsicault Mission Rock 店（1070 Bridgeview Way，可頌，8:00–15:00，約 US$11）；2/6 Salesforce Park（425 Mission St，免費，6:00–20:00，搭 Amtrak 巴士前逛，08:00 出門）；2/8 Sotto Mare（552 Green St，換晚餐，兩人分海鮮鍋每人約 US$35）；2/9 藝術宮（去大橋前，07:30 早餐、08:20 出門，Muni 28 號 Van Ness & North Point → Richardson & Francisco，再搭 28 號下一站就是大橋；圓頂 1–3 月可能因維修不定時封閉，公告沒寫年份）；2/11 Bi-Rite Creamery（3692 18th St，12:00–21:00，約 US$7–9）、Tartine Bakery（600 Guerrero St，7:30–18:00，約 US$13）、Butter & Crumble（271 Francisco St，週四～日 9:00 起賣完為止，約 US$11–14；2/5 中午可碰運氣）。
+- 進當天備選：2/4 Super Duper Burgers（783 Mission St，Target 同棟，已改為當天晚餐，單點漢堡約 US$11）、Arsicault Mission Rock 店（1070 Bridgeview Way，可頌，8:00–15:00，約 US$11）；2/6 Salesforce Park（425 Mission St，免費，6:00–20:00，搭 Amtrak 巴士前逛，08:00 出門）；2/8 Sotto Mare（552 Green St，換晚餐，兩人分海鮮鍋每人約 US$35）；2/9 藝術宮（去大橋前，07:30 早餐、08:20 出門，Muni 28 號 Van Ness & North Point → Richardson & Francisco，再搭 28 號下一站就是大橋；圓頂 1–3 月可能因維修不定時封閉，公告沒寫年份）；2/11 Bi-Rite Creamery（3692 18th St，12:00–21:00，約 US$7–9）、Tartine Bakery（600 Guerrero St，7:30–18:00，約 US$13）、Butter & Crumble（271 Francisco St，週四～日 9:00 起賣完為止，約 US$11–14；2/5 中午可碰運氣）。
 - 飯店附近：Cafe de Casa（685 Beach St，8:00–18:00、週日到 17:00，約 US$16）。
 - 不順路（`#around` 的 `data-area="out"`）：榮譽軍團美術館（週二～日約 9:30–17:15，來自旅遊指南，官網未核對）、b. patisserie（2821 California St，週一二休）、Arsicault 本店（397 Arguello Blvd）、Juniper（1401 Polk St，營業日各網站不一致）、Swan Oyster Depot（1517 Polk St，只收現金、週日休、時間各網站不一致）、House of Prime Rib（1906 Van Ness Ave，約 US$89，難訂；2/9 線上已無位）、Woodhouse Fish Co.（1914 Fillmore St，約 US$37）。
-- 原本就有、也被推薦的（已加標籤）：纜車、九曲花街、In-N-Out（評價兩極，順路吃就好）、Boudin、Pier 39、Trader Joe's、Buena Vista、Boichik、Tadich、Mama's、Cheesecake Factory、Chipotle、金門大橋、Battery Spencer、Sausalito、Painted Ladies、Dolores Park、Deli Board。
+- 原本就有、也被推薦的（已加標籤）：纜車、九曲花街、In-N-Out（評價兩極，順路吃就好）、Boudin、Pier 39、Trader Joe's、Buena Vista、Boichik、Tadich、Mama's、Chipotle、金門大橋、Battery Spencer、Sausalito、Painted Ladies、Dolores Park、Deli Board。
 - 提醒：Trader Joe's Everything but the Bagel 調味料含罌粟籽，台灣禁止帶入（毒品危害防制條例第 14 條，持有罌粟種子有刑責）；Golden Gate Transit 上下車都要刷（舊金山–Sausalito 每人 US$7.20），Muni 只刷上車；衣服要防風加薄羽絨；Waymo 能不能用台灣手機號碼註冊沒有官方說法，出發前先試。
 
 ## 備選池（不必全部完成）
@@ -178,7 +191,6 @@ Golden Gate Park＋Tartine Inner Sunset、Haight-Ashbury＋Slice House、Explora
 - [ ] 2/6 寄放大箱時確認每件 US$15 是一次收費還是按天算。
 - [ ] 買國王兩場門票（觀察中線、球員席對面區域價格）。
 - [ ] 1 月底確認 Cable Car Plus 1 日券（US$18）在哪裡買；纜車日預定 2/5，可能依天氣互換。
-- [ ] 確認 Cheesecake Factory（Macy's 8 樓）2027/2 仍營業。
 - [ ] 出發前一週查 Pier 39 海獅、Bay Lights、金門大橋人行道開放時間。
 - [ ] 出發前一週查 Golden Gate Ferry Sausalito → Ferry Building 2/9 回程班次；看 Blue & Gold Pier 41 是否復駛。
 - [ ] 1 月底再查 Capitol Corridor 班次與停駛公告後買票（去 724 次、回 537 次，來回每人約 US$76）。
@@ -195,7 +207,7 @@ Golden Gate Park＋Tartine Inner Sunset、Haight-Ashbury＋Slice House、Explora
 - Hero（日期、統計、路線條）→ 分頁列 `nav.tabs`（JS 切換；沒有 JS 時所有區塊照順序全部顯示）。
 - 分頁 = `section[data-tab]`，網址 hash：`#plan`／`#day-0204`（每日行程）、`#food`、`#stay`、`#prep`。
   - **plan**：`#route` 標題 → 日期選擇列（JS 產生；上方不放每天都會重複看到的提醒，天氣互換規則與「怎麼看這份行程」放在 prep 的 `#checklist`）→ 每日卡片 `li.day`（一次顯示一天）→「其他想去的地方」摺疊。
-  - **food**：`#food-sec` → `#around`「附近吃什麼、逛什麼」（`ul.places li`，餐廳、小店、景點共 53 筆；`data-area` 地區、`data-kind` meal/snack/shop/sight、`data-ll` 座標；可依手機定位由近到遠排，位置只在瀏覽器內計算）→ 九天三餐一覽 `.mealgrid` → 摺疊 `f-foodmore`（選餐原則、小食量、其他美式餐點、美食取捨）。新增或移除餐廳、小店時，`#around` 和當天 `f-story` 都要改。
+  - **food**：`#food-sec` → `#around`「附近吃什麼、逛什麼」（`ul.places li`，餐廳、小店、景點共 52 筆；`data-area` 地區、`data-kind` meal/snack/shop/sight、`data-ll` 座標；可依手機定位由近到遠排，位置只在瀏覽器內計算）→ 九天三餐一覽 `.mealgrid` → 摺疊 `f-foodmore`（選餐原則、小食量、其他美式餐點、美食取捨）。新增或移除餐廳、小店時，`#around` 和當天 `f-story` 都要改。
   - **stay**：`#flights` 航段 → `#lodging` 住宿（舊金山飯店卡片後接 `#nearby` 超市與外帶）→ `#baggage` 行李。
   - **prep**：`#checklist` → `#safety` → `#links`。
 - 每日卡片內容（2026-12-29 重做）：dayhead／h3 → `dl.glance` 一眼重點（出門、主角、一定要趕的、太累、下雨） → `.now` 接下來提示（只在旅行當天顯示，照舊金山時間；可按上一個／下一個，存在 localStorage；用網址 `?now=2027-02-05T10:50` 預覽） → 路線地圖 `.daymap[data-map]` → `.tl[data-timeline] > ol.flow` → 照片列 `.photos`（Wikimedia Commons 縮圖，figcaption 的作者與授權必須保留） → 三餐 `ul.meals` → 附註 `.folds`。

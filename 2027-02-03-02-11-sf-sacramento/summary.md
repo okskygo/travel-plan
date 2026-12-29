@@ -90,7 +90,7 @@
 - 08:30 J St 早餐 → 退房，10:15 走到 Sacramento Valley Station → **10:53 537 次 → 12:36 Emeryville 轉巴士 → 13:05 SFC**（週一是平日班表；備案 09:53 → 12:10、11:53 → 14:05）。
 - SFC 叫 Uber 回飯店（約 15–20 分、US$15–20）；午餐在 North Beach（Columbus Ave）或漁人碼頭一帶。
 - 15:00 入住第二段、取回大箱，休息；16:00 走去 Trader Joe's 補貨約 30 分（可跳過），16:40 前回飯店換衣服。
-- 17:10 沿 Columbus Ave 走約 18 分（備案：30 號公車 Columbus & Bay → Columbus & Union；下雨叫 Uber 5–10 分、US$10–15）→ **17:45 生日晚餐 Original Joe’s**（601 Union St，點烤牛肋排 US$62.95 含薯泥、奶油菠菜；每人約 US$105；**尚未訂位**，備註 birthday；備案 Izzy’s）→ 19:15 Uber 回飯店。早睡。
+- 17:10 沿 Columbus Ave 走約 18 分（備案：30 號公車 Columbus & Bay → Columbus & Union；下雨叫 Uber 5–10 分、US$10–15）→ **17:45 生日晚餐 Original Joe’s**（601 Union St，點烤牛肋排 US$62.95 含薯泥、奶油菠菜；每人約 US$105；**已訂位 17:45、2 位**，2026-12-29 使用者在 OpenTable 訂好；備案 Izzy’s）→ 19:15 Uber 回飯店。早睡。
 - Japantown／Fillmore 已移除（對台灣人不新鮮）。
 
 ### 2/9（二）住舊金山｜金門大橋 5 個拍照點＋走過大橋＋Sausalito 渡輪回城（自由行）
@@ -143,7 +143,7 @@
   - 2/10 晚餐：Fog Harbor Fish House（備案：In-N-Out；每人約 US$67）
   - 2/11 晚餐：In-N-Out（備案：Cafe de Casa；每人約 US$14）
 - **小費（2026-12-29 標在 `#around` 每家店與地圖彈窗）**：要小費（稅前 18–20%）＝Original Joe’s、Izzy’s、Scoma’s、Fog Harbor Fish House、Pat’s Cafe、Buena Vista、Tony’s Pizza Napoletana、Sotto Mare、Tadich Grill、St. Francis Fountain、Frank Fat’s、Delta King 船上餐廳、The Old Spaghetti Factory、Bear & Crown、Fox & Goose、Swan Oyster Depot、House of Prime Rib、Woodhouse Fish Co.；其餘都是櫃檯點餐或外帶，可不給（Mama’s、Steamers、Railroad Fish & Chips、Fanny Ann’s 是依網友評論判斷為櫃檯點餐）。帳單已含 Gratuity／Service charge 就不用再給；4–7% surcharge 不是小費。
-- **2/8 女友生日晚餐候選（2026-12-29 查，使用者 2026-12-29 選 Original Joe’s，備案 Izzy’s；Sotto Mare 只留在附近清單）**：House of Prime Rib 最喜歡，但 OpenTable 2/8 兩人已無線上空位、現場可能要等數小時。替代：Izzy’s（3345 Steiner St，週一 17:00–21:00，烤牛肋排含馬鈴薯與奶油菠菜 US$58，SevenRooms 2/8 17:00–20:00 都有位）、Original Joe’s North Beach（601 Union St，週一 16:00–22:00，烤牛肋排含配菜 US$62.95，6% 附加費，OpenTable 2/8 剩 17:30、17:45、18:15）、EPIC Steak（369 The Embarcadero，海灣大橋景，週一 16:00–21:00，烤牛肋排 US$64、只有週日一賣完為止）。Harris’ 與 Bobo’s 週一休。非牛排：Kokkari、Scoma’s、Foreign Cinema。
+- **2/8 女友生日晚餐候選（2026-12-29 查，使用者 2026-12-29 選 Original Joe’s，備案 Izzy’s；Sotto Mare 只留在附近清單）**：House of Prime Rib 最喜歡，但 OpenTable 2/8 兩人已無線上空位、現場可能要等數小時。替代：Izzy’s（3345 Steiner St，週一 17:00–21:00，烤牛肋排含馬鈴薯與奶油菠菜 US$58，SevenRooms 2/8 17:00–20:00 都有位）、Original Joe’s North Beach（601 Union St，週一 16:00–22:00，烤牛肋排含配菜 US$62.95，6% 附加費，OpenTable 2/8 16:00–21:45 大多有位）、EPIC Steak（369 The Embarcadero，海灣大橋景，週一 16:00–21:00，烤牛肋排 US$64、只有週日一賣完為止）。Harris’ 與 Bobo’s 週一休。非牛排：Kokkari、Scoma’s、Foreign Cinema。
 - **選餐原則（2026-11-25）**：台灣人聽過、但只有在美國吃得到的（In-N-Out、Bagel、Chipotle、Boudin、Ghirardelli、Mission burrito），而且**要順路**；只有「非吃不可」才專程去。每人每餐上限約 NT$3,000（約 US$93，含稅與小費）。舊金山 6 天早餐都吃飯店（附早餐）；Boichik Bagels 改為 2/4 加選點心。
 - 已移除：State Bird、A16、Sotto Mare（貴／不順路／台灣人沒聽過）、Slice House（不順路）。
 - **飯店附近內用候選**（2026-12-29 起併入「吃什麼」頁的 `#around` 清單）：Scoma's（Pier 47，約 6 分，Cioppino，US$80–130）、Fog Harbor Fish House（Pier 39 二樓，US$70–110，可訂位）、Ghirardelli Square（飯後甜點 US$15–25）、Tony's Pizza Napoletana（1570 Stockton，排隊／訂位，US$50–80）、Pat's Cafe（2330 Taylor，美式早餐 US$35–50）、Mama's（1701 Stockton，早午餐排隊，US$40–60）。不吃 Gary Danko（超過上限）。
@@ -186,7 +186,6 @@ Golden Gate Park＋Tartine Inner Sunset、Haight-Ashbury＋Slice House、Explora
 - Sacramento Valley Station → Holiday Inn 步行約 10–15 分；天黑／下雨就叫車。
 
 ## 待辦清單（未完成項）
-- [ ] **現在就訂 2/8 Original Joe’s**：兩人 17:45，OpenTable，備註 birthday（2026-12-29 查剩 17:30、17:45、18:15；訂不到改 Izzy’s，SevenRooms）。
 - [ ] 現在就辦 ESTA（兩人各一份，持台灣晶片護照且無美簽時需要；官網 esta.cbp.dhs.gov，核准共 US$40.62／人；先檢查護照效期）。
 - [ ] 出發前一週查 Target Metreon 店（2/4）、Trader Joe's 401 Bay St（2/4）營業時間。
 - [ ] 核對 Holiday Inn 一般取消政策截止時間；2/2 扣款前確認卡片額度。

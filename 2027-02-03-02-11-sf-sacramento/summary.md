@@ -2,7 +2,7 @@
 
 > 給 Claude 讀的純文字摘要，內容來源為同資料夾 `index.html`（約 105KB，大部分是 CSS/版面）。
 > 修改 `index.html` 的行程內容時，要同步更新本檔；兩者不一致時以 `index.html` 為準並回頭修正本檔。
-> 時間皆為美國當地時間；餐費為「兩人合計」規劃估算（含稅與小費、不含酒）。
+> 時間皆為美國當地時間；網頁上的餐費都是**每人平均**估算（2026-12-29 依菜單查，一人一份主餐，含飲料、稅，坐下來吃的加 20% 小費）；本檔每日行程沒寫「每人」的餐費是舊的兩人合計，以網頁 `#around` 的每人價格為準。
 
 ## 總覽
 
@@ -62,7 +62,7 @@
 - 17:30 叫 Uber 回飯店（約 15–20 分、US$12–18），約 18:00 到，不在市區待到晚上；公車備案 30 Stockton 往北。
 
 ### 2/5（五）住舊金山｜纜車日：Powell–Mason＋Powell–Hyde＋九曲花街＋海獅＋海灣大橋夜景
-- 07:00 飯店早餐；買含纜車的 1 日券（2027/1/4 後票種待確認），MuniMobile／Clipper，纜車坐幾次都含。
+- 07:00 飯店早餐；買含纜車的 1 日券（Cable Car Plus，每人 US$18），MuniMobile／Clipper，纜車坐幾次都含。
 - 07:45 走 4 分到 Bay & Taylor 起點站搭 **Powell–Mason** 坐到終點 Powell & Market（約 20 分）。
 - 08:15 Powell & Market 排隊換搭 **Powell–Hyde**（認車頭 "Powell & Hyde"），站外側踏板、右手邊看海。排隊超過 45 分：坐回 Bay & Taylor，改從 Hyde & Beach 起點搭 Powell–Hyde 上坡。
 - Hyde & Lombard 下車：坡頂看惡魔島 → 沿階梯走下**九曲花街**到 Leavenworth St（雨天跳過，直接坐到 Hyde & Beach）。
@@ -74,24 +74,24 @@
 - 回程 F 線往 Fisherman's Wharf 方向（或 Uber US$12–18）；晚上整理 Sacramento 小包。
 
 ### 2/6（六）住 Sacramento｜移動日＋國王 vs 太陽
-- 07:00 飯店早餐、退房、大箱寄放飯店（每件 US$15）→ 08:15 叫 Uber 到 SFC 接駁站（約 15–20 分、US$15–20）。
-- 搭 Amtrak：SFC 接駁站（401 Mission St，Mission／Fremont 街邊站，非 Salesforce 樓上）→ 巴士到 Emeryville → Capitol Corridor 到 Sacramento Valley Station。目標 09:00–10:00 出發、12:00–13:30 抵達（**班表 2027 開放後再訂**）。
+- 07:00 飯店早餐、退房、大箱寄放飯店（每件 US$15）→ 08:30 叫 Uber 到 SFC 接駁站（約 15–20 分、US$15–20）。
+- 搭 Amtrak：SFC 接駁站（401 Mission St，Mission／Fremont 街邊站，非 Salesforce 樓上）→ 巴士到 Emeryville → Capitol Corridor 到 Sacramento Valley Station。**09:25 SFC 巴士 → 10:08 Emeryville 724 次 → 12:07 到**（備案 11:25 → 14:05）；單程每人 US$38，不劃位，要帶護照。班表有效到 2027/6/27，1 月底再查。
 - Sacramento Valley Station 沿 3rd St 往南走約 10 分到 Holiday Inn。
 - 午餐 **Steamers Bakery & Café**（US$35–50）＋ **Old Sacramento 淘金小鎮**：J St 穿過 I-5 下方通道約 5 分；2nd St／Front St 木頭走廊、Delta King 明輪船、金色 Tower Bridge。
 - 15:00 入住休息 → 16:30 晚餐 **Yard House**（405 K St, DOCO，US$60–90），候位超過 20–30 分改 Chipotle DOCO。
-- **19:00（待核對）Kings vs Suns @ Golden 1 Center**，提早 45–60 分入場；散場直接回飯店。
+- **19:00（NBA 官方賽程）Kings vs Suns @ Golden 1 Center**，提早 45–60 分入場；散場直接回飯店。
 
 ### 2/7（日）住 Sacramento｜鐵道博物館＋河邊午餐＋州議會＋國王 vs 火箭
 - 08:30 早餐（Steamers 或 J St 3rd→5th 咖啡店，US$20–40）。
-- 10:00–12:00 **California State Railroad Museum**。
+- 10:00–12:00 **California State Railroad Museum**（每天 10:00–17:00，成人 US$12）。
 - 12:00 午餐 **Railroad Fish & Chips**（1100 Front St，博物館往南走 4 分，河邊野餐桌，兩人 US$25–40，候選；想坐下吃改 Delta King 船上 The Pilothouse）。
 - 13:00 沿 Front St 走到 Tower Bridge → Capitol Mall 往東約 15 分到 **州議會大廈外觀**（週末內部不開放）→ 10th St／J St 走回飯店；累了從 Tower Bridge 直接回飯店。
 - 14:30 回飯店休息。Tank House BBQ 已移除（不順路、午餐不想吃 BBQ）。
-- 開球前 2–3 小時晚餐 **Chipotle DOCO**（615 David J Stern Walk，US$30–45）。
-- **Kings vs Rockets（開球時間待確認）**。
+- 17:15 晚餐 **Chipotle DOCO**（615 David J Stern Walk，US$30–45）。
+- **19:30 Kings vs Rockets（NBA 官方賽程）**。
 
 ### 2/8（一）住舊金山｜回舊金山＋休息日
-- 08:00 J St 早餐 → 退房，走到 Sacramento Valley Station → 回程聯程（班表未定）→ 約 13:00–14:30 抵 SFC。
+- 08:30 J St 早餐 → 退房，10:15 走到 Sacramento Valley Station → **10:53 537 次 → 12:36 Emeryville 轉巴士 → 13:05 SFC**（週一是平日班表；備案 09:53 → 12:10、11:53 → 14:05）。
 - SFC 叫 Uber 回飯店（約 15–20 分、US$15–20）；午餐在 North Beach（Columbus Ave）或漁人碼頭一帶。
 - 15:00 入住第二段、取回大箱，休息；天黑前走去 Trader Joe's 補貨約 30 分；晚餐飯店附近。早睡，隔天一早集合。
 - Japantown／Fillmore 已移除（對台灣人不新鮮）。
@@ -103,8 +103,8 @@
 - 11:30 北端 Vista Point 回拍大橋 → 11:45 **Uber／Lyft 到 Sausalito Ferry Terminal**（約 10 分、US$15–20；Waymo 還沒開到 Marin）。備案：Golden Gate Transit 公車（班次少，當天 Google Maps 查，等超過 15–20 分就改叫車）；走路約 1 小時，前半段是 Alexander Ave 車道路肩、景色普通，不推薦。
 - 加選（推薦）11:45–12:15 **Battery Spencer**：Vista Point 叫車約 5 分、US$10–15（或穿 101 地下道接 Conzelman Rd 上坡走 20–25 分），最經典的「整座橋＋市區」高角度；拍完同停車場叫車去 Sausalito。
 - 金門大橋拍照點（HTML 2/9 附註 `f-photo`「金門大橋拍照點」）：★今天經過 Battery East（南岸側面）、Vista Point（北岸平視＋市區）、Battery Spencer（北岸高處，經典）；另列 Hawk Hill、Fort Point（橋下仰拍）、Torpedo Wharf／Crissy Field（可改叫車到 Crissy Field 沿海走 3 km 到 Welcome Center）、Baker Beach（西側沙灘夕陽）。橋上拍不到全橋；霧多上午濃、午後散，回程渡輪上可再拍。
-- 12:15–15:00 **Sausalito** 午餐＋Bridgeway 海邊散步；午餐候選 Fish.（350 Harbor Dr，兩人 US$40–60）；加選 Waldo Point Harbor 船屋區（走約 20 分）。
-- 約 15:00 **Golden Gate Ferry** Sausalito → Ferry Building（約 30 分、每人約 US$15，Clipper／信用卡）。Blue & Gold 往 Pier 41 的航線 2026/5 起停駛，復駛未定。
+- 12:15–15:20 **Sausalito** 午餐＋Bridgeway 海邊散步；午餐候選 Fish.（350 Harbor Dr，兩人 US$40–60）；加選 Waldo Point Harbor 船屋區（走約 20 分）。
+- **15:35 Golden Gate Ferry** Sausalito → Ferry Building（16:05 到、每人 US$8.50，Clipper／感應信用卡，紙票 US$14；2027/1/11 起平日班次 13:35、15:35、17:05、18:30，沒有 15:00）。Blue & Gold 往 Pier 41 的航線 2026/5 起停駛，復駛未定。
 - Ferry Building 搭 F 線到 Jones & Beach 回飯店（約 30 分）或 Uber；飯店附近晚餐。
 - 花費：兩人約 US$50–60（Uber×2＋渡輪），原 Gray Line 團連小費約 US$180。
 - 下雨／濃霧／強風：和 2/5 或 2/10 互換（金門大橋排最晴的一天）。
@@ -141,13 +141,21 @@
 餐點與景點的故事在每日 `ol.flow` 卡片內（`p.tale`）；附註 `f-story`「順路小店與餐廳備選」只放備選。備選全部看當天狀況決定，不改原行程、三餐與地圖。使用者想體驗當地文化；第一次去美國擔心治安，**不排酒吧**。
 - 2/4：Tadich Grill（240 California St，1849 年起家，換午餐，平日 11:00 開、週日休，cioppino 約 US$60 兩人分）。
 - 2/5：Musée Mécanique（Pier 45）、Buena Vista（2765 Hyde St，愛爾蘭咖啡，平日 9:00 開）。
-- 2/6：**Frank Fat's（最推薦）**（806 L St，1939 年華人老店，換晚餐；週六、日 15:00 開、週一休，(916) 442-7092）、Candy Heaven（1201 Front St）。
+- 2/6：**Frank Fat's（最推薦）**（806 L St，1939 年華人老店，換晚餐；週六、日 15:00 開、週一休；2/6 是農曆大年初一又有球賽，要訂位，(916) 442-7092）、Candy Heaven（1201 Front St）。
 - 2/7：Evangeline's（113 K St）、Delta King Pilothouse（換午餐，週末早午餐列 7:30–16:00）。
 - 2/8：City Lights（261 Columbus Ave，10:00–22:00）、幸運餅乾工廠（56 Ross Alley，約 18:00 前）、Caffe Trieste（601 Vallejo St，官網列週一只到 15:00）。
-- 2/9：Heath Ceramics（400 Gate Five Rd, Sausalito，10:00–17:00）。
+- 2/9：Heath Ceramics（400 Gate Five Rd, Sausalito，10:00–17:00，漲潮時附近馬路會淹水，店家考慮搬遷）。
 - 2/11：826 Valencia 海盜用品店（12:00–18:00）、St. Francis Fountain（2801 24th St，1918 年，平日約 14:00 關）。
 - 2/10 只有 Great Mall（前福特車廠）與 Painted Ladies 的故事。
 - 說法有爭議、頁面已用「據說／店家說」：Boudin 酸麵種、Trieste 與《教父》、Dock of the Bay。Cioppino 名稱來自 chip in 的說法已被 KQED 否定，不要寫。
+
+## Threads 推薦（2026-12-29 新增）
+使用者很相信 Threads 上台灣人的推薦，要求全部放進頁面並加標籤（`em.th`「Threads 推薦」），**排除亞洲食物**；不順路的也要列。來源是搜尋「舊金山」的前 100 篇，其中三十多篇旅遊相關的有看留言。價格是每人估算。
+- 進當天備選：2/4 Super Duper Burgers（783 Mission St，Target 同棟，換晚餐，單點漢堡約 US$11）、Arsicault Mission Rock 店（1070 Bridgeview Way，可頌，8:00–15:00，約 US$11）；2/6 Salesforce Park（425 Mission St，免費，6:00–20:00，搭 Amtrak 巴士前逛，08:00 出門）；2/8 Sotto Mare（552 Green St，換晚餐，兩人分海鮮鍋每人約 US$35）；2/9 藝術宮（去大橋前，07:30 早餐、08:20 出門，Muni 28 號 Van Ness & North Point → Richardson & Francisco，再搭 28 號下一站就是大橋；圓頂 1–3 月可能因維修不定時封閉，公告沒寫年份）；2/11 Bi-Rite Creamery（3692 18th St，12:00–21:00，約 US$7–9）、Tartine Bakery（600 Guerrero St，7:30–18:00，約 US$13）、Butter & Crumble（271 Francisco St，週四～日 9:00 起賣完為止，約 US$11–14；2/5 中午可碰運氣）。
+- 飯店附近：Cafe de Casa（685 Beach St，8:00–18:00、週日到 17:00，約 US$16）。
+- 不順路（`#around` 的 `data-area="out"`）：榮譽軍團美術館（週二～日約 9:30–17:15，來自旅遊指南，官網未核對）、b. patisserie（2821 California St，週一二休）、Arsicault 本店（397 Arguello Blvd）、Juniper（1401 Polk St，營業日各網站不一致）、Swan Oyster Depot（1517 Polk St，只收現金、週日休、時間各網站不一致）、House of Prime Rib（1906 Van Ness Ave，約 US$89，難訂；2/9 線上已無位）、Woodhouse Fish Co.（1914 Fillmore St，約 US$37）。
+- 原本就有、也被推薦的（已加標籤）：纜車、九曲花街、In-N-Out（評價兩極，順路吃就好）、Boudin、Pier 39、Trader Joe's、Buena Vista、Boichik、Tadich、Mama's、Cheesecake Factory、Chipotle、金門大橋、Battery Spencer、Sausalito、Painted Ladies、Dolores Park、Deli Board。
+- 提醒：Trader Joe's Everything but the Bagel 調味料含罌粟籽，台灣禁止帶入（毒品危害防制條例第 14 條，持有罌粟種子有刑責）；Golden Gate Transit 上下車都要刷（舊金山–Sausalito 每人 US$7.20），Muni 只刷上車；衣服要防風加薄羽絨；Waymo 能不能用台灣手機號碼註冊沒有官方說法，出發前先試。
 
 ## 備選池（不必全部完成）
 Golden Gate Park＋Tartine Inner Sunset、Haight-Ashbury＋Slice House、Exploratorium／SFMOMA、Oakland Museum of California＋Lake Merritt。
@@ -155,7 +163,7 @@ Golden Gate Park＋Tartine Inner Sunset、Haight-Ashbury＋Slice House、Explora
 不安排（**只記在這裡，不放網頁**）：冰球（沒興趣）、登惡魔島（二月太冷，2/5 岸邊看就好）、Cable Car Museum、Japantown／Fillmore（對台灣人不新鮮）、Twin Peaks（要晴天又要叫車）、Hawk Hill（只有車方便上去）、Muir Woods 紅杉林（興趣不大）、Google／矽谷、SF Symphony Lunar New Year Concert（與 2/6 球賽衝突）、2/10 補訪 Chase Center（要補就排 2/11）、球場內用餐、2/3 抵達當晚搭 Waymo 或 BART（要去租車中心搭／要轉車）。
 
 ## 票券（2026-11-25 查）
-- Muni 2027/1/4 漲價，官網兩頁不一致：纜車單程 US$9 或 12；含纜車 1 日券 Visitor Passport US$15 或新的 Cable Car Plus Pass US$18。只在纜車日（預定 2/5，可能依天氣互換）買 1 日券，其他天 Clipper／信用卡感應單程約 US$2.85–3.00；Muni Day Pass 不含纜車。7 日券、CityPASS 不划算。BART、Golden Gate Transit 不在 Muni 票券內。
+- Muni 2027/1/4 起：公車電車單程 US$3、纜車單程 US$12、不含纜車的 One-Day Pass US$6、**Cable Car Plus 1 日券 US$18（含纜車，纜車日買這張）**；Visitor Passport 1 月底失效。購買管道 1 月底確認。7 日券、CityPASS 不划算。BART、Golden Gate Transit 不在 Muni 票券內。
 
 ## 行李（27 吋可行）
 - Amtrak／Capitol Corridor：每人 2 件、每件 28×22×14 吋、50 lb／23 kg；無託運，行李隨身上車（車廂端部大型行李架）。
@@ -169,11 +177,12 @@ Golden Gate Park＋Tartine Inner Sunset、Haight-Ashbury＋Slice House、Explora
 - [ ] Holiday Inn Express：免費取消到 2/1、2/6；1/30、2/4 扣款前確認卡片額度；到店另付設施費含稅共 USD 195（每段 USD 97.50）。
 - [ ] 2/6 寄放大箱時確認每件 US$15 是一次收費還是按天算。
 - [ ] 買國王兩場門票（觀察中線、球員席對面區域價格）。
-- [ ] 2027 年 1 月重查 Muni 票價，買纜車日用的含纜車 1 日券（預定 2/5，可能依天氣互換）。
+- [ ] 1 月底確認 Cable Car Plus 1 日券（US$18）在哪裡買；纜車日預定 2/5，可能依天氣互換。
 - [ ] 確認 Cheesecake Factory（Macy's 8 樓）2027/2 仍營業。
 - [ ] 出發前一週查 Pier 39 海獅、Bay Lights、金門大橋人行道開放時間。
 - [ ] 出發前一週查 Golden Gate Ferry Sausalito → Ferry Building 2/9 回程班次；看 Blue & Gold Pier 41 是否復駛。
-- [ ] 2027 班表開放後訂 Capitol Corridor 往返＋Thruway 接駁。
+- [ ] 1 月底再查 Capitol Corridor 班次與停駛公告後買票（去 724 次、回 537 次，來回每人約 US$76）。
+- [ ] 出發前在台灣試註冊 Waymo（收驗證簡訊）；查藝術宮圓頂維修公告、榮譽軍團美術館與 Juniper／Swan 的營業時間。
 - [ ] 量行李尺寸、控制 23 kg 內。
 - [ ] 出發前再查勇士商店營業時間（目前每天 10:00–17:00）。
 - [ ] 2/10 Great Mall：確認四家店的營業時間、2027 年 BART 往 Milpitas 班次。
@@ -185,11 +194,13 @@ Golden Gate Park＋Tartine Inner Sunset、Haight-Ashbury＋Slice House、Explora
 ## index.html 區塊結構（方便定位修改）
 - Hero（日期、統計、路線條）→ 分頁列 `nav.tabs`（JS 切換；沒有 JS 時所有區塊照順序全部顯示）。
 - 分頁 = `section[data-tab]`，網址 hash：`#plan`／`#day-0204`（每日行程）、`#food`、`#stay`、`#prep`。
-  - **plan**：`#route` 天氣提醒 →「怎麼看這份行程」摺疊（時間說明）→ 日期選擇列（JS 產生）→ 每日卡片 `li.day`（一次顯示一天）→「其他想去的地方」摺疊。
-  - **food**：`#food-sec` → `#around`「附近吃什麼、逛什麼」（`ul.places li`，餐廳＋小店共 37 家；`data-area` 地區、`data-kind` meal/snack/shop、`data-ll` 座標；可依手機定位由近到遠排，位置只在瀏覽器內計算）→ 九天三餐一覽 `.mealgrid` → 摺疊 `f-foodmore`（選餐原則、小食量、其他美式餐點、美食取捨）。新增或移除餐廳、小店時，`#around` 和當天 `f-story` 都要改。
+  - **plan**：`#route` 標題 → 日期選擇列（JS 產生；上方不放每天都會重複看到的提醒，天氣互換規則與「怎麼看這份行程」放在 prep 的 `#checklist`）→ 每日卡片 `li.day`（一次顯示一天）→「其他想去的地方」摺疊。
+  - **food**：`#food-sec` → `#around`「附近吃什麼、逛什麼」（`ul.places li`，餐廳、小店、景點共 53 筆；`data-area` 地區、`data-kind` meal/snack/shop/sight、`data-ll` 座標；可依手機定位由近到遠排，位置只在瀏覽器內計算）→ 九天三餐一覽 `.mealgrid` → 摺疊 `f-foodmore`（選餐原則、小食量、其他美式餐點、美食取捨）。新增或移除餐廳、小店時，`#around` 和當天 `f-story` 都要改。
   - **stay**：`#flights` 航段 → `#lodging` 住宿（舊金山飯店卡片後接 `#nearby` 超市與外帶）→ `#baggage` 行李。
   - **prep**：`#checklist` → `#safety` → `#links`。
-- 每日卡片內容（2026-12-29 重做）：dayhead／h3 → `dl.glance` 一眼重點（出門、主角、一定要趕的、太累、下雨）→ `.now` 接下來提示（只在旅行當天顯示，照舊金山時間；可按上一個／下一個，存在 localStorage；用網址 `?now=2027-02-05T10:50` 預覽）→ `.tl[data-timeline] > ol.flow` → 照片列 `.photos`（Wikimedia Commons 縮圖，figcaption 的作者與授權必須保留）→ 路線地圖 `.daymap[data-map]`（座標在 `script#route-data`，順序要和 `ol.mapstops` 一致）→ 三餐 `ul.meals` → 附註 `.folds`。
+- 每日卡片內容（2026-12-29 重做）：dayhead／h3 → `dl.glance` 一眼重點（出門、主角、一定要趕的、太累、下雨） → `.now` 接下來提示（只在旅行當天顯示，照舊金山時間；可按上一個／下一個，存在 localStorage；用網址 `?now=2027-02-05T10:50` 預覽） → 路線地圖 `.daymap[data-map]` → `.tl[data-timeline] > ol.flow` → 照片列 `.photos`（Wikimedia Commons 縮圖，figcaption 的作者與授權必須保留） → 三餐 `ul.meals` → 附註 `.folds`。
+- 每日地圖（2026-12-29 重做）：主要路線是當天顏色 `--c` 的實線，備選景點（`route-data` 第 4 欄為 1）是藍綠色虛線；餐廳藍、小吃咖啡橘黃、小店桃紅，按圖例可隱藏。點地圖或站名跳出說明、「導航」與「看行程」；「放大地圖」是全螢幕，手機只有全螢幕能單指拖曳。
+- `script#route-data` 每筆是 `[緯度, 經度, 站名, 1=備選, ol.flow 第幾張卡（從 0 算，交通也算）, 選填說明]`，順序要和 `ol.mapstops` 一致；沒寫說明就用卡片的時間與小字。增減 `ol.flow` 的卡片時，卡號要跟著改。店家的點自動取自 `#around`：離當天任一站 700 公尺內、離當天飯店 1 公里內（使用者要保留飯店附近走得到的店），加上當天 `f-story` 列的店（店名要和 `#around` 一致）。
 - `ol.flow > li`：`.st` 是停留點、`.leg` 是交通；`data-t` 是開始時間（時間未定就不寫）；`.hi` 主角、`.fix` 固定時間。標題列直接寫搭什麼、在哪上下車、多久、多少錢；`<details>` 內是逐步走法 `ul.go`（`li.alt` 為 ↺ 備案）與故事 `p.tale`。`.leg` 的 `a.nav` 不帶起點，會從目前位置導航，所以跳過某站也能用。
 - 附註 `details.fold`：`f-story` 順路小店與餐廳備選（`ul.tales`）、`f-eat` 點法與備案、`f-area` 導航範圍、`f-stops` 景點介紹、`f-warn` 提醒、2/10 `f-shop`、2/9 `f-photo`。
 - 改某天的餐廳時，要同時改：該天 `ul.meals`、`f-eat` 細節、`.mealgrid` 對應列。

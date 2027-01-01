@@ -40,7 +40,7 @@
 - 原訂 HI San Francisco Downtown Hostel（312 Mason St，6 晚 USD 737.73）**兩段已取消**。
 
 ### Holiday Inn Sacramento Downtown–Arena — 300 J St, Sacramento 95814
-- 2/6→2/8，Standard Room 市景、2 張雙人床、**不含早餐**。
+- 2/6→2/8，Standard Room 市景、2 張雙人床、**附早餐**（使用者 2027-01-01 更正；先前寫不含是錯的）。
 - 含稅 USD 340.90（房費 290.87 ＋ 稅費 50.03），Visa 自動扣款 2027/02/02；無 Agoda A金。
 - 取消：預訂後 24 小時內免費，之後一般政策（截止時間待開訂單「取消選項」確認）。
 
@@ -77,17 +77,23 @@
 - 15:00 入住休息 → 16:00 Uber → 16:10 **蒲公英壁畫**（1915 I St）＋**錦鯉壁畫**（MARRS 大樓背面，1050 20th St；可跳過）→ 16:30 晚餐 **The Old Spaghetti Factory**（1910 J St，1909 年火車站、店內有老電車座位；週六 11:30–22:00；每人約 US$34，依加州其他分店菜單估算），候位超過 30 分改 Chipotle DOCO → 17:45 Uber 到球場（天黑不走路）。2026-12-29 使用者決定不吃 Yard House，頁面已移除。
 - **19:00（NBA 官方賽程）Kings vs Suns @ Golden 1 Center**，提早 45–60 分入場；散場直接回飯店。
 
-### 2/7（日）住 Sacramento｜鐵道博物館＋河邊午餐＋州議會＋國王 vs 火箭
-- 08:30 早餐（Steamers 或 J St 3rd→5th 咖啡店，US$20–40）。
-- 10:00–12:00 **California State Railroad Museum**（每天 10:00–17:00，成人 US$12）。
-- 12:00 午餐 **Railroad Fish & Chips**（1100 Front St，博物館往南走 4 分，河邊野餐桌，兩人 US$25–40，候選；想坐下吃改 Delta King 船上 The Pilothouse）。
-- 13:00 沿 Front St 走到 Tower Bridge → Capitol Mall 往東約 15 分到 **州議會大廈外觀**（週末內部不開放）→ 10th St／J St 走回飯店；累了從 Tower Bridge 直接回飯店。
-- 14:30 回飯店休息。Tank House BBQ 已移除（不順路、午餐不想吃 BBQ）。
-- 17:15 晚餐 **Chipotle DOCO**（615 David J Stern Walk，US$30–45）。
-- **19:30 Kings vs Rockets（NBA 官方賽程）**。
+### 2/7（日）住 Sacramento｜老城逛街拍照＋州議會＋國王 vs 火箭（全程走路）
+- 2027-01-01 改版：使用者對鐵道、歷史博物館興趣不大，想逛老城小店，而且只要走路到得了，怕趕不上球賽；之後要求老城多留時間、州議會拍照加回、休息縮短。
+- 09:00 早餐 Steamers（備案：飯店早餐）→ 10:00 **McGee’s Old Time Photos** 復古裝扮照（103 K St，週日 10:00–18:00；價格沒查到，官網憑證過期打不開）。
+- 10:45 逛街：**Stage Nine**（102 K St，週日 10:00–20:00）、**Evangeline’s**（113 K St，週日 10:00–21:00，2026-11-28 全店重開）、**G. Willikers**（1113 Front St，週日 10:00–19:00）、**Candy Heaven**（1201 Front St，週日 9:00–22:00）、**Hello Sunshine Sac Collective**（108 L St，週日 11:00–17:00，週一二休）。
+- 12:15 午餐 **Bear & Crown**（1022 2nd St，官網週日 11:00–22:00，每人約 US$33）；備案 Railroad Fish & Chips（1100 Front St，每人約 US$20）、Fanny Ann’s、Delta King。
+- 13:10 **老城散步** 50 分：2nd St 木頭騎樓、I St 靠 2nd St 的下沉庭院（1860 年代以前的地面，免費）、Delta King 碼頭拍照。
+- 14:10 Tower Bridge → 14:40 **州議會大廈外觀拍照**（週末內部不開放）→ K St 順路 Capital Books（週日 11:00–16:00）→ 15:25 **DOCO**（405 K St，週日 11:00–19:00；國王隊商店、Urban Outfitters、IT’SUGAR；可跳過）→ 16:20 回飯店休息 40 分。
+- DOCO 分棟（2027-01-01 官網各店頁）：405 K St＝國王隊商店、Urban Outfitters、CardVault、Phenom、Estelle、Häagen-Dazs；414 K St＝Lucky Gold 永久手鍊（Suite 220）；500 J St＝IT’SUGAR（Suite 160）、World Traveler 咖啡。球場前廣場有 Jeff Koons「Coloring Book」。
+- 附註「附近還能逛哪」（2027-01-01 加）：走路到得了的是老城、DOCO、Capital Books。加選 **Ice Blocks**（1610–1710 R St；West Elm、Tecovas 官網週日 11:00–18:00，Anthropologie 同時段但來自 Apple Maps，Salt & Straw 官網 11:00–23:00）：州議會後跳過 DOCO，走到 Archives Plaza 站搭 Gold／Blue Line 到 16th Street 站，16:30 前離開。Google 地圖查 2/7：州議會→Ice Blocks 輕軌 12–13 分、走路 20 分；飯店→Ice Blocks 19–20 分，Ice Blocks→球場 15–18 分，兩線合計約 7–15 分一班。票價 US$2.50，車站售票機收卡和現金（SacRT 官網擋自動讀取，票價與售票機來自搜尋摘要）。
+- 使用者方針：中間每一站都可以當天跳過；遠的可以搭公車，但要方便。
+- 17:15 晚餐 **Chipotle DOCO**（615 David J Stern Walk，每人約 US$16）→ **19:30 Kings vs Rockets（NBA 官方賽程）**。
+- 下雨換鐵道博物館（125 I St，10:00–17:00，US$12）；加選地下街導覽（101 I St，2/7 有 11:30、13:00、14:30，US$30，英文解說、不能退票，2027-01-01 實查每場 20 位）。
+- 查過沒排：Arden Fair 購物中心（週日 11:00–19:00；Google 地圖查 2/7 公車 42–57 分、大多要轉車；使用者 2027-01-01 要求從頁面移除）、Museum of Illusions 錯覺博物館（使用者說很多地方都有，已移除）、MOSAC 科學館（US$19.95）、迪士尼燭光音樂會（和球賽撞時間）、市區溜冰場（只到 1/18）。
+- 2027-01-01 Threads 補查 9 組關鍵字、7 篇留言：Stage Nine、Candy Heaven、Bear & Crown、Fanny Ann’s、Railroad Fish & Chips、鐵道博物館有人推薦；McGee’s 沒找到推薦文。也有人說老城多是觀光店、晚上偶有打架，所以排白天。
 
 ### 2/8（一）住舊金山｜回舊金山＋生日晚餐
-- 08:30 J St 早餐 → 退房，10:15 走到 Sacramento Valley Station → **10:53 537 次 → 12:36 Emeryville 轉巴士 → 13:05 SFC**（週一是平日班表；備案 09:53 → 12:10、11:53 → 14:05）。
+- 08:30 早餐 Steamers（備案：飯店早餐）→ 退房，10:15 走到 Sacramento Valley Station → **10:53 537 次 → 12:36 Emeryville 轉巴士 → 13:05 SFC**（週一是平日班表；備案 09:53 → 12:10、11:53 → 14:05）。
 - SFC 叫 Uber 回飯店（約 15–20 分、US$15–20）；午餐在 North Beach（Columbus Ave）或漁人碼頭一帶。
 - 15:00 入住第二段、取回大箱，休息；16:00 走去 Trader Joe's 補貨約 30 分（可跳過），16:40 前回飯店換衣服。
 - 17:10 沿 Columbus Ave 走約 18 分（備案：30 號公車 Columbus & Bay → Columbus & Union；下雨叫 Uber 5–10 分、US$10–15）→ **17:45 生日晚餐 Original Joe’s**（601 Union St，點烤牛肋排 US$62.95 含薯泥、奶油菠菜；每人約 US$110；**已訂位 17:45、2 位**，2026-12-29 使用者在 OpenTable 訂好；備案 Izzy’s）→ 19:15 Uber 回飯店。早睡。
@@ -134,9 +140,9 @@
   - 2/4 晚餐：Super Duper Burgers（備案：Thrive City 的 Gott’s；每人約 US$11 起）
   - 2/5 晚餐：Tadich Grill（17:00；備案：Ferry Building 的 Gott’s；每人約 US$65）
   - 2/6 午餐：Steamers（備案：Fanny Ann’s 漢堡、Bear & Crown）；晚餐：The Old Spaghetti Factory（備案：Chipotle；每人約 US$34）
-  - 2/7 早餐：Steamers Bakery & Café（備案：Fox & Goose，要叫車；每人約 US$15）
-  - 2/7 午餐：Railroad Fish & Chips（備案：Delta King、Bear & Crown；每人約 US$20）；晚餐：Chipotle（使用者想試，保留）
-  - 2/8 早餐：Steamers Bakery & Café（備案：飯店附近買咖啡麵包；每人約 US$13）
+  - 2/7 早餐：Steamers Bakery & Café（備案：飯店早餐；每人約 US$15）
+  - 2/7 午餐：Bear & Crown（備案：Railroad Fish & Chips、Fanny Ann’s、Delta King；每人約 US$33）；晚餐：Chipotle（使用者想試，保留）
+  - 2/8 早餐：Steamers Bakery & Café（備案：飯店早餐；每人約 US$13）
   - 2/8 午餐：Cafe de Casa（備案：In-N-Out；每人約 US$16）
   - 2/8 晚餐：Original Joe’s 生日晚餐（備案：Izzy’s；每人約 US$110，超過平常每餐上限，使用者選定）
   - 2/9 午餐：Fish.（備案：Bridgeway 沿路小店；每人約 US$39）
@@ -145,7 +151,7 @@
   - 2/11 晚餐：In-N-Out（備案：Cafe de Casa；每人約 US$14）
 - **小費（2026-12-29 標在 `#around` 每家店與地圖彈窗）**：要小費（稅前 18–20%）＝Original Joe’s、Izzy’s、Scoma’s、Fog Harbor Fish House、Pat’s Cafe、Buena Vista、Tony’s Pizza Napoletana、Sotto Mare、Tadich Grill、St. Francis Fountain、Frank Fat’s、Delta King 船上餐廳、The Old Spaghetti Factory、Bear & Crown、Fox & Goose、Swan Oyster Depot、House of Prime Rib、Woodhouse Fish Co.；其餘都是櫃檯點餐或外帶，可不給（Mama’s、Steamers、Railroad Fish & Chips、Fanny Ann’s 是依網友評論判斷為櫃檯點餐）。帳單已含 Gratuity／Service charge 就不用再給；4–7% surcharge 不是小費。
 - **2/8 女友生日晚餐候選（2026-12-29 查，使用者 2026-12-29 選 Original Joe’s，備案 Izzy’s；Sotto Mare 只留在附近清單）**：House of Prime Rib 最喜歡，但 OpenTable 2/8 兩人已無線上空位、現場可能要等數小時。替代：Izzy’s（3345 Steiner St，週一 17:00–21:00，烤牛肋排含馬鈴薯與奶油菠菜 US$58，SevenRooms 2/8 17:00–20:00 都有位）、Original Joe’s North Beach（601 Union St，週一 16:00–22:00，烤牛肋排含配菜 US$62.95，6% 附加費，OpenTable 2/8 16:00–21:45 大多有位）、EPIC Steak（369 The Embarcadero，海灣大橋景，週一 16:00–21:00，烤牛肋排 US$64、只有週日一賣完為止）。Harris’ 與 Bobo’s 週一休。非牛排：Kokkari、Scoma’s、Foreign Cinema。
-- **選餐原則（2026-11-25）**：台灣人聽過、但只有在美國吃得到的（In-N-Out、Bagel、Chipotle、Boudin、Ghirardelli、Mission burrito），而且**要順路**；只有「非吃不可」才專程去。每人每餐上限約 NT$3,000（約 US$93，含稅與小費）。舊金山 6 天早餐都吃飯店（附早餐）；Boichik Bagels 改為 2/4 加選點心。
+- **選餐原則（2026-11-25）**：台灣人聽過、但只有在美國吃得到的（In-N-Out、Bagel、Chipotle、Boudin、Ghirardelli、Mission burrito），而且**要順路**；只有「非吃不可」才專程去。每人每餐上限約 NT$3,000（約 US$93，含稅與小費）。兩間飯店都附早餐：舊金山 6 天都在飯店吃，沙加緬度主排 Steamers、飯店早餐當備案；Boichik Bagels 改為 2/4 加選點心。
 - 已移除：State Bird、A16、Sotto Mare（貴／不順路／台灣人沒聽過）、Slice House（不順路）。
 - **飯店附近內用候選**（2026-12-29 起併入「吃什麼」頁的 `#around` 清單）：Scoma's（Pier 47，約 6 分，Cioppino，US$80–130）、Fog Harbor Fish House（Pier 39 二樓，US$70–110，可訂位）、Ghirardelli Square（飯後甜點 US$15–25）、Tony's Pizza Napoletana（1570 Stockton，排隊／訂位，US$50–80）、Pat's Cafe（2330 Taylor，美式早餐 US$35–50）、Mama's（1701 Stockton，早午餐排隊，US$40–60）。不吃 Gary Danko（超過上限）。
 - 兩人小食量：先少量分食，吃完再加（"We have small appetites. Can we share this?"）。
@@ -166,7 +172,7 @@
 ## Threads 推薦（2026-12-29 新增）
 使用者很相信 Threads 上台灣人的推薦，要求全部放進頁面並加標籤（`em.th`「Threads 推薦」），**排除亞洲食物**；不順路的也要列。來源是搜尋「舊金山」的前 100 篇，其中三十多篇旅遊相關的有看留言。價格是每人估算。
 - 進當天備選：2/4 Super Duper Burgers（783 Mission St，Target 同棟，已改為當天晚餐，單點漢堡約 US$11）、Arsicault Mission Rock 店（1070 Bridgeview Way，可頌，8:00–15:00，約 US$11）；2/6 Salesforce Park（425 Mission St，免費，6:00–20:00，搭 Amtrak 巴士前逛，08:00 出門）；2/8 Sotto Mare（552 Green St，換晚餐，兩人分海鮮鍋每人約 US$35）；2/9 藝術宮（去大橋前，07:00 早餐、07:40 出門，Muni 28 號 Van Ness & North Point → Richardson & Francisco，看完叫 Uber 到 Torpedo Wharf；圓頂 1–3 月可能因維修不定時封閉，公告沒寫年份）；2/11 Bi-Rite Creamery（3692 18th St，12:00–21:00，約 US$7–9）、Tartine Bakery（600 Guerrero St，7:30–18:00，約 US$13）、Butter & Crumble（271 Francisco St，週四～日 9:00 起賣完為止，約 US$11–14；2/5 中午可碰運氣）。
-- 沙加緬度（2026-12-29 搜尋「沙加緬度」前 103 篇＋7 組中英文關鍵字、18 篇留言；中文旅遊文很少，多為當地人推薦；使用者只要順路的）：The Old Spaghetti Factory、蒲公英＋錦鯉壁畫（畫家 Maren Conrad）、Fanny Ann’s Saloon（1023 2nd St，週末 11:30 開、週一休，價格沒查到）、Bear & Crown（1022 2nd St，週末 10:00 開，每人約 US$33，依 2023 年菜單與評論估算）、Fox & Goose（1001 R St，早餐 7:00–14:00，每人約 US$25，第三方估價）、Capital Books（1011 K St，週六 10:00–18:00、週日 11:00–16:00）。
+- 沙加緬度（2026-12-29 搜尋「沙加緬度」前 103 篇＋7 組中英文關鍵字、18 篇留言；中文旅遊文很少，多為當地人推薦；使用者只要順路的）：The Old Spaghetti Factory、蒲公英＋錦鯉壁畫（畫家 Maren Conrad）、Fanny Ann’s Saloon（1023 2nd St，週末 11:30 開、週一休，價格沒查到）、Bear & Crown（1022 2nd St，官網週末 11:00 開，每人約 US$33，依 2023 年菜單與評論估算）、Fox & Goose（1001 R St，早餐 7:00–14:00，每人約 US$25，第三方估價）、Capital Books（1011 K St，週六 10:00–18:00、週日 11:00–16:00）。
 - 沙加緬度不順路，沒放網頁：Tower Cafe、Iron Horse Tavern、Fixins、Urban Roots、Tres Hermanas、Ginger Elizabeth、The Firehouse（週六 17:00 才開）。
 - 飯店附近：Cafe de Casa（685 Beach St，8:00–18:00、週日到 17:00，約 US$16）。
 - 不順路（`#around` 的 `data-area="out"`）：榮譽軍團美術館（週二～日約 9:30–17:15，來自旅遊指南，官網未核對）、b. patisserie（2821 California St，週一二休）、Arsicault 本店（397 Arguello Blvd）、Juniper（1401 Polk St，營業日各網站不一致）、Swan Oyster Depot（1517 Polk St，只收現金、週日休、時間各網站不一致）、House of Prime Rib（1906 Van Ness Ave，約 US$89，難訂；2/9 線上已無位）、Woodhouse Fish Co.（1914 Fillmore St，約 US$37）。
